@@ -1,11 +1,13 @@
 // Stats, team and refund policy. Notices, services and FAQ live in content/.
 
 import type { Localized } from "./i18n";
+import { DESTINATIONS } from "./countries";
 
-// Only figures that a visitor can check. App downloads: Google Play listing of
+// Only figures that a visitor can check. Countries: the destinations in the
+// home page slider, so the number follows the list. App downloads: Google Play listing of
 // Baideshik Rojgar. TikTok: followers of TIKTOK_URL. Both seen December 2026.
 export const STATS = [
-  { icon: "globe-americas", value: 17, suffix: "", label: "statCountries" },
+  { icon: "globe-americas", value: DESTINATIONS.length, suffix: "", label: "statCountries" },
   { icon: "download", value: 1000000, suffix: "+", label: "statAppDownloads" },
   { icon: "award", value: 2, suffix: "+", label: "statYears" },
   { icon: "users", value: 19000, suffix: "+", label: "statTikTok" },
