@@ -2,8 +2,8 @@ import type { Localized } from "./i18n";
 
 /**
  * Photo banners at the top of the renewal, police and SSF pages.
- * The photos come from the owner's own banners with the sample documents blurred
- * and the government, police and SSF emblems left out: we are a private helper,
+ * All three use the owner's portrait (sent 2026-12-13). Government, police and SSF
+ * emblems stay out: we are a private helper,
  * not a government office, so the site must not look like one.
  */
 export interface ServiceBanner {
@@ -20,7 +20,7 @@ export interface ServiceBanner {
 
 export const BANNERS = {
   shram: {
-    image: "/images/banners/shram.webp",
+    image: "/images/banners/suraj-portrait.webp",
     kicker: { ne: "श्रम नवीकरण (Labour Permit Renewal)", en: "Labour permit renewal" },
     title: { ne: "श्रम नवीकरण गर्ने समय भयो?", en: "Time to renew your labour permit?" },
     subtitle: { ne: "सहजीकरण सेवा, शुल्क पहिल्यै प्रस्ट", en: "Help with the process, fees made clear first" },
@@ -36,7 +36,7 @@ export const BANNERS = {
     message: { ne: "नमस्कार, मलाई श्रम नवीकरणमा सहयोग चाहियो।", en: "Hello, I need help renewing my labour permit." },
   },
   police: {
-    image: "/images/banners/police.webp",
+    image: "/images/banners/suraj-portrait.webp",
     kicker: { ne: "MOFA प्रमाणीकरणसहित", en: "With MOFA attestation" },
     title: { ne: "नेपाल प्रहरी क्लियरेन्स रिपोर्ट", en: "Nepal Police Clearance Report" },
     subtitle: {
@@ -54,7 +54,7 @@ export const BANNERS = {
     message: { ne: "नमस्कार, मलाई प्रहरी रिपोर्ट (MOFA सहित) बनाउन सहयोग चाहियो।", en: "Hello, I need help getting a police report with MOFA attestation." },
   },
   ssf: {
-    image: "/images/banners/ssf.webp",
+    image: "/images/banners/suraj-portrait.webp",
     kicker: { ne: "सामाजिक सुरक्षा कोष (SSF)", en: "Social Security Fund (SSF)" },
     title: { ne: "आजै KYC अपडेट गर्नुहोस्!", en: "Update your KYC today!" },
     subtitle: { ne: "KYC अपडेट भएपछि यी सुविधा पाउन सजिलो हुन्छ", en: "With your KYC up to date, these benefits are easier to claim" },
@@ -73,7 +73,7 @@ export const BANNERS = {
 } satisfies Record<string, ServiceBanner>;
 
 export const DIRECTOR = {
-  photo: "/images/team/suraj.webp",
+  photo: "/images/team/suraj-adhikari-2026.webp",
   name: { ne: "सुरज अधिकारी", en: "Suraj Adhikari" },
   role: { ne: "सञ्चालक, अन्नपूर्ण सेवा प्रा. लि.", en: "Director, Annapurna Sewa Pvt. Ltd." },
   quote: {
