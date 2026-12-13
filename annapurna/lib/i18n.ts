@@ -166,15 +166,15 @@ const ne = {
   payGovernment: "सरकारी प्रणालीमा तिरिसकेको रकम हामीले फिर्ता गर्न सक्दैनौँ।",
   payPolicy: "पूरा रिफन्ड नीति हेर्नुहोस्",
   feeIncluded:
-    "सबै शुल्क यसैमा समावेश छ, थप तिर्नु पर्दैन। यसमध्ये हाम्रो शुल्क रु {from} मात्र हो (कम्पनी परिवर्तन भए रु {to})। बाँकी सरकारी प्रणालीमा जाने रकम र रु {online} अनलाइन भुक्तानी शुल्क हो।",
+    "सबै शुल्क यसैमा समावेश छ, थप तिर्नु पर्दैन। यसमध्ये डकुमेन्टेसन शुल्क रु {from} मात्र हो (कम्पनी परिवर्तन भए रु {to})। बाँकी सरकारी प्रणालीमा जाने रकम र रु {online} अनलाइन भुक्तानी शुल्क हो।",
   splitTitle: "तपाईंको पैसा कहाँ जान्छ?",
   splitIntro:
-    "बीमा, कल्याणकारी कोष र सामाजिक सुरक्षा कोषको रकम सरकारी प्रणालीमा जान्छ। बाँकी मात्र हाम्रो शुल्क हो।",
+    "बीमा, कल्याणकारी कोष र सामाजिक सुरक्षा कोषको रकम सरकारी प्रणालीमा जान्छ। बाँकी मात्र डकुमेन्टेसन शुल्क हो।",
   splitInsurance: "बीमा",
   splitWelfare: "कल्याणकारी कोष",
   splitSocialSecurity: "सामाजिक सुरक्षा कोष",
   splitGovernment: "सरकारी प्रणालीमा",
-  splitOurs: "हाम्रो शुल्क",
+  splitOurs: "डकुमेन्टेसन शुल्क",
   splitOursLine: "रु {from}, कम्पनी परिवर्तन भए रु {to}।",
   splitOursParts:
     "सेवा सहजीकरण शुल्क रु {facilitation}, बाँकी डकुमेन्टेसन तथा परामर्श शुल्क।",
@@ -428,7 +428,7 @@ const ne = {
   aboutSvcTicket: "हवाई टिकट",
   aboutHowTitle: "हामी कसरी काम गर्छौँ?",
   aboutHow1: "पहिले सिकाउँछौँ: आफैँ गर्न सक्नुहुन्छ भने आफैँ गर्नुहोस्।",
-  aboutHow2: "शुल्क पहिल्यै प्रस्ट: सरकारी रकम र हाम्रो सेवा सहजीकरण शुल्क छुट्टाछुट्टै देखाउँछौँ।",
+  aboutHow2: "शुल्क पहिल्यै प्रस्ट: सरकारी रकम र डकुमेन्टेसन शुल्क छुट्टाछुट्टै देखाउँछौँ।",
   aboutHow3: "सबै सूचना र लिंक आधिकारिक सरकारी स्रोतबाट मात्र।",
   aboutHow4: "हामी सरकारी निकाय होइनौँ; सरकारी काम सम्बन्धित निकायले नै गर्छ।",
   aboutDetailsTitle: "कम्पनीको विवरण र सम्पर्क",
@@ -625,15 +625,15 @@ const en: Dictionary = {
     "We cannot refund money already paid into the government system.",
   payPolicy: "See the full refund policy",
   feeIncluded:
-    "Everything is included and there is nothing extra to pay. Our fee within it is only NPR {from} (NPR {to} for a company change). The rest goes into the government system, plus an NPR {online} online payment fee.",
+    "Everything is included and there is nothing extra to pay. The documentation fee within it is only NPR {from} (NPR {to} for a company change). The rest goes into the government system, plus an NPR {online} online payment fee.",
   splitTitle: "Where does your money go?",
   splitIntro:
-    "The insurance, welfare fund and social security fund go into the government system. Only the rest is our fee.",
+    "The insurance, welfare fund and social security fund go into the government system. Only the rest is the documentation fee.",
   splitInsurance: "Insurance",
   splitWelfare: "Welfare fund",
   splitSocialSecurity: "Social security fund",
   splitGovernment: "Government system",
-  splitOurs: "Our fee",
+  splitOurs: "Documentation fee",
   splitOursLine: "NPR {from}, or NPR {to} for a company change.",
   splitOursParts:
     "Service facilitation fee NPR {facilitation}; the rest is for documentation and counselling.",

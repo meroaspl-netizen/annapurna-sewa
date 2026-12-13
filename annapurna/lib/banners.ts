@@ -84,13 +84,13 @@ export const DIRECTOR = {
     ne: [
       "नमस्कार। म सुरज अधिकारी, अन्नपूर्ण सेवा प्रा. लि. को सञ्चालक।",
       "विदेशमा काम गर्ने धेरै दाजुभाइ दिदीबहिनीले सानो कामका लागि पनि धेरै पैसा र समय गुमाएको मैले नजिकबाट देखेको छु। त्यसैले हाम्रो नियम सरल छ: पहिले हामी सिकाउँछौँ। आफैँ गर्न सक्नुहुन्छ भने आफैँ गर्नुहोस्। नसक्नेलाई मात्र हामी सहयोग गर्छौँ, शुल्क पहिल्यै प्रस्ट भनेर।",
-      "सरकारी रकम कति र हाम्रो शुल्क कति भनेर छुट्टाछुट्टै देखाउँछौँ। कुनै प्रश्न छ भने WhatsApp मा सिधै सोध्नुहोस्।",
+      "सरकारी रकम कति र डकुमेन्टेसन शुल्क कति भनेर छुट्टाछुट्टै देखाउँछौँ। कुनै प्रश्न छ भने WhatsApp मा सिधै सोध्नुहोस्।",
       "धन्यवाद। 🙏",
     ],
     en: [
       "Namaste. I am Suraj Adhikari, director of Annapurna Sewa Pvt. Ltd.",
       "I have seen many brothers and sisters working abroad lose money and time over small tasks. So our rule is simple: first we teach. If you can do it yourself, please do. We help only those who cannot, with the fee made clear first.",
-      "We always show the government amount and our fee separately. If you have a question, ask us directly on WhatsApp.",
+      "We always show the government amount and the documentation fee separately. If you have a question, ask us directly on WhatsApp.",
       "Thank you. 🙏",
     ],
   },
