@@ -23,7 +23,7 @@ export const LANDLINE_DISPLAY = "01-4516816";
 export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61560812296686";
 export const TIKTOK_URL = "https://www.tiktok.com/@annapurna.sewa";
 
-export const EMAIL = "meroaspl@gmail.com";
+export const EMAIL = "info@annapurnasewa.com";
 
 export const ADDRESS = {
   streetAddress: "Near Sajha Sabal Media, Baluwatar",
