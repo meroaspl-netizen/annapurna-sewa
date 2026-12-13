@@ -2,6 +2,7 @@
 // site already shows. Change a question or a page and the search follows.
 
 import { newShramDocuments, passportDocuments, policeDocuments } from "./document-services";
+import { DESTINATIONS } from "./countries";
 import { getDictionary, PATHS, type Lang } from "./i18n";
 import type { SearchEntry } from "./search";
 import { getFaq, PERMIT_DOCUMENTS } from "./site-content";
@@ -49,7 +50,7 @@ export function getSearchEntries(lang: Lang): SearchEntry[] {
     page(
       "shram",
       t.tileShramTitle,
-      `${t.shramPageIntro} ${lines(PERMIT_DOCUMENTS.sameCompany.map((d) => d[lang]))} ${lines(PERMIT_DOCUMENTS.changedCompany.map((d) => d[lang]))}`,
+      `${t.shramPageIntro} ${lines(PERMIT_DOCUMENTS.sameCompany.map((d) => d[lang]))} ${lines(PERMIT_DOCUMENTS.changedCompany.map((d) => d[lang]))} ${DESTINATIONS.map((d) => `${d.name.ne} ${d.name.en}`).join(" ")}`,
     ),
     page(
       "newShram",

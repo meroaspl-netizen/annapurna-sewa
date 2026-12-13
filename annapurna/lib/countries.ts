@@ -145,4 +145,44 @@ export const DESTINATIONS: Destination[] = [
       en: "Your GOP (Gainful Occupation Permit)",
     },
   },
+  {
+    name: { ne: "सर्बिया", en: "Serbia" },
+    code: "rs",
+    card: {
+      ne: "रेसिडेन्स परमिट (बायोमेट्रिक कार्ड) को दुवैतर्फको फोटो",
+      en: "Both sides of your residence permit (biometric card)",
+    },
+  },
+  {
+    name: { ne: "माल्टा", en: "Malta" },
+    code: "mt",
+    card: {
+      ne: "Single Permit / रेसिडेन्स कार्डको दुवैतर्फको फोटो",
+      en: "Both sides of your Single Permit / residence card",
+    },
+  },
+  {
+    name: { ne: "मोल्डोभा", en: "Moldova" },
+    code: "md",
+    card: {
+      ne: "रेसिडेन्स परमिट कार्डको दुवैतर्फको फोटो",
+      en: "Both sides of your residence permit card",
+    },
+  },
+  {
+    name: { ne: "टर्की", en: "Türkiye (Turkey)" },
+    code: "tr",
+    card: {
+      ne: "वर्क परमिट कार्डको दुवैतर्फको फोटो",
+      en: "Both sides of your work permit card",
+    },
+  },
+  {
+    name: { ne: "न्यूजिल्याण्ड", en: "New Zealand" },
+    code: "nz",
+    card: {
+      ne: "eVisa (भिसा पत्र) को फोटो वा PDF",
+      en: "Your eVisa letter (photo or PDF)",
+    },
+  },
 ];

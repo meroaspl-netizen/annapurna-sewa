@@ -40,3 +40,11 @@ describe("question search", () => {
     expect(searchEntries(ne, "xyzzy")).toEqual([]);
   });
 });
+
+describe("country names", () => {
+  it("finds the renewal page for a newly added destination", () => {
+    for (const q of ["माल्टा", "serbia", "न्यूजिल्याण्ड"]) {
+      expect(searchEntries(getSearchEntries("ne"), q)[0]?.href).toBe("/shram");
+    }
+  });
+});
