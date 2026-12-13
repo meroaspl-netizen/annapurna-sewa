@@ -185,4 +185,12 @@ export const DESTINATIONS: Destination[] = [
       en: "Your eVisa letter (photo or PDF)",
     },
   },
+  {
+    name: { ne: "मकाउ (चीन)", en: "Macau (China)" },
+    code: "mo",
+    card: {
+      ne: "ब्लु कार्ड (Non-resident Worker ID Card) को दुवैतर्फको फोटो",
+      en: "Both sides of your Blue Card (Non-resident Worker ID Card)",
+    },
+  },
 ];

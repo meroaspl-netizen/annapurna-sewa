@@ -7,6 +7,7 @@ import { ChoiceButton } from "@/components/ui/ChoiceButton";
 import { useLang } from "@/components/ui/LangProvider";
 import { useSendWhatsApp } from "@/components/ui/useSendWhatsApp";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { documentLines } from "@/lib/whatsapp";
 import { SEND_BUTTON_CLASS, ServiceCardShell } from "@/components/services/ServiceCardShell";
 
 export function KycCard() {
@@ -29,6 +30,7 @@ export function KycCard() {
         t.kycMessage,
         "",
         `• ${t.kycMessageStatus}: ${status === "married" ? t.kycMarried : t.kycUnmarried}`,
+        ...documentLines(t.waDocsTitle, [...documents.common, ...documents.extra]),
         "",
         t.kycMessageEnd,
       ].join("\n"),

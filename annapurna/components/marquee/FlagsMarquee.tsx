@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import { useLang } from "@/components/ui/LangProvider";
 import { useSendWhatsApp } from "@/components/ui/useSendWhatsApp";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { documentLines } from "@/lib/whatsapp";
 
 /**
  * The moving strip of destination countries. Tapping one opens the main
@@ -134,7 +135,18 @@ export function FlagsMarquee() {
                 <button
                   type="button"
                   onClick={() =>
-                    send(fill(t.countryMessage, { country: chosen.name[lang] }))
+                    send(
+                      [
+                        fill(t.countryMessage, { country: chosen.name[lang] }),
+                        ...documentLines(t.waDocsTitle, [
+                          t.countryPassport,
+                          chosen.card[lang],
+                          t.countryChanged,
+                        ]),
+                        "",
+                        t.kycMessageEnd,
+                      ].join("\n"),
+                    )
                   }
                   className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 text-sm font-bold text-white hover:brightness-95"
                 >

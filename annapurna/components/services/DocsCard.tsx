@@ -6,6 +6,7 @@ import { ChoiceButton } from "@/components/ui/ChoiceButton";
 import { useLang } from "@/components/ui/LangProvider";
 import { useSendWhatsApp } from "@/components/ui/useSendWhatsApp";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { documentLines } from "@/lib/whatsapp";
 import { SEND_BUTTON_CLASS, ServiceCardShell } from "./ServiceCardShell";
 
 interface DocsCardProps<T extends string> {
@@ -44,6 +45,7 @@ export function DocsCard<T extends string>(props: DocsCardProps<T>) {
         props.message,
         "",
         `• ${props.messageLabel}: ${chosen.label}`,
+        ...documentLines(t.waDocsTitle, props.documents(chosen.id)),
         "",
         t.kycMessageEnd,
       ].join("\n"),

@@ -15,6 +15,7 @@ import { ChoiceButton } from "@/components/ui/ChoiceButton";
 import { useLang } from "@/components/ui/LangProvider";
 import { useSendWhatsApp } from "@/components/ui/useSendWhatsApp";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { documentLines } from "@/lib/whatsapp";
 import { SEND_BUTTON_CLASS, ServiceCardShell } from "./ServiceCardShell";
 
 type Company = "same" | "changed";
@@ -65,6 +66,10 @@ export function PermitCard() {
         `• ${t.permitTotal}: ${formatNpr(result.fee.total)}`,
         `  (${t.splitGovernment} ${formatNpr(result.fee.government)}, ${t.splitOurs} ${formatNpr(result.fee.ours)}, ${t.splitOnline} ${formatNpr(result.fee.online)})`,
         `• ${t.permitTime}: ${result.time}`,
+        ...documentLines(
+          t.waDocsTitle,
+          PERMIT_DOCUMENTS[result.kind].map((item) => item[lang]),
+        ),
         "",
         t.permitMessageEnd,
       ].join("\n"),

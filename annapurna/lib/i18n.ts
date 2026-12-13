@@ -138,7 +138,7 @@ const ne = {
   countryNewLink: "नयाँ श्रम हेर्नुहोस् →",
   countryFees: "शुल्क हेर्नुहोस्",
   countrySend: "WhatsApp मा पठाउनुहोस्",
-  countryMessage: "नमस्कार, म {country} मा छु। मलाई श्रम नवीकरणमा सहयोग चाहियो।\n\nम कागजातका फोटो यहीँ पठाउँछु।",
+  countryMessage: "नमस्कार, म {country} मा छु। मलाई श्रम नवीकरणमा सहयोग चाहियो।",
   calcTitle: "श्रम स्वीकृति शुल्क क्याल्कुलेटर",
   calcClose: "क्याल्कुलेटर बन्द गर्नुहोस्",
   calcBy: "हिसाब गर्ने तरिका",
@@ -198,7 +198,8 @@ const ne = {
   permitEmpty: "उमेर र कम्पनी छान्नुहोस्, रकम र समय यहीँ देखिन्छ।",
   permitError: "पहिले उमेर र कम्पनी दुवै छान्नुहोस्।",
   permitMessage: "नमस्कार, म श्रम स्वीकृति नवीकरण गर्न चाहन्छु।",
-  permitMessageEnd: "कृपया आवश्यक कागजात र अर्को चरण बताइदिनुहोस्।",
+  permitMessageEnd: "म कागजातका फोटो यहीँ पठाउँछु। कृपया अर्को चरण बताइदिनुहोस्।",
+  waDocsTitle: "📎 पठाउने कागजात:",
   newApproval: "नयाँ श्रम गर्ने हो? प्रक्रिया र कागजात हेर्नुहोस् →",
 
   bookFrom: "कहाँबाट",
@@ -584,7 +585,7 @@ const en: Dictionary = {
   countryNewLink: "See new labour approval →",
   countryFees: "See the fees",
   countrySend: "Send on WhatsApp",
-  countryMessage: "Hello, I am in {country}. I need help with my permit renewal.\n\nI will send photos of my documents here.",
+  countryMessage: "Hello, I am in {country}. I need help with my permit renewal.",
   calcTitle: "Work Permit Fee Calculator",
   calcClose: "Close calculator",
   calcBy: "Calculate by",
@@ -650,7 +651,8 @@ const en: Dictionary = {
   permitError: "First choose both your age and your company.",
   permitMessage: "Hello, I want to renew my labour approval.",
   permitMessageEnd:
-    "Please tell me which documents you need and the next step.",
+    "I will send photos of my documents here. Please tell me the next step.",
+  waDocsTitle: "📎 Documents I will send:",
   newApproval: "Need a new labour approval? See the process and documents →",
 
   bookFrom: "From",
