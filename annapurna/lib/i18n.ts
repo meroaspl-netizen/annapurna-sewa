@@ -64,6 +64,9 @@ const ne = {
   statTikTok: "TikTok फलोअर",
 
   teamLabel: "हाम्रो टिम",
+  directorLabel: "सञ्चालकको सन्देश",
+  directorRead: "पूरा सन्देश पढ्नुहोस्",
+  bannerNotGovernment: "अन्नपूर्ण सेवा निजी सहजीकरण संस्था हो, सरकारी निकाय होइन।",
   teamTitle: "अन्नपूर्ण सेवाका सदस्यहरू",
   teamNote: "तपाईंको कामप्रति समर्पित टिम",
 
@@ -373,6 +376,9 @@ const en: Dictionary = {
   statTikTok: "TikTok followers",
 
   teamLabel: "Our Team",
+  directorLabel: "A message from our director",
+  directorRead: "Read the full message",
+  bannerNotGovernment: "Annapurna Sewa is a private help service, not a government office.",
   teamTitle: "Meet the people behind Annapurna Sewa",
   teamNote: "Dedicated professionals committed to your success",
 

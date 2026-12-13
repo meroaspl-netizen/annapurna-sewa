@@ -10,6 +10,7 @@ import { Hero } from "@/components/hero/Hero";
 import { ServiceTiles } from "@/components/services/ServiceTiles";
 import { Stats } from "@/components/stats/Stats";
 import { Team } from "@/components/team/Team";
+import { DirectorNote } from "@/components/team/DirectorNote";
 import { Footer } from "@/components/footer/Footer";
 
 export function HomePage({ lang }: { lang: Lang }) {
@@ -29,6 +30,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <FlagsMarquee />
         <Hero lang={lang} />
         <ServiceTiles lang={lang} />
+        <DirectorNote lang={lang} />
         <Stats />
         <Team lang={lang} />
       </main>

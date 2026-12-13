@@ -1,5 +1,6 @@
 import { TEAM } from "@/lib/content";
 import { getDictionary, type Lang } from "@/lib/i18n";
+import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
 
 const ACCENT_CLASSES: Record<string, string> = {
@@ -29,11 +30,21 @@ export function Team({ lang }: { lang: Lang }) {
         {TEAM.map((member, index) => (
           <Reveal key={member.name.en} variant={index === 0 ? "left" : index === 2 ? "right" : "scale"}>
             <div className="flex items-center gap-4">
-              <div
-                className={`flex size-12 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white ${ACCENT_CLASSES[member.accent]}`}
-              >
-                {member.initials}
-              </div>
+              {"photo" in member ? (
+                <Image
+                  src={member.photo}
+                  alt={member.name[lang]}
+                  width={56}
+                  height={56}
+                  className="size-14 shrink-0 rounded-full object-cover shadow ring-2 ring-white"
+                />
+              ) : (
+                <div
+                  className={`flex size-14 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white ${ACCENT_CLASSES[member.accent]}`}
+                >
+                  {member.initials}
+                </div>
+              )}
               <div>
                 <p className="font-semibold text-dark">{member.name[lang]}</p>
                 <p className="text-sm text-muted">{member.role[lang]}</p>

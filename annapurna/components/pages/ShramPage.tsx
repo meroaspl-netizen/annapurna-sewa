@@ -3,6 +3,7 @@ import { getFaq } from "@/lib/site-content";
 import { FeeTable } from "@/components/calculator/FeeTable";
 import { PermitCard } from "@/components/services/PermitCard";
 import { FaqAccordion } from "@/components/ui/Disclosure";
+import { ServiceBanner } from "@/components/services/ServiceBanner";
 import { ServicePage } from "./ServicePage";
 
 export function ShramPage({ lang }: { lang: Lang }) {
@@ -15,6 +16,7 @@ export function ShramPage({ lang }: { lang: Lang }) {
       title={t.shramPageTitle}
       intro={t.shramPageIntro}
     >
+      <ServiceBanner id="shram" />
       <div className="mx-auto max-w-xl px-4 py-8 sm:px-6">
         <PermitCard />
       </div>

@@ -3,6 +3,7 @@ import { ArrowRight, Hospital } from "lucide-react";
 import { fill, getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { SSF_HOSPITALS } from "@/lib/ssf-hospitals";
 import { SsfSection } from "@/components/ssf/SsfSection";
+import { ServiceBanner } from "@/components/services/ServiceBanner";
 import { ServicePage } from "./ServicePage";
 
 export function SsfPage({ lang }: { lang: Lang }) {
@@ -15,6 +16,7 @@ export function SsfPage({ lang }: { lang: Lang }) {
       title={t.ssfTitle}
       intro={t.ssfPageIntro}
     >
+      <ServiceBanner id="ssf" />
       <div className="mx-auto max-w-5xl px-4 pt-5 sm:px-6">
         <Link
           href={PATHS.ssfHospitals[lang]}

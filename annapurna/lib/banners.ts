@@ -1,0 +1,97 @@
+import type { Localized } from "./i18n";
+
+/**
+ * Photo banners at the top of the renewal, police and SSF pages.
+ * The photos come from the owner's own banners with the sample documents blurred
+ * and the government, police and SSF emblems left out: we are a private helper,
+ * not a government office, so the site must not look like one.
+ */
+export interface ServiceBanner {
+  image: string;
+  kicker: Localized;
+  title: Localized;
+  subtitle: Localized;
+  pointsTitle: Localized;
+  points: Localized[];
+  button: Localized;
+  message: Localized;
+  slogan?: Localized;
+}
+
+export const BANNERS = {
+  shram: {
+    image: "/images/banners/shram.webp",
+    kicker: { ne: "श्रम नवीकरण (Labour Permit Renewal)", en: "Labour permit renewal" },
+    title: { ne: "श्रम नवीकरण गर्ने समय भयो?", en: "Time to renew your labour permit?" },
+    subtitle: { ne: "सहजीकरण सेवा, शुल्क पहिल्यै प्रस्ट", en: "Help with the process, fees made clear first" },
+    pointsTitle: { ne: "हामीले गर्ने सेवाहरू", en: "What we do" },
+    points: [
+      { ne: "श्रम नवीकरण आवेदन सहजीकरण", en: "Help with the renewal application" },
+      { ne: "कागजात जाँच र प्रक्रिया मार्गदर्शन", en: "Document check and step-by-step guidance" },
+      { ne: "अनलाइन आवेदन (वैदेशिक रोजगार प्रणाली)", en: "Online application (Foreign Employment system)" },
+      { ne: "अस्वीकृत (reject) भएको आवेदन मिलाउन सहयोग", en: "Help when an application is rejected" },
+      { ne: "उही वा नयाँ कम्पनी, दुवैका लागि सहयोग", en: "Same company or a new one" },
+    ],
+    button: { ne: "आजै WhatsApp गर्नुहोस्", en: "Message us on WhatsApp" },
+    message: { ne: "नमस्कार, मलाई श्रम नवीकरणमा सहयोग चाहियो।", en: "Hello, I need help renewing my labour permit." },
+  },
+  police: {
+    image: "/images/banners/police.webp",
+    kicker: { ne: "MOFA प्रमाणीकरणसहित", en: "With MOFA attestation" },
+    title: { ne: "नेपाल प्रहरी क्लियरेन्स रिपोर्ट", en: "Nepal Police Clearance Report" },
+    subtitle: {
+      ne: "नेपाल प्रहरीबाट जारी हुने प्रमाणपत्र, जसले तपाईंको आपराधिक अभिलेख नभएको पुष्टि गर्छ।",
+      en: "A certificate from Nepal Police confirming you have no criminal record.",
+    },
+    pointsTitle: { ne: "कहाँ-कहाँ चाहिन्छ?", en: "Where is it needed?" },
+    points: [
+      { ne: "विदेश अध्ययन (Study Visa)", en: "Study abroad (study visa)" },
+      { ne: "वैदेशिक रोजगार (Work Visa)", en: "Foreign employment (work visa)" },
+      { ne: "स्थायी बसोबास (Permanent Residence)", en: "Permanent residence" },
+      { ne: "अन्य कानुनी तथा सरकारी प्रयोजन", en: "Other legal and official purposes" },
+    ],
+    button: { ne: "आजै आवेदन गर्न WhatsApp गर्नुहोस्", en: "Apply today on WhatsApp" },
+    message: { ne: "नमस्कार, मलाई प्रहरी रिपोर्ट (MOFA सहित) बनाउन सहयोग चाहियो।", en: "Hello, I need help getting a police report with MOFA attestation." },
+  },
+  ssf: {
+    image: "/images/banners/ssf.webp",
+    kicker: { ne: "सामाजिक सुरक्षा कोष (SSF)", en: "Social Security Fund (SSF)" },
+    title: { ne: "आजै KYC अपडेट गर्नुहोस्!", en: "Update your KYC today!" },
+    subtitle: { ne: "KYC अपडेट भएपछि यी सुविधा पाउन सजिलो हुन्छ", en: "With your KYC up to date, these benefits are easier to claim" },
+    pointsTitle: { ne: "KYC अपडेटपछि पाउनुहुने सुविधा", en: "Benefits after a KYC update" },
+    points: [
+      { ne: "औषधि उपचार र प्रसूति सुविधा", en: "Medical treatment and maternity" },
+      { ne: "दुर्घटना सुरक्षा तथा उपचार खर्च", en: "Accident protection and treatment costs" },
+      { ne: "अशक्त भए मासिक पेन्सन", en: "Monthly pension if disabled" },
+      { ne: "आश्रित परिवारका लागि सुरक्षा (बालबालिकाको शिक्षा भत्तासहित)", en: "Protection for dependants, including children's education allowance" },
+      { ne: "६० वर्षपछि वृद्धावस्था सुरक्षा (पेन्सन)", en: "Old-age protection (pension) after 60" },
+    ],
+    button: { ne: "KYC का लागि WhatsApp गर्नुहोस्", en: "Message us for KYC" },
+    message: { ne: "नमस्कार, मलाई SSF KYC अपडेट गर्न सहयोग चाहियो।", en: "Hello, I need help updating my SSF KYC." },
+    slogan: { ne: "तपाईंको सामाजिक सुरक्षा, तपाईंको सुरक्षित भविष्य!", en: "Your social security, your secure future!" },
+  },
+} satisfies Record<string, ServiceBanner>;
+
+export const DIRECTOR = {
+  photo: "/images/team/suraj.webp",
+  name: { ne: "सुरज अधिकारी", en: "Suraj Adhikari" },
+  role: { ne: "सञ्चालक, अन्नपूर्ण सेवा प्रा. लि.", en: "Director, Annapurna Sewa Pvt. Ltd." },
+  quote: {
+    ne: "विदेशमा पसिना बगाउने हरेक नेपालीको काम सजिलो र पारदर्शी होस् भन्ने हाम्रो उद्देश्य हो।",
+    en: "Our aim is simple: every Nepali working abroad deserves paperwork that is easy and honest.",
+  },
+  message: {
+    ne: [
+      "नमस्कार। म सुरज अधिकारी, अन्नपूर्ण सेवा प्रा. लि. को सञ्चालक।",
+      "विदेशमा काम गर्ने धेरै दाजुभाइ दिदीबहिनीले सानो कामका लागि पनि धेरै पैसा र समय गुमाएको मैले नजिकबाट देखेको छु। त्यसैले हाम्रो नियम सरल छ: पहिले हामी सिकाउँछौँ। आफैँ गर्न सक्नुहुन्छ भने आफैँ गर्नुहोस्। नसक्नेलाई मात्र हामी सहयोग गर्छौँ, शुल्क पहिल्यै प्रस्ट भनेर।",
+      "सरकारी रकम कति र हाम्रो शुल्क कति भनेर छुट्टाछुट्टै देखाउँछौँ। कुनै प्रश्न छ भने WhatsApp मा सिधै सोध्नुहोस्।",
+      "धन्यवाद। 🙏",
+    ],
+    en: [
+      "Namaste. I am Suraj Adhikari, director of Annapurna Sewa Pvt. Ltd.",
+      "I have seen many brothers and sisters working abroad lose money and time over small tasks. So our rule is simple: first we teach. If you can do it yourself, please do. We help only those who cannot, with the fee made clear first.",
+      "We always show the government amount and our fee separately. If you have a question, ask us directly on WhatsApp.",
+      "Thank you. 🙏",
+    ],
+  },
+} as const;
