@@ -14,7 +14,7 @@ const Schema = z.object({
   newShram: z.object({ firstTime: list.min(1), changedCountry: list.min(1) }),
 });
 
-const DOCS = Schema.parse(json);
+export const DOCS = Schema.parse(json);
 
 export type PoliceChoice = "married" | "unmarried";
 export type PassportChoice = "new" | "renewal";

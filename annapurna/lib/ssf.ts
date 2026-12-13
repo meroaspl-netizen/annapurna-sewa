@@ -13,7 +13,7 @@ const SsfSchema = z.object({
   kyc: z.object({ common: list, married: list, unmarried: list }),
 });
 
-const SSF = SsfSchema.parse(ssfJson);
+export const SSF = SsfSchema.parse(ssfJson);
 
 export type MaritalStatus = "married" | "unmarried";
 

@@ -5,6 +5,30 @@ import { CheckCircle2, MessageCircle } from "lucide-react";
 import { BANNERS } from "@/lib/banners";
 import { useLang } from "@/components/ui/LangProvider";
 import { useSendWhatsApp } from "@/components/ui/useSendWhatsApp";
+import type { Dictionary, Lang } from "@/lib/i18n";
+import { PERMIT_DOCUMENTS } from "@/lib/site-content";
+import { DOCS } from "@/lib/document-services";
+import { SSF } from "@/lib/ssf";
+import { documentLines } from "@/lib/whatsapp";
+
+type Item = { ne: string; en: string };
+
+/** Every document the service can need, the conditional ones marked, for the banner's request. */
+function bannerDocuments(id: keyof typeof BANNERS, lang: Lang, t: Dictionary): string[] {
+  const plain = (items: readonly Item[]) => items.map((item) => item[lang]);
+  const marked = (items: readonly Item[], label: string) => items.map((item) => `${item[lang]} ${label}`);
+  const extra = (all: readonly Item[], base: readonly Item[]) => all.filter((item) => !base.some((b) => b.en === item.en));
+  if (id === "shram") {
+    return [
+      ...plain(PERMIT_DOCUMENTS.sameCompany),
+      ...marked(extra(PERMIT_DOCUMENTS.changedCompany, PERMIT_DOCUMENTS.sameCompany), t.waIfChanged),
+    ];
+  }
+  if (id === "police") {
+    return [...plain(DOCS.police.common), ...marked(DOCS.police.married, t.waIfMarried), ...marked(DOCS.police.unmarried, t.waIfUnmarried)];
+  }
+  return [...plain(SSF.kyc.common), ...marked(SSF.kyc.married, t.waIfMarried), ...marked(SSF.kyc.unmarried, t.waIfUnmarried)];
+}
 
 /** Photo banner at the top of a service page, with one WhatsApp button. */
 export function ServiceBanner({ id }: { id: keyof typeof BANNERS }) {
@@ -52,7 +76,7 @@ export function ServiceBanner({ id }: { id: keyof typeof BANNERS }) {
 
           <button
             type="button"
-            onClick={() => send(b.message[lang])}
+            onClick={() => send([b.message[lang], ...documentLines(t.waDocsTitle, bannerDocuments(id, lang, t)), "", t.kycMessageEnd].join("\n"))}
             className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-red-700 px-5 py-3 font-bold text-white shadow-md transition-transform hover:-translate-y-0.5 sm:w-auto"
           >
             <MessageCircle className="size-5" aria-hidden="true" />

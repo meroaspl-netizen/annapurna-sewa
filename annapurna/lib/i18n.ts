@@ -200,6 +200,9 @@ const ne = {
   permitMessage: "नमस्कार, मलाई श्रम स्वीकृति नवीकरण गर्नु छ।",
   permitMessageEnd: "म कागजातका फोटो यहीँ पठाउँछु। कृपया अर्को चरण बताइदिनुहोस्।",
   waDocsTitle: "📎 पठाउने कागजात:",
+  waIfChanged: "(कम्पनी परिवर्तन भए)",
+  waIfMarried: "(विवाहित भए)",
+  waIfUnmarried: "(अविवाहित भए)",
   newApproval: "नयाँ श्रम गर्ने हो? प्रक्रिया र कागजात हेर्नुहोस् →",
 
   bookFrom: "कहाँबाट",
@@ -653,6 +656,9 @@ const en: Dictionary = {
   permitMessageEnd:
     "I will send photos of my documents here. Please tell me the next step.",
   waDocsTitle: "📎 Documents I will send:",
+  waIfChanged: "(if you changed company)",
+  waIfMarried: "(if married)",
+  waIfUnmarried: "(if unmarried)",
   newApproval: "Need a new labour approval? See the process and documents →",
 
   bookFrom: "From",
