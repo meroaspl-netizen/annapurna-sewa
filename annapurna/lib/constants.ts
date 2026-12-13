@@ -15,6 +15,9 @@ export const WHATSAPP_NUMBER = "9779861208179";
 /** E.164 format, for tel: links and JSON-LD telephone. */
 export const PHONE_E164 = "+9779861208179";
 export const PHONE_DISPLAY = "+977 986-1208179";
+/** Office landline, from the owner on 2026-12-13. Calls only, no WhatsApp. */
+export const LANDLINE_E164 = "+97714516816";
+export const LANDLINE_DISPLAY = "01-4516816";
 
 /** The company page. facebook.com/annapurna.sewa belongs to another business. */
 export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61560812296686";

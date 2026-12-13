@@ -7,6 +7,8 @@ import {
   MAPS_URL,
   PHONE_DISPLAY,
   PHONE_E164,
+  LANDLINE_DISPLAY,
+  LANDLINE_E164,
   REGISTRATION_NUMBER,
   TIKTOK_URL,
   WHATSAPP_NUMBER,
@@ -52,6 +54,13 @@ export function Footer({ lang }: { lang: Lang }) {
           >
             <Phone className="size-4 shrink-0" aria-hidden="true" />
             {PHONE_DISPLAY}
+          </a>
+          <a
+            href={`tel:${LANDLINE_E164}`}
+            className="mt-2 flex items-center gap-2 text-sm text-white/80 hover:text-white"
+          >
+            <Phone className="size-4 shrink-0" aria-hidden="true" />
+            {t.landlineLabel}: {LANDLINE_DISPLAY}
           </a>
           <div className="mt-2 flex items-start gap-2 text-sm text-white/80">
             <Clock className="mt-0.5 size-4 shrink-0" aria-hidden="true" />

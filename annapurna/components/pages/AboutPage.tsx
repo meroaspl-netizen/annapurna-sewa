@@ -7,6 +7,8 @@ import {
   MAPS_URL,
   PHONE_DISPLAY,
   PHONE_E164,
+  LANDLINE_DISPLAY,
+  LANDLINE_E164,
   REGISTRATION_NUMBER,
   TIKTOK_URL,
 } from "@/lib/constants";
@@ -144,6 +146,14 @@ export function AboutPage({ lang }: { lang: Lang }) {
                   {PHONE_DISPLAY}
                 </a>{" "}
                 {t.aboutPhoneNote}
+                <br />
+                {t.landlineLabel}:{" "}
+                <a
+                  href={`tel:${LANDLINE_E164}`}
+                  className="font-semibold underline hover:text-primary-dark"
+                >
+                  {LANDLINE_DISPLAY}
+                </a>
               </dd>
             </div>
             <div className="flex gap-3">

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { MapPin, Menu, Phone, X } from "lucide-react";
-import { ADDRESS_DISPLAY, MAPS_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_MESSAGES } from "@/lib/constants";
+import { ADDRESS_DISPLAY, LANDLINE_DISPLAY, LANDLINE_E164, MAPS_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_MESSAGES } from "@/lib/constants";
 import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { MENU_GROUPS } from "@/lib/menu";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -115,6 +115,10 @@ export function SiteMenu({ lang }: { lang: Lang }) {
                 <a href={`tel:${PHONE_E164}`} className="mt-2 flex items-center gap-2 px-2 py-1.5 text-sm font-semibold text-dark">
                   <Phone className="size-4 text-green-700" aria-hidden="true" />
                   {PHONE_DISPLAY}
+                </a>
+                <a href={`tel:${LANDLINE_E164}`} className="flex items-center gap-2 px-2 py-1.5 text-sm font-semibold text-dark">
+                  <Phone className="size-4 text-green-700" aria-hidden="true" />
+                  {t.landlineLabel}: {LANDLINE_DISPLAY}
                 </a>
                 <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2 px-2 py-1.5 text-sm text-dark/80">
                   <MapPin className="mt-0.5 size-4 shrink-0 text-green-700" aria-hidden="true" />
