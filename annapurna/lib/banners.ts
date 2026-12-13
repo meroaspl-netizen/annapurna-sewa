@@ -73,7 +73,7 @@ export const BANNERS = {
 } satisfies Record<string, ServiceBanner>;
 
 export const DIRECTOR = {
-  photo: "/images/team/director.webp",
+  photo: "/images/team/suraj.webp",
   name: { ne: "सुरज अधिकारी", en: "Suraj Adhikari" },
   role: { ne: "सञ्चालक, अन्नपूर्ण सेवा प्रा. लि.", en: "Director, Annapurna Sewa Pvt. Ltd." },
   quote: {

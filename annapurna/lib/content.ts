@@ -25,7 +25,7 @@ export const TEAM: TeamMember[] = [
     name: { ne: "सुरज अधिकारी", en: "Suraj Adhikari" },
     role: { ne: "सह-संस्थापक तथा सञ्चालन", en: "Co-founder & Operations" },
     initials: "SA",
-    photo: "/images/team/director.webp",
+    photo: "/images/team/suraj.webp",
     accent: "blue",
   },
   {
