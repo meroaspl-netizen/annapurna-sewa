@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CheckCircle2, Clock, FileText } from "lucide-react";
-import { PATHS } from "@/lib/i18n";
-import { FEE_GROUPS, feeBreakdown, formatNpr } from "@/lib/fees";
-import { FeeBreakdown } from "@/components/calculator/FeeBreakdown";
+import { CheckCircle2, Clock, FileText, ShieldCheck } from "lucide-react";
+import { fill, PATHS } from "@/lib/i18n";
+import { FEE_GROUPS, feeBreakdown, formatNprFor } from "@/lib/fees";
+import { cn } from "@/lib/cn";
 import {
   PERMIT_DOCUMENTS,
   PROCESSING_TIME,
@@ -37,7 +37,7 @@ export function PermitCard() {
   const result =
     group && company
       ? {
-          age: group.label[lang],
+          age: group.short[lang],
           company: company === "same" ? t.calcSame : t.calcChanged,
           group,
           kind:
@@ -63,8 +63,8 @@ export function PermitCard() {
         "",
         `• ${t.waMyAge}: ${result.age}`,
         `• ${t.permitCompany}: ${result.company}`,
-        `• ${t.permitTotal}: ${formatNpr(result.fee.total)}`,
-        `  (${t.splitGovernment} ${formatNpr(result.fee.government)}, ${t.splitOurs} ${formatNpr(result.fee.ours)}, ${t.splitOnline} ${formatNpr(result.fee.online)})`,
+        `• ${t.permitTotalTitle}: ${formatNprFor(result.fee.total, lang)}`,
+        `  (${t.permitTotalNote})`,
         `• ${t.permitTime}: ${result.time}`,
         ...documentLines(
           t.waDocsTitle,
@@ -87,15 +87,40 @@ export function PermitCard() {
           {t.permitAge}
         </legend>
         <div className="grid gap-2">
-          {FEE_GROUPS.map((option) => (
-            <ChoiceButton
-              key={option.id}
-              name="permitAge"
-              label={option.label[lang]}
-              checked={option.id === groupId}
-              onSelect={() => setGroupId(option.id)}
-            />
-          ))}
+          {FEE_GROUPS.map((option) => {
+            const checked = option.id === groupId;
+            return (
+              <label
+                key={option.id}
+                className={cn(
+                  "flex cursor-pointer items-center gap-3 rounded-xl border-2 px-3 py-2.5 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary",
+                  checked ? "border-primary-dark bg-primary/10 shadow-sm" : "border-black/10 bg-white hover:border-primary/40",
+                )}
+              >
+                <input type="radio" name="permitAge" checked={checked} onChange={() => setGroupId(option.id)} className="sr-only" />
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "flex size-5 shrink-0 items-center justify-center rounded-full border-2",
+                    checked ? "border-primary-dark" : "border-black/30",
+                  )}
+                >
+                  {checked && <span className="size-2.5 rounded-full bg-primary-dark" />}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-base font-bold text-dark">{fill(t.permitAgeTitle, { range: option.short[lang] })}</span>
+                  <span className="flex items-center gap-1 text-xs text-dark/70">
+                    <ShieldCheck className="size-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
+                    {fill(t.permitPackageSub, { amount: formatNprFor(option.insurance, lang) })}
+                  </span>
+                </span>
+                <span className="shrink-0 text-right">
+                  <span className="block text-sm font-extrabold text-primary-dark">{formatNprFor(option.sameCompany, lang)}</span>
+                  <span className="block text-[11px] text-dark/60">{t.permitFrom}</span>
+                </span>
+              </label>
+            );
+          })}
         </div>
       </fieldset>
 
@@ -140,7 +165,12 @@ export function PermitCard() {
       <div aria-live="polite" className="my-4 rounded-xl bg-primary/5 p-4">
         {result ? (
           <>
-            <FeeBreakdown group={result.group} company={result.kind} />
+            <p className="text-sm font-semibold text-dark">{t.permitTotalTitle}</p>
+            <p className="mt-1 text-3xl font-extrabold text-primary-dark">{formatNprFor(result.fee.total, lang)}</p>
+            <p className="mt-1 flex items-start gap-1.5 text-xs leading-relaxed text-dark/75">
+              <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
+              {t.permitTotalNote}
+            </p>
             <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-dark">
               <Clock
                 className="size-4 shrink-0 text-primary"

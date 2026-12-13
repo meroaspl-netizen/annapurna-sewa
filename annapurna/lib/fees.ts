@@ -21,6 +21,8 @@ const FeesSchema = z
       z.object({
         id: z.string().min(1),
         label: z.object({ ne: z.string().min(1), en: z.string().min(1) }),
+        /** Plain range for the renewal card; the calculator keeps the month-exact label. */
+        short: z.object({ ne: z.string().min(1), en: z.string().min(1) }),
         insurance: amount,
         from: age,
         under: age,
@@ -94,6 +96,12 @@ export function ageInMonths(birthDate: string, today: Date): number {
 /** The fee group for an age in completed months, or undefined if out of range. */
 export function findFeeGroup(months: number): FeeGroup | undefined {
   return FEE_GROUPS.find((group) => months >= toMonths(group.from) && months < toMonths(group.under));
+}
+
+/** An amount in rupees, in Nepali digits on the Nepali site. */
+export function formatNprFor(value: number, lang: "ne" | "en"): string {
+  const digits = value.toLocaleString("en-IN");
+  return lang === "ne" ? `रु ${digits.replace(/\d/g, (d) => "०१२३४५६७८९".charAt(Number(d)))}` : `Rs ${digits}`;
 }
 
 export function formatNpr(value: number): string {

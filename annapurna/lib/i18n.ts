@@ -191,6 +191,11 @@ const ne = {
 
   permitAge: "तपाईंको उमेर",
   waMyAge: "मेरो उमेर",
+  permitPackageSub: "बिमा {amount} सहित सबै समावेश",
+  permitFrom: "देखि",
+  permitAgeTitle: "उमेर {range}",
+  permitTotalTitle: "श्रम स्वीकृति नवीकरण (डकुमेन्टेसन सेवा)",
+  permitTotalNote: "सामाजिक सुरक्षा, कल्याणकारी कोष र बिमासहित सबै शुल्क समावेश",
   permitDocs: "चाहिने कागजात (WhatsApp मा पठाउनुहोस्)",
   permitCompany: "कम्पनी",
   permitTotal: "जम्मा लाग्ने रकम",
@@ -646,6 +651,11 @@ const en: Dictionary = {
 
   permitAge: "Your age",
   waMyAge: "My age",
+  permitPackageSub: "Everything included, with insurance {amount}",
+  permitFrom: "from",
+  permitAgeTitle: "Age {range}",
+  permitTotalTitle: "Labour approval renewal (documentation service)",
+  permitTotalNote: "Social security, welfare fund, insurance and all fees included",
   permitDocs: "Documents needed (send them on WhatsApp)",
   permitCompany: "Company",
   permitTotal: "Total you pay",
