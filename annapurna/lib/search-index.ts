@@ -1,0 +1,72 @@
+// Everything the question search can find, gathered from the same content the
+// site already shows. Change a question or a page and the search follows.
+
+import { newShramDocuments, passportDocuments, policeDocuments } from "./document-services";
+import { getDictionary, PATHS, type Lang } from "./i18n";
+import type { SearchEntry } from "./search";
+import { getFaq, PERMIT_DOCUMENTS } from "./site-content";
+import { getKycDocuments, getSsfFaq } from "./ssf";
+
+/** A renewal question about the police report or refunds reads best next to that page. */
+function pageFor(question: string, fallback: keyof typeof PATHS): keyof typeof PATHS {
+  if (/पुलिस|प्रहरी|police/i.test(question)) return "police";
+  if (/फिर्ता|refund/i.test(question)) return "refund";
+  return fallback;
+}
+
+export function getSearchEntries(lang: Lang): SearchEntry[] {
+  const t = getDictionary(lang);
+  const lines = (items: string[]) => items.join(" · ");
+  const faq = (
+    items: { question: string; answer: string }[],
+    topic: string,
+    page: keyof typeof PATHS,
+  ): SearchEntry[] =>
+    items.map((item) => ({
+      kind: "faq",
+      title: item.question,
+      body: item.answer,
+      href: PATHS[page === "shram" ? pageFor(item.question, page) : page][lang],
+      topic,
+    }));
+  const page = (pageKey: keyof typeof PATHS, title: string, body: string): SearchEntry => ({
+    kind: "page",
+    title,
+    body,
+    href: PATHS[pageKey][lang],
+    topic: t.searchTopicPage,
+  });
+  const kyc = (status: "married" | "unmarried") => {
+    const docs = getKycDocuments(status, lang);
+    return [...docs.common, ...docs.extra];
+  };
+
+  return [
+    ...faq([...getFaq("documents", lang), ...getFaq("permit", lang)], t.faqPermit, "shram"),
+    ...faq(getFaq("flight", lang), t.faqFlight, "ticket"),
+    ...faq(getSsfFaq(lang), t.faqSsf, "ssf"),
+    page(
+      "shram",
+      t.tileShramTitle,
+      `${t.shramPageIntro} ${lines(PERMIT_DOCUMENTS.sameCompany.map((d) => d[lang]))} ${lines(PERMIT_DOCUMENTS.changedCompany.map((d) => d[lang]))}`,
+    ),
+    page(
+      "newShram",
+      t.tileNewShramTitle,
+      `${t.newShramPageIntro} ${lines(newShramDocuments("firstTime", lang))} ${lines(newShramDocuments("changedCountry", lang))}`,
+    ),
+    page("ticket", t.tileTicketTitle, t.ticketPageIntro),
+    page("ssf", t.tileSsfTitle, `${t.ssfPageIntro} ${lines(kyc("married"))} ${lines(kyc("unmarried"))}`),
+    page(
+      "police",
+      t.tilePoliceTitle,
+      `${t.policePageIntro} ${lines(policeDocuments("married", lang))}`,
+    ),
+    page(
+      "passport",
+      t.tilePassportTitle,
+      `${t.passportPageIntro} ${lines(passportDocuments("renewal", lang))}`,
+    ),
+    page("refund", t.tileRefundTitle, `${t.refundPageIntro} ${t.tileRefundText}`),
+  ];
+}

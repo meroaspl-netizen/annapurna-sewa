@@ -7,6 +7,7 @@ import {
   Briefcase,
   FileText,
   MessageCircleQuestion,
+  Search,
   ReceiptText,
   Plane,
   ShieldCheck,
@@ -25,7 +26,8 @@ interface Tile {
     | "police"
     | "passport"
     | "faq"
-    | "refund";
+    | "refund"
+    | "ask";
   Icon: LucideIcon;
   title: string;
   text: string;
@@ -98,6 +100,16 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       },
     },
     {
+      page: "ask",
+      Icon: Search,
+      title: t.tileAskTitle,
+      text: t.tileAskText,
+      tone: {
+        badge: "from-teal-500 to-teal-700",
+        card: "border-teal-200 bg-teal-50/80 hover:border-teal-400",
+      },
+    },
+    {
       page: "faq",
       Icon: MessageCircleQuestion,
       title: t.tileFaqTitle,
@@ -118,12 +130,10 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       },
     },
   ];
-  const tiles = allTiles.filter(
-    (tile) => tile.page !== "faq" && tile.page !== "refund",
-  );
-  const infoTiles = allTiles.filter(
-    (tile) => tile.page === "faq" || tile.page === "refund",
-  );
+  const isInfo = (tile: Tile) =>
+    tile.page === "ask" || tile.page === "faq" || tile.page === "refund";
+  const tiles = allTiles.filter((tile) => !isInfo(tile));
+  const infoTiles = allTiles.filter(isInfo);
   const trust = [t.trustFees, t.trustWhatsApp, t.trustTeach, t.trustRegistered];
 
   const renderTile = ({ page, Icon, title, text, tone }: Tile) => (
@@ -198,7 +208,7 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       <h3 className="mt-10 text-center text-lg font-bold text-dark">
         {t.tilesInfoTitle}
       </h3>
-      <div className="mx-auto mt-4 grid max-w-3xl gap-4 md:grid-cols-2">
+      <div className="mt-4 grid gap-4 md:grid-cols-3">
         {infoTiles.map(renderTile)}
       </div>
     </section>
