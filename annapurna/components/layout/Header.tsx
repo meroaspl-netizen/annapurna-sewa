@@ -4,6 +4,7 @@ import { Globe } from "lucide-react";
 import { getDictionary, LANGS, PATHS, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { HEADER_HEIGHT_PX } from "./layoutConstants";
+import { SiteMenu } from "./SiteMenu";
 
 const LANG_LABELS = { ne: "ने", en: "EN" } as const;
 
@@ -24,18 +25,18 @@ export function Header({ lang, page }: { lang: Lang; page: keyof typeof PATHS })
           </div>
         </Link>
 
-        <div className="flex shrink-0 items-center gap-4">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <Link
             href={PATHS.notices[lang]}
-            className="text-xs font-semibold text-dark hover:text-primary-dark sm:text-sm"
+            className="hidden text-sm font-semibold text-dark hover:text-primary-dark md:inline"
           >
             {t.noticesTitle}
           </Link>
           <nav
             aria-label="Language / भाषा"
-            className="flex items-center gap-1 rounded-full border border-black/10 p-1 pl-2.5 text-xs font-semibold"
+            className="flex items-center gap-1 rounded-full border border-black/10 p-1 text-xs font-semibold sm:pl-2.5"
           >
-            <Globe className="size-3.5 text-muted" aria-hidden="true" />
+            <Globe className="hidden size-3.5 text-muted sm:block" aria-hidden="true" />
             {LANGS.map((option) => (
               <Link
                 key={option}
@@ -53,6 +54,7 @@ export function Header({ lang, page }: { lang: Lang; page: keyof typeof PATHS })
               </Link>
             ))}
           </nav>
+          <SiteMenu lang={lang} />
         </div>
       </div>
     </header>

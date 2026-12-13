@@ -254,13 +254,28 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
   ];
   // Renewal, SSF KYC, police reports and tickets are most of our work, so they come first.
   const MAIN: Tile["page"][] = ["shram", "ssf", "police", "ticket"];
-  const INFO: Tile["page"][] = ["official", "reminder", "welfare", "fraud", "documents", "nid", "ask", "faq", "refund"];
+  const MORE: Tile["page"][] = ["newShram", "visa", "ssfHospitals", "passport", "embassy", "licence"];
+  const INFO: Tile["page"][] = ["official", "reminder", "ask", "fraud", "welfare", "documents", "nid", "faq", "refund"];
   const byPage = (pages: Tile["page"][]) =>
     pages.map((page) => allTiles.find((tile) => tile.page === page)!);
   const mainTiles = byPage(MAIN);
   const infoTiles = byPage(INFO);
-  const moreTiles = allTiles.filter(
-    (tile) => !MAIN.includes(tile.page) && !INFO.includes(tile.page),
+  const moreTiles = byPage(MORE);
+  // Show the first row, keep the rest one tap away so the home page stays short.
+  const SHOWN = 3;
+  const collapsible = (tiles: Tile[]) => (
+    <>
+      {row(tiles.slice(0, SHOWN))}
+      {tiles.length > SHOWN && (
+        <details className="group mt-4">
+          <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-2 rounded-full border-2 border-primary/30 bg-white px-5 py-2.5 font-bold text-primary-dark shadow-sm hover:border-primary [&::-webkit-details-marker]:hidden">
+            <span className="group-open:hidden">{fill(t.tilesShowAll, { count: tiles.length - SHOWN })} ▾</span>
+            <span className="hidden group-open:inline">{t.tilesShowLess} ▴</span>
+          </summary>
+          {row(tiles.slice(SHOWN))}
+        </details>
+      )}
+    </>
   );
   const row = (tiles: Tile[], perRow: 2 | 3 = 3) => (
     <div className="mt-4 flex flex-wrap justify-center gap-4">
@@ -351,13 +366,11 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       <h3 className="mt-10 text-center text-lg font-bold text-dark">
         {t.tilesMoreTitle}
       </h3>
-      {row(moreTiles)}
+      {collapsible(moreTiles)}
       <h3 className="mt-10 text-center text-lg font-bold text-dark">
         {t.tilesInfoTitle}
       </h3>
-      <div>
-        {row(infoTiles)}
-      </div>
+      {collapsible(infoTiles)}
     </section>
   );
 }
