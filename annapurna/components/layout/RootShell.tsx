@@ -1,4 +1,5 @@
 import { Poppins, Noto_Sans_Devanagari } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import type { Lang } from "@/lib/i18n";
 import { FeeCalculator } from "@/components/calculator/FeeCalculator";
 import { BackgroundLayer } from "@/components/layout/BackgroundLayer";
@@ -37,6 +38,8 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
             <FloatingWhatsApp />
           </ToastProvider>
         </LangProvider>
+        {/* Visitor counts for the owner's Vercel dashboard only: no cookies, nothing shown on the site. */}
+        <Analytics />
       </body>
     </html>
   );
