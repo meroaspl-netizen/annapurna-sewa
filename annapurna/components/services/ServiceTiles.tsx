@@ -167,8 +167,8 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       },
     },
   ];
-  // Renewal, SSF KYC and police reports are most of our work, so they come first.
-  const MAIN: Tile["page"][] = ["shram", "ssf", "police"];
+  // Renewal, SSF KYC, police reports and tickets are most of our work, so they come first.
+  const MAIN: Tile["page"][] = ["shram", "ssf", "police", "ticket"];
   const INFO: Tile["page"][] = ["reminder", "welfare", "ask", "faq", "refund"];
   const byPage = (pages: Tile["page"][]) =>
     pages.map((page) => allTiles.find((tile) => tile.page === page)!);
@@ -177,10 +177,13 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
   const moreTiles = allTiles.filter(
     (tile) => !MAIN.includes(tile.page) && !INFO.includes(tile.page),
   );
-  const row = (tiles: Tile[]) => (
+  const row = (tiles: Tile[], perRow: 2 | 3 = 3) => (
     <div className="mt-4 flex flex-wrap justify-center gap-4">
       {tiles.map((tile) => (
-        <div key={tile.page} className="flex w-full md:w-[calc((100%-2rem)/3)]">
+        <div
+          key={tile.page}
+          className={cn("flex w-full", perRow === 2 ? "md:w-[calc((100%-1rem)/2)]" : "md:w-[calc((100%-2rem)/3)]")}
+        >
           {renderTile(tile)}
         </div>
       ))}
@@ -258,7 +261,7 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       <h3 className="mt-8 text-center text-lg font-bold text-dark">
         {t.tilesMainTitle}
       </h3>
-      {row(mainTiles)}
+      {row(mainTiles, 2)}
       <h3 className="mt-10 text-center text-lg font-bold text-dark">
         {t.tilesMoreTitle}
       </h3>

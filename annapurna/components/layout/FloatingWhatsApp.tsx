@@ -1,6 +1,8 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { PHONE_DISPLAY, WHATSAPP_MESSAGES } from "@/lib/constants";
+import { PATHS } from "@/lib/i18n";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { useLang } from "@/components/ui/LangProvider";
 import { useCooldown } from "@/components/ui/useCooldown";
@@ -11,6 +13,10 @@ export function FloatingWhatsApp() {
   const { t } = useLang();
   const attempt = useCooldown();
   const { showToast } = useToast();
+  const pathname = usePathname();
+
+  // We do not handle welfare claims, so that page sends people to the board instead of to us.
+  if (pathname === PATHS.welfare.ne || pathname === PATHS.welfare.en) return null;
 
   return (
     <button

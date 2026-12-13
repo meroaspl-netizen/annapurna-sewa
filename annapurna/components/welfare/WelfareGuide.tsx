@@ -1,14 +1,12 @@
 "use client";
 
-import { AlertTriangle, ChevronDown, ExternalLink, FileCheck2, MessageCircle, Phone } from "lucide-react";
+import { AlertTriangle, ChevronDown, ExternalLink, FileCheck2, Info, Phone } from "lucide-react";
 import { WELFARE_BENEFITS, WELFARE_CONTACTS, WELFARE_OTHER, WELFARE_SOURCE } from "@/lib/welfare";
 import { fill } from "@/lib/i18n";
 import { useLang } from "@/components/ui/LangProvider";
-import { useSendWhatsApp } from "@/components/ui/useSendWhatsApp";
 
 export function WelfareGuide() {
   const { lang, t } = useLang();
-  const send = useSendWhatsApp();
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6">
@@ -18,6 +16,27 @@ export function WelfareGuide() {
           <p className="font-bold text-red-800">{t.welfareDeadlineTitle}</p>
           <p className="mt-1 text-sm">{t.welfareDeadlineText}</p>
         </div>
+      </div>
+
+      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4">
+        <p className="font-bold text-dark">{t.welfareContactsTitle}</p>
+        <p className="mt-1 flex gap-2 text-sm text-dark/80">
+          <Info className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
+          {t.welfareDirect}
+        </p>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          {WELFARE_CONTACTS.map((c) => (
+            <li key={c.value}>
+              <a href={c.href} className="flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm shadow-sm">
+                <Phone className="size-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                <span className="min-w-0">
+                  <span className="block text-xs text-muted">{c.label[lang]}</span>
+                  <span className="block break-all font-bold text-dark">{c.value}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="space-y-3">
@@ -44,14 +63,7 @@ export function WelfareGuide() {
                 </ul>
                 <p className="mt-2 text-xs text-muted">{t.welfareNotary}</p>
               </div>
-              <button
-                type="button"
-                onClick={() => send(fill(t.welfareMessage, { topic: benefit.title[lang] }))}
-                className="inline-flex items-center gap-2 rounded-xl bg-green-600 px-4 py-2 font-bold text-white shadow-sm hover:bg-green-700"
-              >
-                <MessageCircle className="size-4" aria-hidden="true" />
-                {t.welfareHelpButton}
-              </button>
+              <p className="text-xs font-semibold text-emerald-800">☎ {t.welfareCallBoard}</p>
             </div>
           </details>
         ))}
@@ -62,23 +74,6 @@ export function WelfareGuide() {
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-dark/85">
           {WELFARE_OTHER.map((item) => (
             <li key={item.en}>{item[lang]}</li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4">
-        <p className="font-bold text-dark">{t.welfareContactsTitle}</p>
-        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-          {WELFARE_CONTACTS.map((c) => (
-            <li key={c.value}>
-              <a href={c.href} className="flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm shadow-sm">
-                <Phone className="size-4 shrink-0 text-emerald-700" aria-hidden="true" />
-                <span className="min-w-0">
-                  <span className="block text-xs text-muted">{c.label[lang]}</span>
-                  <span className="block break-all font-bold text-dark">{c.value}</span>
-                </span>
-              </a>
-            </li>
           ))}
         </ul>
       </div>
