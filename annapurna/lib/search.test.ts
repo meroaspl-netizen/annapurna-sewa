@@ -8,7 +8,7 @@ describe("question search", () => {
 
   it("gathers every question and the service pages", () => {
     expect(ne.filter((e) => e.kind === "faq").length).toBe(27);
-    expect(ne.filter((e) => e.kind === "page").length).toBe(8);
+    expect(ne.filter((e) => e.kind === "page").length).toBe(10);
     expect(en.length).toBe(ne.length);
   });
 
@@ -46,5 +46,14 @@ describe("country names", () => {
     for (const q of ["माल्टा", "serbia", "न्यूजिल्याण्ड"]) {
       expect(searchEntries(getSearchEntries("ne"), q)[0]?.href).toBe("/shram");
     }
+  });
+});
+
+describe("new guides", () => {
+  it("finds the welfare claim and the reminder pages", () => {
+    const ne = getSearchEntries("ne");
+    expect(searchEntries(ne, "विदेशमा मृत्यु भयो")[0]?.href).toBe("/bima-dabi");
+    expect(searchEntries(ne, "insurance claim")[0]?.href).toBe("/bima-dabi");
+    expect(searchEntries(ne, "श्रम कहिले सकिन्छ")[0]?.href).toBe("/shram-myad");
   });
 });

@@ -79,7 +79,7 @@ export function noticesMetadata(lang: Lang): Metadata {
 
 export function servicePageMetadata(
   lang: Lang,
-  page: "shram" | "newShram" | "ticket" | "ssf" | "police" | "passport" | "faq" | "refund" | "ask" | "ssfHospitals",
+  page: "shram" | "newShram" | "ticket" | "ssf" | "police" | "passport" | "faq" | "refund" | "ask" | "ssfHospitals" | "reminder" | "welfare",
 ): Metadata {
   const t = getDictionary(lang);
   const text = {
@@ -93,6 +93,8 @@ export function servicePageMetadata(
     refund: [t.refundPageTitle, t.refundPageIntro],
     ask: [t.askTitle, t.askPageIntro],
     ssfHospitals: [t.hospitalsTitle, t.hospitalsPageIntro],
+    reminder: [t.reminderTitle, t.reminderPageIntro],
+    welfare: [t.welfareTitle, t.welfarePageIntro],
   }[page];
   return pageMetadata(lang, page, `${text[0]} | ${t.businessName}`, text[1]!);
 }

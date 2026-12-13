@@ -70,6 +70,12 @@ export function getSearchEntries(lang: Lang): SearchEntry[] {
       `${t.passportPageIntro} ${lines(passportDocuments("renewal", lang))}`,
     ),
     page("refund", t.tileRefundTitle, `${t.refundPageIntro} ${t.tileRefundText}`),
+    page("reminder", t.tileReminderTitle, `${t.reminderPageIntro} म्याद expiry सकिने मिति कहिले सम्झना reminder`),
+    page(
+      "welfare",
+      t.tileWelfareTitle,
+      `${t.welfarePageIntro} ${t.welfareDeadlineText} बीमा insurance क्षतिपूर्ति compensation मृत्यु death दुर्घटना accident अङ्गभङ्ग injury छात्रवृत्ति scholarship शव body कल्याणकारी कोष welfare fund`,
+    ),
     page(
       "ssfHospitals",
       t.hospitalsTitle,

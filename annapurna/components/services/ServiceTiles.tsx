@@ -3,6 +3,8 @@ import {
   ArrowRight,
   BadgeCheck,
   BookUser,
+  CalendarClock,
+  HeartHandshake,
   CheckCircle2,
   Briefcase,
   FileText,
@@ -30,7 +32,9 @@ interface Tile {
     | "faq"
     | "refund"
     | "ask"
-    | "ssfHospitals";
+    | "ssfHospitals"
+    | "reminder"
+    | "welfare";
   Icon: LucideIcon;
   title: string;
   text: string;
@@ -113,6 +117,26 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       },
     },
     {
+      page: "reminder",
+      Icon: CalendarClock,
+      title: t.tileReminderTitle,
+      text: t.tileReminderText,
+      tone: {
+        badge: "from-blue-500 to-indigo-700",
+        card: "border-indigo-200 bg-indigo-50/80 hover:border-indigo-400",
+      },
+    },
+    {
+      page: "welfare",
+      Icon: HeartHandshake,
+      title: t.tileWelfareTitle,
+      text: t.tileWelfareText,
+      tone: {
+        badge: "from-red-500 to-red-700",
+        card: "border-red-200 bg-red-50/80 hover:border-red-400",
+      },
+    },
+    {
       page: "ask",
       Icon: Search,
       title: t.tileAskTitle,
@@ -143,10 +167,25 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       },
     },
   ];
-  const isInfo = (tile: Tile) =>
-    tile.page === "ask" || tile.page === "faq" || tile.page === "refund";
-  const tiles = allTiles.filter((tile) => !isInfo(tile));
-  const infoTiles = allTiles.filter(isInfo);
+  // Renewal, SSF KYC and police reports are most of our work, so they come first.
+  const MAIN: Tile["page"][] = ["shram", "ssf", "police"];
+  const INFO: Tile["page"][] = ["reminder", "welfare", "ask", "faq", "refund"];
+  const byPage = (pages: Tile["page"][]) =>
+    pages.map((page) => allTiles.find((tile) => tile.page === page)!);
+  const mainTiles = byPage(MAIN);
+  const infoTiles = byPage(INFO);
+  const moreTiles = allTiles.filter(
+    (tile) => !MAIN.includes(tile.page) && !INFO.includes(tile.page),
+  );
+  const row = (tiles: Tile[]) => (
+    <div className="mt-4 flex flex-wrap justify-center gap-4">
+      {tiles.map((tile) => (
+        <div key={tile.page} className="flex w-full md:w-[calc((100%-2rem)/3)]">
+          {renderTile(tile)}
+        </div>
+      ))}
+    </div>
+  );
   const trust = [t.trustFees, t.trustWhatsApp, t.trustTeach, t.trustRegistered];
 
   const renderTile = ({ page, Icon, title, text, tone }: Tile) => (
@@ -216,18 +255,19 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
         ))}
       </ul>
       {/* Rows of three; a last, shorter row sits in the middle instead of leaving a gap on the right. */}
-      <div className="mt-6 flex flex-wrap justify-center gap-4">
-        {tiles.map((tile) => (
-          <div key={tile.page} className="flex w-full md:w-[calc((100%-2rem)/3)]">
-            {renderTile(tile)}
-          </div>
-        ))}
-      </div>
+      <h3 className="mt-8 text-center text-lg font-bold text-dark">
+        {t.tilesMainTitle}
+      </h3>
+      {row(mainTiles)}
+      <h3 className="mt-10 text-center text-lg font-bold text-dark">
+        {t.tilesMoreTitle}
+      </h3>
+      {row(moreTiles)}
       <h3 className="mt-10 text-center text-lg font-bold text-dark">
         {t.tilesInfoTitle}
       </h3>
-      <div className="mt-4 grid gap-4 md:grid-cols-3">
-        {infoTiles.map(renderTile)}
+      <div>
+        {row(infoTiles)}
       </div>
     </section>
   );

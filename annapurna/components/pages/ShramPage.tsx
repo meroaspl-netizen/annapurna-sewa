@@ -1,4 +1,6 @@
-import { getDictionary, type Lang } from "@/lib/i18n";
+import Link from "next/link";
+import { CalendarClock } from "lucide-react";
+import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { getFaq } from "@/lib/site-content";
 import { FeeTable } from "@/components/calculator/FeeTable";
 import { PermitCard } from "@/components/services/PermitCard";
@@ -17,6 +19,16 @@ export function ShramPage({ lang }: { lang: Lang }) {
       intro={t.shramPageIntro}
     >
       <ServiceBanner id="shram" />
+      <div className="mx-auto max-w-5xl px-4 pt-4 sm:px-6">
+        <Link
+          href={PATHS.reminder[lang]}
+          className="flex items-center gap-3 rounded-2xl border-2 border-indigo-200 bg-indigo-50/90 p-3 font-semibold text-dark shadow-sm hover:border-indigo-400"
+        >
+          <CalendarClock className="size-6 shrink-0 text-indigo-700" aria-hidden="true" />
+          <span className="flex-1">{t.tileReminderTitle}</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+      </div>
       <div className="mx-auto max-w-xl px-4 py-8 sm:px-6">
         <PermitCard />
       </div>
