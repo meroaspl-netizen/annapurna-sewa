@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Newspaper } from "lucide-react";
 import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { getNotices, sortImportantFirst, toNoticeView } from "@/lib/notices";
 import { Footer } from "@/components/footer/Footer";
@@ -22,6 +23,14 @@ export function NoticesPage({ lang }: { lang: Lang }) {
           {t.noticesTitle}
         </h1>
         <p className="mt-2 text-dark/70">{t.noticesIntro}</p>
+        <Link
+          href={PATHS.official[lang]}
+          className="mt-5 flex items-center gap-3 rounded-2xl border-2 border-cyan-200 bg-cyan-50/90 p-3 font-semibold text-dark shadow-sm hover:border-cyan-400"
+        >
+          <Newspaper className="size-6 shrink-0 text-cyan-700" aria-hidden="true" />
+          <span className="flex-1">{t.officialLinkTitle}</span>
+          <span aria-hidden="true">→</span>
+        </Link>
 
         {notices.length === 0 && (
           <p className="mt-8 text-muted">{t.noNotices}</p>

@@ -16,7 +16,7 @@ export function FloatingWhatsApp() {
   const pathname = usePathname();
 
   // Information-only pages send people to the government office, not to us.
-  const infoOnly = [PATHS.welfare, PATHS.fraud, PATHS.documents, PATHS.nid, PATHS.embassy, PATHS.visa];
+  const infoOnly = [PATHS.welfare, PATHS.fraud, PATHS.documents, PATHS.nid, PATHS.embassy, PATHS.visa, PATHS.official];
   if (infoOnly.some((p) => pathname === p.ne || pathname === p.en)) return null;
 
   return (

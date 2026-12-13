@@ -11,6 +11,7 @@ import {
   ShieldAlert,
   Stamp,
   ScanSearch,
+  Newspaper,
   CheckCircle2,
   Briefcase,
   FileText,
@@ -46,7 +47,8 @@ interface Tile {
     | "nid"
     | "licence"
     | "embassy"
-    | "visa";
+    | "visa"
+    | "official";
   Icon: LucideIcon;
   title: string;
   text: string;
@@ -209,6 +211,16 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       },
     },
     {
+      page: "official",
+      Icon: Newspaper,
+      title: t.tileOfficialTitle,
+      text: t.tileOfficialText,
+      tone: {
+        badge: "from-cyan-500 to-blue-700",
+        card: "border-cyan-200 bg-cyan-50/80 hover:border-cyan-400",
+      },
+    },
+    {
       page: "ask",
       Icon: Search,
       title: t.tileAskTitle,
@@ -241,7 +253,7 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
   ];
   // Renewal, SSF KYC, police reports and tickets are most of our work, so they come first.
   const MAIN: Tile["page"][] = ["shram", "ssf", "police", "ticket"];
-  const INFO: Tile["page"][] = ["reminder", "welfare", "fraud", "documents", "nid", "ask", "faq", "refund"];
+  const INFO: Tile["page"][] = ["official", "reminder", "welfare", "fraud", "documents", "nid", "ask", "faq", "refund"];
   const byPage = (pages: Tile["page"][]) =>
     pages.map((page) => allTiles.find((tile) => tile.page === page)!);
   const mainTiles = byPage(MAIN);
