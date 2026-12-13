@@ -27,6 +27,7 @@ import { fill, getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { SSF_HOSPITALS } from "@/lib/ssf-hospitals";
 import { cn } from "@/lib/cn";
 import { REGISTRATION_NUMBER } from "@/lib/constants";
+import { AppPromo } from "@/components/app/AppPromo";
 
 interface Tile {
   page:
@@ -346,6 +347,7 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
         {t.tilesMainTitle}
       </h3>
       {row(mainTiles, 2)}
+      <AppPromo lang={lang} />
       <h3 className="mt-10 text-center text-lg font-bold text-dark">
         {t.tilesMoreTitle}
       </h3>

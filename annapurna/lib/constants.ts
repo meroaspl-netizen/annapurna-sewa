@@ -55,3 +55,12 @@ export const MAILTO_LINK = `mailto:${EMAIL}?subject=${encodeURIComponent(
 )}&body=${encodeURIComponent(
   "Hello Annapurna Sewa Team,\n\nI would like to inquire about your services.",
 )}`;
+
+/**
+ * Store links of the Baideshik Rojgar app (Sajha Sabal Media), our partner app.
+ * Left empty until the owner sends the official links; the download buttons appear once they are set.
+ */
+export const APP_LINKS: { android: string | null; ios: string | null } = {
+  android: null,
+  ios: null,
+};
