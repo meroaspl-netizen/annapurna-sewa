@@ -276,7 +276,7 @@ export const LICENCE_GUIDE: Guide = {
       { ne: "चाहिने कागजात मिलाउन सहयोग", en: "Getting the documents ready" },
       { ne: "सेवा शुल्क काम सुरु गर्नुअघि नै बताइन्छ", en: "We tell you the service fee before we start" },
     ],
-    message: { ne: "नमस्कार, मलाई ड्राइभिङ लाइसेन्स नवीकरणमा सहयोग चाहियो।", en: "Hello, I need help renewing my driving licence." },
+    message: { ne: "नमस्कार, मलाई ड्राइभिङ लाइसेन्स नवीकरण गर्नु छ।", en: "Hello, I want to renew my driving licence." },
   },
 };
 

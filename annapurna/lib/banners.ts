@@ -33,7 +33,7 @@ export const BANNERS = {
       { ne: "उही वा नयाँ कम्पनी, दुवैका लागि सहयोग", en: "Same company or a new one" },
     ],
     button: { ne: "आजै WhatsApp गर्नुहोस्", en: "Message us on WhatsApp" },
-    message: { ne: "नमस्कार, मलाई श्रम नवीकरणमा सहयोग चाहियो।", en: "Hello, I need help renewing my labour permit." },
+    message: { ne: "नमस्कार, मलाई श्रम नवीकरण गर्नु छ।", en: "Hello, I want to renew my labour permit." },
   },
   police: {
     image: "/images/banners/suraj-portrait.webp",
@@ -51,7 +51,7 @@ export const BANNERS = {
       { ne: "अन्य कानुनी तथा सरकारी प्रयोजन", en: "Other legal and official purposes" },
     ],
     button: { ne: "आजै आवेदन गर्न WhatsApp गर्नुहोस्", en: "Apply today on WhatsApp" },
-    message: { ne: "नमस्कार, मलाई प्रहरी रिपोर्ट (MOFA सहित) बनाउन सहयोग चाहियो।", en: "Hello, I need help getting a police report with MOFA attestation." },
+    message: { ne: "नमस्कार, मलाई प्रहरी रिपोर्ट (MOFA सहित) बनाउनु छ।", en: "Hello, I need a police report with MOFA attestation." },
   },
   ssf: {
     image: "/images/banners/suraj-portrait.webp",
@@ -67,7 +67,7 @@ export const BANNERS = {
       { ne: "६० वर्षपछि वृद्धावस्था सुरक्षा (पेन्सन)", en: "Old-age protection (pension) after 60" },
     ],
     button: { ne: "KYC का लागि WhatsApp गर्नुहोस्", en: "Message us for KYC" },
-    message: { ne: "नमस्कार, मलाई SSF KYC अपडेट गर्न सहयोग चाहियो।", en: "Hello, I need help updating my SSF KYC." },
+    message: { ne: "नमस्कार, मलाई SSF KYC अपडेट गर्नु छ।", en: "Hello, I want to update my SSF KYC." },
     slogan: { ne: "तपाईंको सामाजिक सुरक्षा, तपाईंको सुरक्षित भविष्य!", en: "Your social security, your secure future!" },
   },
 } satisfies Record<string, ServiceBanner>;

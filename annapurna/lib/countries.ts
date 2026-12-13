@@ -193,4 +193,84 @@ export const DESTINATIONS: Destination[] = [
       en: "Both sides of your Blue Card (Non-resident Worker ID Card)",
     },
   },
+  {
+    name: { ne: "बुल्गेरिया", en: "Bulgaria" },
+    code: "bg",
+    card: {
+      ne: "रेसिडेन्स परमिट कार्डको दुवैतर्फको फोटो",
+      en: "Both sides of your residence permit card",
+    },
+  },
+  {
+    name: { ne: "रुस", en: "Russia" },
+    code: "ru",
+    card: {
+      ne: "वर्क भिसा र वर्क परमिट कार्डको फोटो",
+      en: "Your work visa and work permit card",
+    },
+  },
+  {
+    name: { ne: "क्यानडा", en: "Canada" },
+    code: "ca",
+    card: {
+      ne: "वर्क परमिट (Work Permit) पत्रको फोटो",
+      en: "Your Work Permit document",
+    },
+  },
+  {
+    name: { ne: "स्लोभाकिया", en: "Slovakia" },
+    code: "sk",
+    card: {
+      ne: "रेसिडेन्स परमिट कार्डको दुवैतर्फको फोटो",
+      en: "Both sides of your residence permit card",
+    },
+  },
+  {
+    name: { ne: "ब्रुनाई दारुस्सलाम", en: "Brunei Darussalam" },
+    code: "bn",
+    card: {
+      ne: "वर्क भिसा वा रेसिडेन्ट आइडी कार्डको दुवैतर्फको फोटो",
+      en: "Your work visa, or both sides of your resident ID card",
+    },
+  },
+  {
+    name: { ne: "जोर्डन", en: "Jordan" },
+    code: "jo",
+    card: {
+      ne: "वर्क परमिट र रेसिडेन्स कार्ड (Iqama) को फोटो",
+      en: "Your work permit and residence card (Iqama)",
+    },
+  },
+  {
+    name: { ne: "स्लोभेनिया", en: "Slovenia" },
+    code: "si",
+    card: {
+      ne: "रेसिडेन्स परमिट कार्डको दुवैतर्फको फोटो",
+      en: "Both sides of your residence permit card",
+    },
+  },
+  {
+    name: { ne: "ग्रीस", en: "Greece" },
+    code: "gr",
+    card: {
+      ne: "रेसिडेन्स परमिट कार्डको दुवैतर्फको फोटो",
+      en: "Both sides of your residence permit card",
+    },
+  },
+  {
+    name: { ne: "बोस्निया र हर्जगोभिना", en: "Bosnia and Herzegovina" },
+    code: "ba",
+    card: {
+      ne: "रेसिडेन्स परमिट वा वर्क परमिटको फोटो",
+      en: "Your residence permit or work permit",
+    },
+  },
+  {
+    name: { ne: "पपुवा न्यू गिनी", en: "Papua New Guinea" },
+    code: "pg",
+    card: {
+      ne: "वर्क परमिट र वर्क भिसाको फोटो",
+      en: "Your work permit and work visa",
+    },
+  },
 ];

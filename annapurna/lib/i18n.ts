@@ -138,7 +138,7 @@ const ne = {
   countryNewLink: "नयाँ श्रम हेर्नुहोस् →",
   countryFees: "शुल्क हेर्नुहोस्",
   countrySend: "WhatsApp मा पठाउनुहोस्",
-  countryMessage: "नमस्कार, म {country} मा छु। मलाई श्रम नवीकरणमा सहयोग चाहियो।",
+  countryMessage: "नमस्कार, मलाई {country}को श्रम नवीकरण गर्नु छ।",
   calcTitle: "श्रम स्वीकृति शुल्क क्याल्कुलेटर",
   calcClose: "क्याल्कुलेटर बन्द गर्नुहोस्",
   calcBy: "हिसाब गर्ने तरिका",
@@ -155,7 +155,7 @@ const ne = {
   calcOutOfRange:
     "यो क्याल्कुलेटर १८ वर्षदेखि ६४ वर्षमुनिका लागि हो। जन्म मिति जाँच्नुहोस् वा WhatsApp मा सोध्नुहोस्।",
   calcWhatsAppMessage:
-    "नमस्कार सर, म श्रम स्वीकृति नवीकरणको शुल्क सम्बन्धमा सम्पर्क गरेको हुँ।",
+    "नमस्कार, मलाई श्रम नवीकरण गर्नु छ। शुल्क कति लाग्छ?",
 
   feeTitle: "श्रम नवीकरणको कुल शुल्क",
   feeIntro: "तपाईंले तिर्ने जम्मा रकम, नेपाली रुपैयाँमा।",
@@ -197,7 +197,7 @@ const ne = {
   permitTimeNote: "सरकारी प्रणाली डाउन वा ढिलो भए बढी समय लाग्न सक्छ।",
   permitEmpty: "उमेर र कम्पनी छान्नुहोस्, रकम र समय यहीँ देखिन्छ।",
   permitError: "पहिले उमेर र कम्पनी दुवै छान्नुहोस्।",
-  permitMessage: "नमस्कार, म श्रम स्वीकृति नवीकरण गर्न चाहन्छु।",
+  permitMessage: "नमस्कार, मलाई श्रम स्वीकृति नवीकरण गर्नु छ।",
   permitMessageEnd: "म कागजातका फोटो यहीँ पठाउँछु। कृपया अर्को चरण बताइदिनुहोस्।",
   waDocsTitle: "📎 पठाउने कागजात:",
   newApproval: "नयाँ श्रम गर्ने हो? प्रक्रिया र कागजात हेर्नुहोस् →",
@@ -221,7 +221,7 @@ const ne = {
   bookSameError: "जाने र पुग्ने एयरपोर्ट एउटै हुन सक्दैन",
   bookDateError: "आज वा त्यसपछिको मिति छान्नुहोस्",
   bookReturnError: "फर्कने मिति जाने मितिभन्दा अघिको हुन सक्दैन",
-  bookMessage: "नमस्कार, मलाई यो यात्राको टिकटको भाडा चाहियो।",
+  bookMessage: "नमस्कार, मलाई हवाई टिकट काट्नु छ।",
   bookMessageEnd: "कृपया भाडा र सेवा शुल्क बताइदिनुहोस्।",
   ssfTitle: "सामाजिक सुरक्षा कोष (SSF)",
   ssfAlertTitle: "३२ लाखभन्दा बढी आबद्ध, तर नियमित योगदान गर्ने धेरै कम",
@@ -242,7 +242,7 @@ const ne = {
   kycButton: "KYC का लागि WhatsApp मा पठाउनुहोस्",
   kycSendNote: "WhatsApp खुलेपछि कागजातका फोटो त्यहीँ पठाउनुहोस्।",
   kycPrivacy: "तपाईंका कागजात काम सकिएपछि हामी मेटाउँछौँ, अरू कसैलाई दिँदैनौँ।",
-  kycMessage: "नमस्कार, मलाई सामाजिक सुरक्षा कोषको KYC अपडेट गर्न सहयोग चाहियो।",
+  kycMessage: "नमस्कार, मलाई सामाजिक सुरक्षा कोष (SSF) को KYC अपडेट गर्नु छ।",
   kycMessageEnd: "म कागजातका फोटो यहीँ पठाउँछु।",
 
   tilesTitle: "हाम्रा सेवा",
@@ -283,7 +283,7 @@ const ne = {
   newShramChangedBefore:
     "पहिले भिजिटमा गएर आएको, वा पहिले श्रम गरेको भन्दा फरक देश जाँदै हुनुहुन्छ भने पनि नयाँ श्रम नै गर्नुपर्छ। मेडिकल र ओरिएन्टेसन कक्षा पनि लिनुपर्छ।",
   newShramButton: "नयाँ श्रमका लागि WhatsApp मा पठाउनुहोस्",
-  newShramMessage: "नमस्कार, मलाई व्यक्तिगत नयाँ श्रम स्वीकृतिमा सहयोग चाहियो।",
+  newShramMessage: "नमस्कार, मलाई नयाँ श्रम स्वीकृति लिनु छ।",
   tilePoliceTitle: "प्रहरी रिपोर्ट चाहियो? MOFA प्रमाणीकरणसहित",
   tilePoliceText: "चाहिने कागजात हेर्नुहोस्। आफैँ गर्न सक्नुहुन्छ, नसके हामी सहयोग गर्छौँ।",
   tilePassportTitle: "पासपोर्ट नयाँ वा नवीकरण? मिति बुक गरौँ",
@@ -298,7 +298,7 @@ const ne = {
     "वैवाहिक स्थिति छान्नुहोस्, चाहिने कागजात हेर्नुहोस्, अनि WhatsApp मा पठाउनुहोस्।",
   policeButton: "प्रहरी रिपोर्टका लागि WhatsApp मा पठाउनुहोस्",
   policeMessage:
-    "नमस्कार, मलाई नेपाल प्रहरी रिपोर्ट (Police Clearance) र MOFA प्रमाणीकरणमा सहयोग चाहियो।",
+    "नमस्कार, मलाई प्रहरी रिपोर्ट (Police Clearance) MOFA प्रमाणीकरणसहित बनाउनु छ।",
   policeSelfHelp:
     "यो काम तपाईं आफैँ नेपाल प्रहरीको आधिकारिक वेबसाइटबाट अनलाइन सजिलै गर्न सक्नुहुन्छ। सकेसम्म आफैँ प्रयास गर्नुहोस्। नजानेको खण्डमा मात्र तपाईंको अनुमतिमा हामी यो काम गर्छौँ।",
   passportTitle: "पासपोर्ट: नयाँ वा नवीकरण",
@@ -312,7 +312,7 @@ const ne = {
   passportRenewal: "नवीकरण",
   passportButton: "पासपोर्टका लागि WhatsApp मा पठाउनुहोस्",
   passportMessage:
-    "नमस्कार, मलाई पासपोर्टको फारम भर्न र मिति बुक गर्न सहयोग चाहियो।",
+    "नमस्कार, मलाई पासपोर्टको फारम भरेर मिति बुक गर्नु छ।",
   passportSelfHelp:
     "पासपोर्टको फारम भर्ने र मिति बुक गर्ने काम तपाईं आफैँ पासपोर्ट विभागको आधिकारिक वेबसाइटबाट अनलाइन सजिलै गर्न सक्नुहुन्छ। सकेसम्म आफैँ प्रयास गर्नुहोस्। नजानेको खण्डमा मात्र तपाईंको अनुमतिमा हामी यो काम गर्छौँ।",
   ssfPageIntro:
@@ -332,7 +332,7 @@ const ne = {
   reminderEventDetails: "शुल्क र कागजात: annapurnasewa.com/shram · WhatsApp: 986-1208179",
   reminderDownload: "क्यालेन्डर फाइल डाउनलोड (iPhone र अरू फोन)",
   reminderWhatsApp: "नवीकरणका लागि WhatsApp गर्नुहोस्",
-  reminderMessage: "नमस्कार, मेरो श्रम स्वीकृति {date} मा सकिँदैछ। नवीकरणमा सहयोग चाहियो।",
+  reminderMessage: "नमस्कार, मेरो श्रम स्वीकृति {date} मा सकिँदैछ। नवीकरण गर्नु छ।",
   reminderPrivacy: "तपाईंले राखेको मिति कतै पठाइँदैन, तपाईंकै मोबाइलमा मात्र रहन्छ।",
   tileReminderTitle: "श्रम कहिले सकिन्छ? म्याद सम्झाउने टुल",
   tileReminderText: "मिति राख्नुहोस्, कति दिन बाँकी छ हेर्नुहोस्, मोबाइलमा सम्झना राख्नुहोस्।",
@@ -585,7 +585,7 @@ const en: Dictionary = {
   countryNewLink: "See new labour approval →",
   countryFees: "See the fees",
   countrySend: "Send on WhatsApp",
-  countryMessage: "Hello, I am in {country}. I need help with my permit renewal.",
+  countryMessage: "Hello, I want to renew my labour permit for {country}.",
   calcTitle: "Work Permit Fee Calculator",
   calcClose: "Close calculator",
   calcBy: "Calculate by",
@@ -602,7 +602,7 @@ const en: Dictionary = {
   calcOutOfRange:
     "This calculator covers ages 18 to under 64. Check the birth date or ask us on WhatsApp.",
   calcWhatsAppMessage:
-    "Hello, I am contacting you about the work permit renewal fee.",
+    "Hello, I want to renew my labour permit. How much is the fee?",
 
   feeTitle: "Total Work Permit Renewal Fee",
   feeIntro: "The full amount you pay, in Nepali rupees.",
@@ -674,7 +674,7 @@ const en: Dictionary = {
   bookSameError: "The two airports cannot be the same",
   bookDateError: "Choose today or a later date",
   bookReturnError: "The return date cannot be before the departure date",
-  bookMessage: "Hello, I would like the ticket fare for this trip.",
+  bookMessage: "Hello, I want to book a flight ticket.",
   bookMessageEnd: "Please tell me the fare and your service fee.",
   ssfTitle: "Social Security Fund (SSF)",
   ssfAlertTitle: "Over 3.2 million enrolled, but very few pay regularly",
@@ -697,7 +697,7 @@ const en: Dictionary = {
   kycSendNote: "When WhatsApp opens, send photos of your documents there.",
   kycPrivacy:
     "We delete your documents once the work is done and never share them with anyone.",
-  kycMessage: "Hello, I need help updating my Social Security Fund KYC.",
+  kycMessage: "Hello, I want to update my Social Security Fund (SSF) KYC.",
   kycMessageEnd: "I will send photos of my documents here.",
 
   tilesTitle: "Our services",
@@ -741,7 +741,7 @@ const en: Dictionary = {
   newShramChangedBefore:
     "If you went on a visit visa, or are going to a different country from your last labour approval, you need a new labour approval. You must also do the medical and the orientation class.",
   newShramButton: "Send for a new labour approval on WhatsApp",
-  newShramMessage: "Hello, I need help with an individual new labour approval.",
+  newShramMessage: "Hello, I need a new labour approval.",
   tilePoliceTitle: "Need a police report? With MOFA attestation",
   tilePoliceText:
     "See the documents. You can do it yourself, and we can help if you cannot.",
@@ -757,7 +757,7 @@ const en: Dictionary = {
     "Choose your marital status, see the documents you need, then send them on WhatsApp.",
   policeButton: "Send for a police report on WhatsApp",
   policeMessage:
-    "Hello, I need help with a Nepal Police clearance report and MOFA attestation.",
+    "Hello, I need a Nepal Police clearance report with MOFA attestation.",
   policeSelfHelp:
     "You can easily do this yourself online on the Nepal Police official website. Please try it yourself first. Only if you cannot, and with your permission, will we do it for you.",
   passportTitle: "Passport: new or renewal",
@@ -771,7 +771,7 @@ const en: Dictionary = {
   passportRenewal: "Renewal",
   passportButton: "Send for a passport on WhatsApp",
   passportMessage:
-    "Hello, I need help filling in the passport form and booking a date.",
+    "Hello, I want to fill in the passport form and book a date.",
   passportSelfHelp:
     "You can easily fill in the passport form and book your date yourself on the Department of Passports official website. Please try it yourself first. Only if you cannot, and with your permission, will we do it for you.",
   ssfPageIntro:
@@ -791,7 +791,7 @@ const en: Dictionary = {
   reminderEventDetails: "Fees and documents: annapurnasewa.com/en/shram · WhatsApp: 986-1208179",
   reminderDownload: "Download calendar file (iPhone and other phones)",
   reminderWhatsApp: "Message us on WhatsApp to renew",
-  reminderMessage: "Hello, my labour permit ends on {date}. I need help renewing it.",
+  reminderMessage: "Hello, my labour permit ends on {date}. I want to renew it.",
   reminderPrivacy: "The date you enter is not sent anywhere; it stays on your phone.",
   tileReminderTitle: "When does your permit end? Expiry reminder",
   tileReminderText: "Enter the date, see the days left, save a reminder on your phone.",
