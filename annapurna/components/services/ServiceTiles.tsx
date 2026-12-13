@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Briefcase,
   FileText,
+  Hospital,
   MessageCircleQuestion,
   Search,
   ReceiptText,
@@ -13,7 +14,8 @@ import {
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
-import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
+import { fill, getDictionary, PATHS, type Lang } from "@/lib/i18n";
+import { SSF_HOSPITALS } from "@/lib/ssf-hospitals";
 import { cn } from "@/lib/cn";
 import { REGISTRATION_NUMBER } from "@/lib/constants";
 
@@ -27,7 +29,8 @@ interface Tile {
     | "passport"
     | "faq"
     | "refund"
-    | "ask";
+    | "ask"
+    | "ssfHospitals";
   Icon: LucideIcon;
   title: string;
   text: string;
@@ -77,6 +80,16 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       tone: {
         badge: "from-emerald-500 to-emerald-700",
         card: "border-emerald-200 bg-emerald-50/80 hover:border-emerald-400",
+      },
+    },
+    {
+      page: "ssfHospitals",
+      Icon: Hospital,
+      title: t.tileHospitalsTitle,
+      text: fill(t.tileHospitalsText, { count: SSF_HOSPITALS.hospitals.length }),
+      tone: {
+        badge: "from-teal-500 to-cyan-700",
+        card: "border-cyan-200 bg-cyan-50/80 hover:border-cyan-400",
       },
     },
     {
@@ -141,7 +154,7 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       key={page}
       href={PATHS[page][lang]}
       className={cn(
-        "group flex items-center gap-4 rounded-2xl border-2 p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md md:flex-col md:items-start md:p-5",
+        "group flex w-full items-center gap-4 rounded-2xl border-2 p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md md:flex-col md:items-start md:p-5",
         tone.card,
       )}
     >
@@ -202,8 +215,13 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
           </li>
         ))}
       </ul>
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
-        {tiles.map(renderTile)}
+      {/* Rows of three; a last, shorter row sits in the middle instead of leaving a gap on the right. */}
+      <div className="mt-6 flex flex-wrap justify-center gap-4">
+        {tiles.map((tile) => (
+          <div key={tile.page} className="flex w-full md:w-[calc((100%-2rem)/3)]">
+            {renderTile(tile)}
+          </div>
+        ))}
       </div>
       <h3 className="mt-10 text-center text-lg font-bold text-dark">
         {t.tilesInfoTitle}

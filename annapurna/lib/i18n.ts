@@ -305,6 +305,8 @@ const ne = {
     "SSF को KYC अपडेट र तपाईं र तपाईंको परिवारको सुरक्षाका लागि जान्नैपर्ने कुरा, सजिलो भाषामा।",
 
   hospitalsTitle: "SSF मा आबद्ध अस्पतालहरू",
+  tileHospitalsTitle: "SSF बाट उपचार: आबद्ध अस्पताल खोज्नुहोस्",
+  tileHospitalsText: "{count} अस्पताल, ७ वटै प्रदेश। जिल्ला अनुसार, नक्सासहित।",
   hospitalsPageIntro: "सामाजिक सुरक्षा कोषका योगदानकर्ताले उपचार गराउन सक्ने अस्पतालको सूची, प्रदेश र जिल्ला अनुसार।",
   hospitalsLinkTitle: "SSF बाट उपचार गराउन मिल्ने अस्पताल खोज्नुहोस्",
   hospitalsLinkText: "{count} अस्पताल, ७ वटै प्रदेश। आफ्नो जिल्लाको अस्पताल र नक्सा हेर्नुहोस्।",
@@ -624,6 +626,8 @@ const en: Dictionary = {
     "Your SSF KYC update, and what you need to know to protect yourself and your family, in plain words.",
 
   hospitalsTitle: "SSF-affiliated hospitals",
+  tileHospitalsTitle: "Treatment with SSF: find an affiliated hospital",
+  tileHospitalsText: "{count} hospitals in all 7 provinces, by district, with maps.",
   hospitalsPageIntro: "Hospitals where Social Security Fund contributors can get treatment, by province and district.",
   hospitalsLinkTitle: "Find hospitals that treat SSF members",
   hospitalsLinkText: "{count} hospitals in all 7 provinces. See the ones in your district, with a map.",
