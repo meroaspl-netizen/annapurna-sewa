@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { festivalNote } from "@/lib/festivals";
 import { BS_MONTHS, BS_WEEKDAYS, kathmanduToday, toBikramSambat, toNepaliDigits } from "@/lib/nepali-date";
 
 interface Today {
   nepali: string;
   english: string;
+  englishShort: string;
+  festival: string | null;
 }
 
 function readToday(): Today | null {
@@ -14,7 +17,7 @@ function readToday(): Today | null {
   if (!bs) return null;
   const english = new Intl.DateTimeFormat("en-GB", {
     timeZone: "UTC",
-    weekday: "long",
+    weekday: "short",
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -22,6 +25,10 @@ function readToday(): Today | null {
   return {
     nepali: `${toNepaliDigits(bs.day)} ${BS_MONTHS[bs.month - 1]} ${toNepaliDigits(bs.year)}, ${BS_WEEKDAYS[today.weekday]}`,
     english,
+    englishShort: new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "numeric", month: "short" }).format(
+      new Date(Date.UTC(today.year, today.month - 1, today.day)),
+    ),
+    festival: festivalNote(today.year, today.month, today.day),
   };
 }
 
@@ -42,12 +49,18 @@ export function DateStrip() {
 
   return (
     <div className="border-b border-black/5 bg-white">
-      <p className="mx-auto flex h-8 max-w-6xl items-center gap-2 overflow-hidden whitespace-nowrap px-4 sm:px-6">
+      <p className="mx-auto flex h-8 max-w-6xl items-center gap-1.5 overflow-hidden sm:gap-2 whitespace-nowrap px-4 sm:px-6">
         {today && (
           <>
-            <span className="text-[13px] font-bold text-primary-dark sm:text-sm">📅 {today.nepali}</span>
-            <span className="text-black/20" aria-hidden="true">|</span>
-            <span className="truncate text-[11px] text-muted sm:text-xs">{today.english}</span>
+            <span className="shrink-0 text-[13px] font-bold text-primary-dark sm:text-sm">📅 {today.nepali}</span>
+            <span className="hidden text-black/20 sm:inline" aria-hidden="true">|</span>
+            <span className="shrink-0 text-[11px] text-muted sm:hidden">{today.englishShort}</span>
+            <span className="hidden shrink-0 text-xs text-muted sm:inline">{today.english}</span>
+            {today.festival && (
+              <span className="min-w-0 truncate ml-auto rounded-full bg-amber-100 px-2 py-0.5 sm:ml-0 text-[11px] font-semibold text-amber-900 sm:text-xs">
+                {today.festival}
+              </span>
+            )}
           </>
         )}
       </p>
