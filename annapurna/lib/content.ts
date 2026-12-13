@@ -11,7 +11,16 @@ export const STATS = [
   { icon: "users", value: 19000, suffix: "+", label: "statTikTok" },
 ] as const;
 
-export const TEAM = [
+interface TeamMember {
+  name: Localized;
+  role: Localized;
+  initials: string;
+  /** A square photo; without one the card shows the initials. */
+  photo?: string;
+  accent: "blue" | "teal" | "amber";
+}
+
+export const TEAM: TeamMember[] = [
   {
     name: { ne: "सुरज अधिकारी", en: "Suraj Adhikari" },
     role: { ne: "सह-संस्थापक तथा सञ्चालन", en: "Co-founder & Operations" },
@@ -23,9 +32,10 @@ export const TEAM = [
     name: { ne: "सबिता अधिकारी", en: "Sabita Adhikari" },
     role: { ne: "ग्राहक सम्बन्ध तथा कागजात प्रशोधन", en: "Client Relations & Document Processing" },
     initials: "SA",
+    photo: "/images/team/sabita.webp",
     accent: "teal",
   },
-] as const;
+];
 
 interface PolicyCard {
   tone: "success" | "warning" | "info";

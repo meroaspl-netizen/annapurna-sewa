@@ -30,7 +30,7 @@ export function Team({ lang }: { lang: Lang }) {
         {TEAM.map((member, index) => (
           <Reveal key={member.name.en} variant={index === 0 ? "left" : index === 2 ? "right" : "scale"}>
             <div className="flex items-center gap-4">
-              {"photo" in member ? (
+              {member.photo ? (
                 <Image
                   src={member.photo}
                   alt={member.name[lang]}
