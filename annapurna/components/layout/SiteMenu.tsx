@@ -13,6 +13,14 @@ import { cn } from "@/lib/cn";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 /** The ☰ button in the header and the panel of every page it opens. */
+const NEPALI_DIGITS = "०१२३४५६७८९";
+
+/** Menu items are numbered within each group, in Nepali digits on the Nepali site. */
+function menuNumber(n: number, lang: Lang): string {
+  const digits = String(n);
+  return lang === "ne" ? digits.replace(/\d/g, (d) => NEPALI_DIGITS.charAt(Number(d))) : digits;
+}
+
 export function SiteMenu({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
   const [open, setOpen] = useState(false);
@@ -77,7 +85,7 @@ export function SiteMenu({ lang }: { lang: Lang }) {
                 <div key={group.title.en} className="mt-3">
                   <p className="px-3 text-xs font-bold uppercase tracking-wide text-muted">{group.title[lang]}</p>
                   <ul className="mt-1">
-                    {group.items.map((item) => {
+                    {group.items.map((item, index) => {
                       const href = PATHS[item.page][lang];
                       const current = pathname === href;
                       return (
@@ -91,6 +99,9 @@ export function SiteMenu({ lang }: { lang: Lang }) {
                               current && "bg-blue-100 font-bold text-primary-dark",
                             )}
                           >
+                            <span className="w-6 shrink-0 text-right text-xs font-semibold text-muted tabular-nums">
+                              {menuNumber(index + 1, lang)}.
+                            </span>
                             <span aria-hidden="true" className="w-6 text-center">{item.icon}</span>
                             <span>{item.label[lang]}</span>
                           </Link>
