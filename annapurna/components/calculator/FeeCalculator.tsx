@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button, Dialog, DialogTrigger, Heading, Modal } from "react-aria-components";
 import { Calculator, X } from "lucide-react";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
-import { ageInMonths, FEE_GROUPS, feeBreakdown, findFeeGroup, formatNpr, OUR_FEE_VALUES, type FeeGroup } from "@/lib/fees";
+import { ageInMonths, FEE_GROUPS, feeBreakdown, findFeeGroup, formatNpr, formatNprFor, GOVERNMENT, OUR_FEE_VALUES, type FeeGroup } from "@/lib/fees";
 import { cn } from "@/lib/cn";
 import { fill } from "@/lib/i18n";
 import { useLang } from "@/components/ui/LangProvider";
@@ -107,7 +107,18 @@ export function FeeCalculator() {
                           onChange={() => setGroupId(option.id)}
                           className="size-4 accent-primary-dark"
                         />
-                        {fill(t.permitAgeTitle, { range: option.short[lang] })}
+                        <span className="flex-1">{fill(t.permitAgeTitle, { range: option.short[lang] })}</span>
+                        <span className="shrink-0 text-right text-[11px] font-medium leading-snug text-dark/65">
+                          <span className="block">
+                            {t.calcInsurance} <b className="font-semibold text-dark">{formatNprFor(option.insurance, lang)}</b>
+                          </span>
+                          <span className="block">
+                            {t.calcWelfare} <b className="font-semibold text-dark">{formatNprFor(GOVERNMENT.welfareFund, lang)}</b>
+                          </span>
+                          <span className="block">
+                            {t.calcSsf} <b className="font-semibold text-dark">{formatNprFor(GOVERNMENT.socialSecurity, lang)}</b>
+                          </span>
+                        </span>
                       </label>
                     ))}
                   </fieldset>
