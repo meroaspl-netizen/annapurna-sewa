@@ -25,14 +25,14 @@ export const MENU_GROUPS: MenuGroup[] = [
   {
     title: { ne: "🧰 अन्य सेवा", en: "🧰 More services" },
     items: [
+      { page: "ssfHospitals", icon: "🏥", label: { ne: "SSF आबद्ध अस्पताल", en: "SSF hospitals" } },
+      { page: "embassy", icon: "🏛️", label: { ne: "दूतावासको सम्पर्क", en: "Embassy contacts" } },
+      { page: "visa", icon: "🔍", label: { ne: "भिसा सक्कली हो? जाँच्नुहोस्", en: "Check a visa is genuine" } },
+      { page: "app", icon: "📱", label: { ne: "वैदेशिक रोजगार एप", en: "Baideshik Rojgar app" } },
       { page: "newShram", icon: "💼", label: { ne: "नयाँ श्रम (पहिलो पटक)", en: "New labour approval" } },
       { page: "medical", icon: "🩺", label: { ne: "मेडिकल र ओरिएन्टेसन केन्द्र", en: "Medical and orientation centres" } },
-      { page: "visa", icon: "🔍", label: { ne: "भिसा सक्कली हो? जाँच्नुहोस्", en: "Check a visa is genuine" } },
-      { page: "ssfHospitals", icon: "🏥", label: { ne: "SSF आबद्ध अस्पताल", en: "SSF hospitals" } },
       { page: "passport", icon: "📘", label: { ne: "पासपोर्ट", en: "Passport" } },
-      { page: "embassy", icon: "🏛️", label: { ne: "दूतावासको सम्पर्क", en: "Embassy contacts" } },
       { page: "licence", icon: "🚗", label: { ne: "ड्राइभिङ लाइसेन्स", en: "Driving licence" } },
-      { page: "app", icon: "📱", label: { ne: "वैदेशिक रोजगार एप", en: "Baideshik Rojgar app" } },
     ],
   },
   {
