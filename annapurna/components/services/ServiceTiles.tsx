@@ -12,6 +12,7 @@ import {
   Stamp,
   ScanSearch,
   Newspaper,
+  Stethoscope,
   CheckCircle2,
   Briefcase,
   FileText,
@@ -49,7 +50,8 @@ interface Tile {
     | "licence"
     | "embassy"
     | "visa"
-    | "official";
+    | "official"
+    | "medical";
   Icon: LucideIcon;
   title: string;
   text: string;
@@ -222,6 +224,16 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       },
     },
     {
+      page: "medical",
+      Icon: Stethoscope,
+      title: t.tileMedicalTitle,
+      text: t.tileMedicalText,
+      tone: {
+        badge: "from-pink-500 to-rose-700",
+        card: "border-pink-200 bg-pink-50/80 hover:border-pink-400",
+      },
+    },
+    {
       page: "ask",
       Icon: Search,
       title: t.tileAskTitle,
@@ -254,7 +266,7 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
   ];
   // Renewal, SSF KYC, police reports and tickets are most of our work, so they come first.
   const MAIN: Tile["page"][] = ["shram", "ssf", "police", "ticket"];
-  const MORE: Tile["page"][] = ["newShram", "visa", "ssfHospitals", "passport", "embassy", "licence"];
+  const MORE: Tile["page"][] = ["newShram", "visa", "medical", "ssfHospitals", "passport", "embassy", "licence"];
   const INFO: Tile["page"][] = ["official", "reminder", "ask", "fraud", "welfare", "documents", "nid", "faq", "refund"];
   const byPage = (pages: Tile["page"][]) =>
     pages.map((page) => allTiles.find((tile) => tile.page === page)!);

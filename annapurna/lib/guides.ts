@@ -279,3 +279,56 @@ export const LICENCE_GUIDE: Guide = {
     message: { ne: "नमस्कार, मलाई ड्राइभिङ लाइसेन्स नवीकरणमा सहयोग चाहियो।", en: "Hello, I need help renewing my driving licence." },
   },
 };
+
+/** Links to the Department of Foreign Employment's own lists, which it keeps current. */
+export const MEDICAL_GUIDE: Guide = {
+  alert: {
+    title: { ne: "पैसा तिर्नुअघि संस्था सूचीमा छ कि छैन हेर्नुहोस्", en: "Check the institution is on the list before you pay" },
+    text: {
+      ne: "मेडिकल र ओरिएन्टेसन वैदेशिक रोजगार विभागले सूचीकृत गरेका संस्थामा मात्र गराउनुहोस्। तलको आधिकारिक सूचीमा संस्थाको नाम खोजेर पक्का गर्नुहोस्, र तिरेको पैसाको रसिद लिनुहोस्।",
+      en: "Have your medical and orientation done only at institutions listed by the Department of Foreign Employment. Search the name in the official list below, and get a receipt for what you pay.",
+    },
+  },
+  contactsTitle: { ne: "थप जानकारीका लागि सरकारी सम्पर्क", en: "Government contacts for more information" },
+  contacts: [
+    { label: { ne: "वैदेशिक रोजगार विभाग (निःशुल्क)", en: "Department of Foreign Employment (toll-free)" }, value: "1140", href: tel("1140") },
+    { label: { ne: "विभागको कार्यालय, ताहाचल", en: "Department office, Tahachal" }, value: "01-4792671", href: tel("+97714792671") },
+  ],
+  sections: [
+    {
+      title: { ne: "🩺 मेडिकल (स्वास्थ्य परीक्षण)", en: "🩺 Medical check-up" },
+      points: [
+        { ne: "नयाँ श्रम स्वीकृति र देश परिवर्तनमा मेडिकल रिपोर्ट अनिवार्य हुन्छ।", en: "A medical report is required for a new labour approval and for a change of country." },
+        { ne: "विभागको सूचीमा २२३ स्वास्थ्य संस्था छन् (२०२६-१२-१३ मा हेरिएको)। सूचीमा नाम, ठेगाना र फोन नम्बर हुन्छ।", en: "The department's list has 223 health institutions (seen 2026-12-13), with name, address and phone number." },
+        { ne: "सूची खोलेर संस्थाको नाम टाइप गर्नुहोस् र \"Search\" थिच्नुहोस्।", en: "Open the list, type the institution's name and press Search." },
+      ],
+      links: [
+        { label: { ne: "स्वास्थ्य संस्थाको आधिकारिक सूची", en: "Official list of health institutions" }, url: "https://foreignjob.dofe.gov.np/Home/MedicalAgency" },
+        { label: { ne: "विभागको सूचना: स्वास्थ्य परीक्षण गराउने संस्थाको सूचीकरण", en: "Department notice: listing of health check institutions" }, url: "https://dofe.gov.np/content/43/information-regarding-the-listing-of-organizations-that/" },
+        { label: { ne: "विभागको सूचना: स्वास्थ्य परीक्षण सम्बन्धी", en: "Department notice on health checks" }, url: "https://dofe.gov.np/content/296/az/" },
+      ],
+    },
+    {
+      title: { ne: "🎓 ओरिएन्टेसन (अभिमुखीकरण तालिम)", en: "🎓 Orientation training" },
+      points: [
+        { ne: "नयाँ श्रम स्वीकृति र देश परिवर्तनमा २ दिने ओरिएन्टेसन तालिम लिनुपर्छ।", en: "A 2-day orientation training is needed for a new labour approval and for a change of country." },
+        { ne: "विभागको सूचीमा १४३ ओरिएन्टेसन संस्था छन्। हरेक संस्थाले तोकिएका देशका लागि मात्र तालिम दिन्छ: खाडी, मलेसिया, जापान र कोरिया, युरोप आदि।", en: "The department lists 143 orientation institutes. Each trains only for its set of countries: the Gulf, Malaysia, Japan and Korea, Europe and others." },
+        { ne: "आफू जाने देशका लागि तालिम दिने संस्था छान्नुहोस्।", en: "Choose an institute that trains for the country you are going to." },
+      ],
+      links: [
+        { label: { ne: "ओरिएन्टेसन संस्थाको आधिकारिक सूची", en: "Official list of orientation institutes" }, url: "https://foreignjob.dofe.gov.np/Home/OrientationCenter" },
+        { label: { ne: "विभागको सूचना: अभिमुखीकरण तालिम सम्बन्धी", en: "Department notice on orientation training" }, url: "https://dofe.gov.np/content/341/information-regarding-orientation-training-for-people-going/" },
+        { label: { ne: "विभागको सूचना: २ दिने तालिमको हाजिरी प्रमाणीकरण", en: "Department notice: attendance check for the 2-day training" }, url: "https://dofe.gov.np/content/377/regarding-verification-of-attendance-of-2-day-orientation/" },
+      ],
+    },
+    {
+      title: { ne: "📋 त्यसपछि के गर्ने?", en: "📋 What next?" },
+      points: [
+        { ne: "मेडिकल र ओरिएन्टेसन सकेपछि नयाँ श्रम स्वीकृतिका अरू कागजात र प्रक्रिया हाम्रो नयाँ श्रम पेजमा हेर्नुहोस्।", en: "After the medical and orientation, see the other documents and steps for a new labour approval on our new labour page." },
+      ],
+      links: [{ label: { ne: "नयाँ श्रमको पूरा प्रक्रिया", en: "The full new labour process" }, url: "/naya-shram" }],
+    },
+  ],
+  sources: ["https://foreignjob.dofe.gov.np/Home/MedicalAgency", "https://foreignjob.dofe.gov.np/Home/OrientationCenter", "https://dofe.gov.np/"],
+  checked: CHECKED,
+};

@@ -26,6 +26,7 @@ export const MENU_GROUPS: MenuGroup[] = [
     title: { ne: "🧰 अन्य सेवा", en: "🧰 More services" },
     items: [
       { page: "newShram", icon: "💼", label: { ne: "नयाँ श्रम (पहिलो पटक)", en: "New labour approval" } },
+      { page: "medical", icon: "🩺", label: { ne: "मेडिकल र ओरिएन्टेसन केन्द्र", en: "Medical and orientation centres" } },
       { page: "visa", icon: "🔍", label: { ne: "भिसा सक्कली हो? जाँच्नुहोस्", en: "Check a visa is genuine" } },
       { page: "ssfHospitals", icon: "🏥", label: { ne: "SSF आबद्ध अस्पताल", en: "SSF hospitals" } },
       { page: "passport", icon: "📘", label: { ne: "पासपोर्ट", en: "Passport" } },
@@ -48,5 +49,9 @@ export const MENU_GROUPS: MenuGroup[] = [
       { page: "nid", icon: "🪪", label: { ne: "राष्ट्रिय परिचयपत्र", en: "National ID" } },
       { page: "refund", icon: "💰", label: { ne: "रिफन्ड नीति", en: "Refund policy" } },
     ],
+  },
+  {
+    title: { ne: "🏢 अन्नपूर्ण सेवा", en: "🏢 Annapurna Sewa" },
+    items: [{ page: "about", icon: "ℹ️", label: { ne: "हाम्रो बारेमा", en: "About us" } }],
   },
 ];
