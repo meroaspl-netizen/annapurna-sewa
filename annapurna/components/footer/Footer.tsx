@@ -13,8 +13,11 @@ import {
   TIKTOK_URL,
   WHATSAPP_NUMBER,
 } from "@/lib/constants";
-import { getDictionary, type Lang } from "@/lib/i18n";
+import Link from "next/link";
+import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+
+const FOOTER_LINKS = ["about", "notices", "faq", "refund", "official"] as const;
 
 const SOCIAL_LINKS = [
   { name: "Facebook", url: FACEBOOK_URL },
@@ -99,7 +102,25 @@ export function Footer({ lang }: { lang: Lang }) {
         </div>
       </div>
 
-      <p className="mt-10 text-center text-xs text-white/40">
+      <nav
+        aria-label={t.footerLinksTitle}
+        className="mx-auto mt-10 max-w-5xl border-t border-white/10 px-4 pt-6 sm:px-6"
+      >
+        <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+          {FOOTER_LINKS.map((key) => (
+            <li key={key}>
+              <Link
+                href={PATHS[key][lang]}
+                className="text-white/80 underline-offset-4 hover:text-white hover:underline"
+              >
+                {t[`footerLink_${key}`]}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <p className="mt-6 text-center text-xs text-white/40">
         © {new Date().getFullYear()} {t.businessName}. {t.rights}
       </p>
     </footer>

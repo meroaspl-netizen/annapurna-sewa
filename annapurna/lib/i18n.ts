@@ -67,8 +67,6 @@ const ne = {
   heroMid: " र ",
   heroService2: "हवाई टिकट बुकिङ",
   heroPost: "मा छिटो, भरपर्दो र उत्कृष्ट सेवा, न्यूनतम सेवा सहजीकरण शुल्कमा।",
-  heroQuestion:
-    "तपाईंको श्रम नवीकरण गर्ने समय भएको छ? टिकट काट्न गाह्रो भइरहेको छ? हामी तपाईंलाई सहयोग गर्न यहाँ छौं।",
 
   statCountries: "देशमा सेवा",
   statAppDownloads: "हामी आबद्ध वैदेशिक रोजगार एपको डाउनलोड",
@@ -248,7 +246,7 @@ const ne = {
 
   tilesTitle: "हाम्रा सेवा",
   tilesIntro: "आफूलाई चाहिने सेवा थिच्नुहोस्। हरेक सेवामा चाहिने कागजात, शुल्क र सिधै WhatsApp गर्ने बटन छ।",
-  tilesEyebrow: "६ सेवा, एकै ठाउँमा",
+  tilesEyebrow: "सबै सेवा, एकै ठाउँमा",
   tilesInfoTitle: "📚 जानकारी केन्द्र: सिक्नुहोस्, आफैँ गर्नुहोस्",
   trustFees: "शुल्क पहिल्यै प्रस्ट",
   trustWhatsApp: "WhatsApp बाटै सहयोग",
@@ -427,6 +425,13 @@ const ne = {
   aboutCompanyName: "अन्नपूर्ण सेवा प्रा. लि.",
   aboutPhoneNote: "(फोन र WhatsApp)",
   landlineLabel: "अफिसको ल्यान्डलाइन",
+  footerLinksTitle: "छिटो लिंक",
+  footerLink_about: "हाम्रो बारेमा",
+  footerLink_notices: "सूचनाहरू",
+  footerLink_faq: "प्रश्नोत्तर",
+  footerLink_refund: "रिफन्ड नीति",
+  footerLink_official: "सरकारी सूचना",
+  backToTop: "माथि जानुहोस्",
   tileAboutTitle: "हाम्रो बारेमा",
   menuOpen: "मेनु",
   menuClose: "मेनु बन्द गर्नुहोस्",
@@ -508,8 +513,6 @@ const en: Dictionary = {
   heroMid: " and ",
   heroService2: "Flight Ticket Booking",
   heroPost: ". Fast, reliable service at a minimal service facilitation fee.",
-  heroQuestion:
-    "Is it time to renew your labour approval? Need help booking a ticket? We are here to help.",
 
   statCountries: "Countries Served",
   statAppDownloads: "Downloads of our partner app, Baideshik Rojgar",
@@ -697,7 +700,7 @@ const en: Dictionary = {
 
   tilesTitle: "Our services",
   tilesIntro: "Tap the service you need. Each one shows the documents, the fees and a button to message us on WhatsApp.",
-  tilesEyebrow: "6 services, one place",
+  tilesEyebrow: "Every service, one place",
   tilesInfoTitle: "📚 Learning centre: learn it, do it yourself",
   trustFees: "Fees shown up front",
   trustWhatsApp: "Help on WhatsApp",
@@ -880,6 +883,13 @@ const en: Dictionary = {
   aboutCompanyName: "Annapurna Sewa Pvt. Ltd.",
   aboutPhoneNote: "(phone and WhatsApp)",
   landlineLabel: "Office landline",
+  footerLinksTitle: "Quick links",
+  footerLink_about: "About us",
+  footerLink_notices: "Notices",
+  footerLink_faq: "FAQ",
+  footerLink_refund: "Refund policy",
+  footerLink_official: "Government notices",
+  backToTop: "Back to top",
   tileAboutTitle: "About us",
   menuOpen: "Menu",
   menuClose: "Close the menu",

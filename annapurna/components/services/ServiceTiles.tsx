@@ -342,7 +342,7 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
     <section
       id="services"
       aria-labelledby="services-title"
-      className="mx-auto max-w-5xl scroll-mt-40 px-4 py-12 sm:px-6"
+      className="mx-auto max-w-5xl scroll-mt-40 px-4 pt-4 pb-12 sm:px-6"
     >
       <p className="text-center text-xs font-bold uppercase tracking-wide text-primary-dark">
         {t.tilesEyebrow}
@@ -356,7 +356,12 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       <p className="mx-auto mt-2 max-w-2xl text-center text-dark/75">
         {t.tilesIntro}
       </p>
-      <ul className="mx-auto mt-4 flex max-w-3xl flex-wrap justify-center gap-2">
+      {/* Rows of three; a last, shorter row sits in the middle instead of leaving a gap on the right. */}
+      <h3 className="mt-5 text-center text-lg font-bold text-dark">
+        {t.tilesMainTitle}
+      </h3>
+      {row(mainTiles, 2)}
+      <ul className="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-2">
         {trust.map((item) => (
           <li
             key={item}
@@ -369,11 +374,6 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
           </li>
         ))}
       </ul>
-      {/* Rows of three; a last, shorter row sits in the middle instead of leaving a gap on the right. */}
-      <h3 className="mt-8 text-center text-lg font-bold text-dark">
-        {t.tilesMainTitle}
-      </h3>
-      {row(mainTiles, 2)}
       <AppPromo lang={lang} />
       <h3 className="mt-10 text-center text-lg font-bold text-dark">
         {t.tilesMoreTitle}
