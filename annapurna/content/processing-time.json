@@ -1,4 +1,4 @@
 {
   "sameCompany": { "ne": "१ देखि २४ घण्टा", "en": "1 to 24 hours" },
-  "changedCompanyOrNew": { "ne": "७२ घण्टासम्म", "en": "up to 72 hours" }
+  "changedCompanyOrNew": { "ne": "१ घण्टादेखि ७२ घण्टासम्म", "en": "1 to 72 hours" }
 }
