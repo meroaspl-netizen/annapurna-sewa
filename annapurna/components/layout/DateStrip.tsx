@@ -16,7 +16,7 @@ function readToday(): Today | null {
     timeZone: "UTC",
     weekday: "long",
     day: "numeric",
-    month: "long",
+    month: "short",
     year: "numeric",
   }).format(new Date(Date.UTC(today.year, today.month - 1, today.day)));
   return {
@@ -41,12 +41,13 @@ export function DateStrip() {
   }, []);
 
   return (
-    <div className="border-b border-primary/10 bg-primary/5">
-      <p className="mx-auto flex h-11 max-w-6xl flex-col justify-center px-4 leading-tight sm:flex-row sm:items-baseline sm:justify-start sm:gap-3 sm:px-6">
+    <div className="border-b border-black/5 bg-white">
+      <p className="mx-auto flex h-8 max-w-6xl items-center gap-2 overflow-hidden whitespace-nowrap px-4 sm:px-6">
         {today && (
           <>
-            <span className="text-sm font-bold text-primary-dark sm:text-base">📅 {today.nepali}</span>
-            <span className="text-[11px] text-muted sm:text-xs">{today.english}</span>
+            <span className="text-[13px] font-bold text-primary-dark sm:text-sm">📅 {today.nepali}</span>
+            <span className="text-black/20" aria-hidden="true">|</span>
+            <span className="truncate text-[11px] text-muted sm:text-xs">{today.english}</span>
           </>
         )}
       </p>

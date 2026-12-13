@@ -8,10 +8,18 @@ import { NOTICE_SLIDES } from "@/lib/notice-slides";
 import { cn } from "@/lib/cn";
 
 const INTERVAL_MS = 4000;
+const TURN_MS = 850;
+
+/** A page turn: forward turns the old page away, back turns the new page in over it. */
+interface Turn {
+  from: number;
+  to: number;
+  back: boolean;
+}
 
 /**
  * The notice box at the top of the home page. Each notice is its own coloured box,
- * and the whole box slides to the next one every few seconds. It stops while the
+ * and every few seconds the box turns like the page of a book to the next one. It stops while the
  * visitor's finger or mouse is on it, can be swiped on a phone, and stays still for
  * people who ask their device for less motion.
  */
@@ -19,14 +27,26 @@ export function NoticeSlider({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [turn, setTurn] = useState<Turn | null>(null);
+  const turnTimer = useRef<number | undefined>(undefined);
   const touchX = useRef<number | null>(null);
   const count = NOTICE_SLIDES.length;
 
+  function goTo(next: number, back = false) {
+    if (next === index) return;
+    window.clearTimeout(turnTimer.current);
+    setTurn({ from: index, to: next, back });
+    setIndex(next);
+    turnTimer.current = window.setTimeout(() => setTurn(null), TURN_MS);
+  }
+
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => setIndex((i) => (i + 1) % count), INTERVAL_MS);
-    return () => window.clearInterval(timer);
-  }, [paused, count]);
+    const timer = window.setTimeout(() => goTo((index + 1) % count), INTERVAL_MS);
+    return () => window.clearTimeout(timer);
+  });
+
+  useEffect(() => () => window.clearTimeout(turnTimer.current), []);
 
   return (
     <section
@@ -49,7 +69,7 @@ export function NoticeSlider({ lang }: { lang: Lang }) {
       </div>
 
       <div
-        className="overflow-hidden rounded-2xl"
+        className="grid [perspective:1400px]"
         onTouchStart={(e) => {
           touchX.current = e.touches[0]!.clientX;
           setPaused(true);
@@ -61,14 +81,15 @@ export function NoticeSlider({ lang }: { lang: Lang }) {
           if (start === null) return;
           const moved = e.changedTouches[0]!.clientX - start;
           if (Math.abs(moved) < 40) return;
-          setIndex((i) => (i + (moved < 0 ? 1 : count - 1)) % count);
+          if (moved < 0) goTo((index + 1) % count);
+          else goTo((index + count - 1) % count, true);
         }}
       >
-        <div
-          className="flex transition-transform duration-700 ease-out motion-reduce:transition-none"
-          style={{ transform: `translateX(-${index * 100}%)` }}
-        >
-          {NOTICE_SLIDES.map((slide, i) => (
+          {NOTICE_SLIDES.map((slide, i) => {
+            const turning = turn !== null && i === (turn.back ? turn.to : turn.from);
+            const under = turn !== null && i === (turn.back ? turn.from : turn.to);
+            const shown = i === index || turning || under;
+            return (
             <Link
               key={slide.page}
               href={PATHS[slide.page][lang]}
@@ -77,8 +98,11 @@ export function NoticeSlider({ lang }: { lang: Lang }) {
               aria-roledescription="slide"
               aria-label={`${slide.title[lang]} ${slide.action[lang]}`}
               className={cn(
-                "flex min-h-[84px] w-full shrink-0 items-center gap-3 rounded-2xl border-2 px-3.5 py-3 sm:min-h-[92px] sm:gap-4 sm:px-5",
+                "flex min-h-[84px] w-full items-center gap-3 rounded-2xl border-2 px-3.5 py-3 [grid-area:1/1] sm:min-h-[92px] sm:gap-4 sm:px-5",
                 slide.box,
+                shown ? "visible" : "invisible",
+                turning ? (turn?.back ? "page-turn-back z-20" : "page-turn z-20") : shown ? "z-10" : "z-0",
+                under && "page-under",
               )}
             >
               <span className={cn("flex size-12 shrink-0 items-center justify-center rounded-xl shadow-sm sm:size-14", slide.tile)}>
@@ -92,8 +116,8 @@ export function NoticeSlider({ lang }: { lang: Lang }) {
                 </span>
               </span>
             </Link>
-          ))}
-        </div>
+            );
+          })}
       </div>
 
       <div className="mt-2 flex justify-center gap-1.5">
@@ -101,7 +125,7 @@ export function NoticeSlider({ lang }: { lang: Lang }) {
           <button
             key={slide.page}
             type="button"
-            onClick={() => setIndex(i)}
+            onClick={() => goTo(i, i < index)}
             aria-label={`${i + 1} / ${count}`}
             aria-current={i === index ? "true" : undefined}
             className={cn("h-2 rounded-full transition-all", i === index ? "w-6 bg-primary-dark" : "w-2 bg-black/20")}
