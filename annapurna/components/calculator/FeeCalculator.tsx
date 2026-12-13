@@ -107,7 +107,7 @@ export function FeeCalculator() {
                           onChange={() => setGroupId(option.id)}
                           className="size-4 accent-primary-dark"
                         />
-                        {option.label[lang]}
+                        {fill(t.permitAgeTitle, { range: option.short[lang] })}
                       </label>
                     ))}
                   </fieldset>
