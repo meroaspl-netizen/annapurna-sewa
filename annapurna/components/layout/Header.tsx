@@ -5,6 +5,7 @@ import { getDictionary, LANGS, PATHS, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { HEADER_HEIGHT_PX } from "./layoutConstants";
 import { SiteMenu } from "./SiteMenu";
+import { DateStrip } from "./DateStrip";
 
 const LANG_LABELS = { ne: "ने", en: "EN" } as const;
 
@@ -12,6 +13,8 @@ export function Header({ lang, page }: { lang: Lang; page: keyof typeof PATHS })
   const t = getDictionary(lang);
 
   return (
+    <>
+    <DateStrip />
     <header
       className="sticky top-0 z-50 border-b border-black/5 bg-white/85 backdrop-blur-md"
       style={{ height: HEADER_HEIGHT_PX }}
@@ -58,5 +61,6 @@ export function Header({ lang, page }: { lang: Lang; page: keyof typeof PATHS })
         </div>
       </div>
     </header>
+    </>
   );
 }
