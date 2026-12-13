@@ -10,6 +10,7 @@ import {
   Landmark,
   ShieldAlert,
   Stamp,
+  ScanSearch,
   CheckCircle2,
   Briefcase,
   FileText,
@@ -44,7 +45,8 @@ interface Tile {
     | "documents"
     | "nid"
     | "licence"
-    | "embassy";
+    | "embassy"
+    | "visa";
   Icon: LucideIcon;
   title: string;
   text: string;
@@ -194,6 +196,16 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       tone: {
         badge: "from-rose-500 to-rose-700",
         card: "border-rose-200 bg-rose-50/80 hover:border-rose-400",
+      },
+    },
+    {
+      page: "visa",
+      Icon: ScanSearch,
+      title: t.tileVisaTitle,
+      text: t.tileVisaText,
+      tone: {
+        badge: "from-emerald-500 to-green-700",
+        card: "border-emerald-200 bg-emerald-50/80 hover:border-emerald-400",
       },
     },
     {

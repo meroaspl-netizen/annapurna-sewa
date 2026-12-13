@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect } from "react";
 import { AlertTriangle, ChevronDown, ExternalLink, MapPin } from "lucide-react";
 import { DESTINATIONS } from "@/lib/countries";
 import { EMBASSIES, EMBASSIES_CHECKED, MOFA_ACCREDITATION, MOFA_LINES } from "@/lib/embassies";
@@ -10,6 +11,16 @@ import { ContactCard } from "@/components/guides/GuideView";
 
 export function EmbassyFinder() {
   const { lang, t } = useLang();
+
+  // A link such as /dutawas#qa opens that country straight away.
+  useEffect(() => {
+    const code = window.location.hash.slice(1);
+    const el = code ? document.getElementById(code) : null;
+    if (el instanceof HTMLDetailsElement) {
+      el.open = true;
+      el.scrollIntoView({ block: "start" });
+    }
+  }, []);
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6">
