@@ -76,6 +76,11 @@ export function getSearchEntries(lang: Lang): SearchEntry[] {
       t.tileWelfareTitle,
       `${t.welfarePageIntro} ${t.welfareDeadlineText} बीमा insurance क्षतिपूर्ति compensation मृत्यु death दुर्घटना accident अङ्गभङ्ग injury छात्रवृत्ति scholarship शव body कल्याणकारी कोष welfare fund`,
     ),
+    page("fraud", t.tileFraudTitle, `${t.fraudPageIntro} ${t.tileFraudText} ठगी fraud scam उजुरी complaint म्यानपावर manpower agency इजाजत licence`),
+    page("documents", t.tileDocumentsTitle, `${t.documentsPageIntro} नाता प्रमाणित relationship विवाह दर्ता marriage जन्म दर्ता birth शैक्षिक प्रमाणपत्र certificate MOFA attestation प्रमाणीकरण अख्तियारनामा power of attorney वारेसनामा`),
+    page("nid", t.tileNidTitle, `${t.nidPageIntro} राष्ट्रिय परिचयपत्र national ID NID NIN परिचय पत्र`),
+    page("licence", t.tileLicenceTitle, `${t.licencePageIntro} लाइसेन्स licence license driving ड्राइभिङ सवारी चालक नवीकरण renew`),
+    page("embassy", t.tileEmbassyTitle, `${t.embassyPageIntro} दूतावास embassy हटलाइन hotline राजदूतावास ${DESTINATIONS.map((d) => `${d.name.ne} ${d.name.en}`).join(" ")}`),
     page(
       "ssfHospitals",
       t.hospitalsTitle,

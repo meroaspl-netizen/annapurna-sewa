@@ -5,6 +5,11 @@ import {
   BookUser,
   CalendarClock,
   HeartHandshake,
+  Car,
+  IdCard,
+  Landmark,
+  ShieldAlert,
+  Stamp,
   CheckCircle2,
   Briefcase,
   FileText,
@@ -34,7 +39,12 @@ interface Tile {
     | "ask"
     | "ssfHospitals"
     | "reminder"
-    | "welfare";
+    | "welfare"
+    | "fraud"
+    | "documents"
+    | "nid"
+    | "licence"
+    | "embassy";
   Icon: LucideIcon;
   title: string;
   text: string;
@@ -137,6 +147,56 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       },
     },
     {
+      page: "fraud",
+      Icon: ShieldAlert,
+      title: t.tileFraudTitle,
+      text: t.tileFraudText,
+      tone: {
+        badge: "from-orange-500 to-red-600",
+        card: "border-orange-200 bg-orange-50/80 hover:border-orange-400",
+      },
+    },
+    {
+      page: "documents",
+      Icon: Stamp,
+      title: t.tileDocumentsTitle,
+      text: t.tileDocumentsText,
+      tone: {
+        badge: "from-sky-500 to-blue-700",
+        card: "border-sky-200 bg-sky-50/80 hover:border-sky-400",
+      },
+    },
+    {
+      page: "nid",
+      Icon: IdCard,
+      title: t.tileNidTitle,
+      text: t.tileNidText,
+      tone: {
+        badge: "from-teal-500 to-teal-700",
+        card: "border-teal-200 bg-teal-50/80 hover:border-teal-400",
+      },
+    },
+    {
+      page: "licence",
+      Icon: Car,
+      title: t.tileLicenceTitle,
+      text: t.tileLicenceText,
+      tone: {
+        badge: "from-slate-500 to-slate-700",
+        card: "border-slate-200 bg-slate-50/80 hover:border-slate-400",
+      },
+    },
+    {
+      page: "embassy",
+      Icon: Landmark,
+      title: t.tileEmbassyTitle,
+      text: t.tileEmbassyText,
+      tone: {
+        badge: "from-rose-500 to-rose-700",
+        card: "border-rose-200 bg-rose-50/80 hover:border-rose-400",
+      },
+    },
+    {
       page: "ask",
       Icon: Search,
       title: t.tileAskTitle,
@@ -169,7 +229,7 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
   ];
   // Renewal, SSF KYC, police reports and tickets are most of our work, so they come first.
   const MAIN: Tile["page"][] = ["shram", "ssf", "police", "ticket"];
-  const INFO: Tile["page"][] = ["reminder", "welfare", "ask", "faq", "refund"];
+  const INFO: Tile["page"][] = ["reminder", "welfare", "fraud", "documents", "nid", "ask", "faq", "refund"];
   const byPage = (pages: Tile["page"][]) =>
     pages.map((page) => allTiles.find((tile) => tile.page === page)!);
   const mainTiles = byPage(MAIN);

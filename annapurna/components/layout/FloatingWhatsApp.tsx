@@ -15,8 +15,9 @@ export function FloatingWhatsApp() {
   const { showToast } = useToast();
   const pathname = usePathname();
 
-  // We do not handle welfare claims, so that page sends people to the board instead of to us.
-  if (pathname === PATHS.welfare.ne || pathname === PATHS.welfare.en) return null;
+  // Information-only pages send people to the government office, not to us.
+  const infoOnly = [PATHS.welfare, PATHS.fraud, PATHS.documents, PATHS.nid, PATHS.embassy];
+  if (infoOnly.some((p) => pathname === p.ne || pathname === p.en)) return null;
 
   return (
     <button

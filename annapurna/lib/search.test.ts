@@ -8,7 +8,7 @@ describe("question search", () => {
 
   it("gathers every question and the service pages", () => {
     expect(ne.filter((e) => e.kind === "faq").length).toBe(27);
-    expect(ne.filter((e) => e.kind === "page").length).toBe(10);
+    expect(ne.filter((e) => e.kind === "page").length).toBe(15);
     expect(en.length).toBe(ne.length);
   });
 
@@ -55,5 +55,14 @@ describe("new guides", () => {
     expect(searchEntries(ne, "विदेशमा मृत्यु भयो")[0]?.href).toBe("/bima-dabi");
     expect(searchEntries(ne, "insurance claim")[0]?.href).toBe("/bima-dabi");
     expect(searchEntries(ne, "श्रम कहिले सकिन्छ")[0]?.href).toBe("/shram-myad");
+  });
+
+  it("finds the information pages", () => {
+    const ne = getSearchEntries("ne");
+    expect(searchEntries(ne, "म्यानपावर ठगी")[0]?.href).toBe("/thagi-ujuri");
+    expect(searchEntries(ne, "नाता प्रमाणित")[0]?.href).toBe("/nepal-kagajat");
+    expect(searchEntries(ne, "राष्ट्रिय परिचयपत्र")[0]?.href).toBe("/parichayapatra");
+    expect(searchEntries(ne, "लाइसेन्स नवीकरण")[0]?.href).toBe("/license");
+    expect(searchEntries(ne, "कतार दूतावास")[0]?.href).toBe("/dutawas");
   });
 });
