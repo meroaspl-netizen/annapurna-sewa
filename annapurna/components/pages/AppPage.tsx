@@ -1,4 +1,5 @@
-import { CheckCircle2, Info, MessageCircle, Smartphone } from "lucide-react";
+import Image from "next/image";
+import { CheckCircle2, Info, MessageCircle } from "lucide-react";
 import { getDictionary, type Lang } from "@/lib/i18n";
 import { APP_LINKS } from "@/lib/constants";
 import { ServicePage } from "./ServicePage";
@@ -16,10 +17,8 @@ export function AppPage({ lang }: { lang: Lang }) {
       <div className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6">
         <div className="rounded-3xl bg-gradient-to-br from-red-600 to-blue-700 p-6 text-white shadow-lg">
           <div className="flex items-center gap-4">
-            <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-2 ring-white/40">
-              <Smartphone className="size-9" aria-hidden="true" />
-            </span>
-            <p className="text-xl font-extrabold leading-snug sm:text-2xl">{t.appPromoTitle}</p>
+            <Image src="/images/rojgar-app-logo.png" alt={t.appLogoAlt} width={96} height={96} priority className="size-20 shrink-0 rounded-full ring-4 ring-white/70 sm:size-24" />
+            <p className="text-xl font-extrabold leading-snug sm:text-2xl">{t.appPromoTitle.replace("📱 ", "")}</p>
           </div>
           <p className="mt-3 text-white/90">{t.appHeroText}</p>
           {stores.length > 0 ? (
