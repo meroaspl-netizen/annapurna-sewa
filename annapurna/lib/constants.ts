@@ -58,9 +58,9 @@ export const MAILTO_LINK = `mailto:${EMAIL}?subject=${encodeURIComponent(
 
 /**
  * Store links of the Baideshik Rojgar app (Sajha Sabal Media), our partner app.
- * Left empty until the owner sends the official links; the download buttons appear once they are set.
+ * Sent by the owner on 2026-12-13; both store pages name Sajha Sabal Media Pvt. Ltd. as the publisher.
  */
 export const APP_LINKS: { android: string | null; ios: string | null } = {
-  android: null,
-  ios: null,
+  android: "https://play.google.com/store/apps/details?id=com.sajhajobs.project",
+  ios: "https://apps.apple.com/np/app/baideshik-rojgar/id1565707258",
 };
