@@ -6,6 +6,7 @@ import { getDictionary, PATHS, type Lang } from "./i18n";
 import type { SearchEntry } from "./search";
 import { getFaq, PERMIT_DOCUMENTS } from "./site-content";
 import { getKycDocuments, getSsfFaq } from "./ssf";
+import { getHospitals } from "./ssf-hospitals";
 
 /** A renewal question about the police report or refunds reads best next to that page. */
 function pageFor(question: string, fallback: keyof typeof PATHS): keyof typeof PATHS {
@@ -68,5 +69,10 @@ export function getSearchEntries(lang: Lang): SearchEntry[] {
       `${t.passportPageIntro} ${lines(passportDocuments("renewal", lang))}`,
     ),
     page("refund", t.tileRefundTitle, `${t.refundPageIntro} ${t.tileRefundText}`),
+    page(
+      "ssfHospitals",
+      t.hospitalsTitle,
+      `${t.hospitalsPageIntro} hospital अस्पताल उपचार ${[...new Set(getHospitals().map((h) => h.district))].join(" ")}`,
+    ),
   ];
 }

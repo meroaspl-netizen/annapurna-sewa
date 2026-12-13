@@ -17,6 +17,7 @@ export const PATHS = {
   faq: { ne: "/faq", en: "/en/faq" },
   refund: { ne: "/refund", en: "/en/refund" },
   ask: { ne: "/sodhnuhos", en: "/en/sodhnuhos" },
+  ssfHospitals: { ne: "/ssf-aspatal", en: "/en/ssf-aspatal" },
 } as const satisfies Record<string, Localized>;
 
 const ne = {
@@ -302,6 +303,25 @@ const ne = {
     "पासपोर्टको फारम भर्ने र मिति बुक गर्ने काम तपाईं आफैँ पासपोर्ट विभागको आधिकारिक वेबसाइटबाट अनलाइन सजिलै गर्न सक्नुहुन्छ। सकेसम्म आफैँ प्रयास गर्नुहोस्। नजानेको खण्डमा मात्र तपाईंको अनुमतिमा हामी यो काम गर्छौँ।",
   ssfPageIntro:
     "SSF को KYC अपडेट र तपाईं र तपाईंको परिवारको सुरक्षाका लागि जान्नैपर्ने कुरा, सजिलो भाषामा।",
+
+  hospitalsTitle: "SSF मा आबद्ध अस्पतालहरू",
+  hospitalsPageIntro: "सामाजिक सुरक्षा कोषका योगदानकर्ताले उपचार गराउन सक्ने अस्पतालको सूची, प्रदेश र जिल्ला अनुसार।",
+  hospitalsLinkTitle: "SSF बाट उपचार गराउन मिल्ने अस्पताल खोज्नुहोस्",
+  hospitalsLinkText: "{count} अस्पताल, ७ वटै प्रदेश। आफ्नो जिल्लाको अस्पताल र नक्सा हेर्नुहोस्।",
+  hospitalsAll: "सबै",
+  hospitalsProvince: "प्रदेश",
+  hospitalsDistrict: "जिल्ला",
+  hospitalsAllDistricts: "सबै जिल्ला",
+  hospitalsSearch: "अस्पताल वा ठाउँको नाम",
+  hospitalsSearchPlaceholder: "जस्तै: बिराटनगर, पोखरा, बुटवल",
+  hospitalsCount: "{count} वटा अस्पताल",
+  hospitalsNone: "यो खोजमा अस्पताल भेटिएन। अर्को नाम वा जिल्ला छान्नुहोस्।",
+  hospitalsMap: "नक्सामा हेर्नुहोस्",
+  hospitalsSource: "यो सूची सामाजिक सुरक्षा कोषको आधिकारिक वेबसाइटबाट {date} मा लिइएको हो। कोषले सूची बदल्न सक्छ, त्यसैले अस्पताल जानुअघि कोषको सूची वा अस्पतालसँग एकपटक पक्का गर्नुहोस्।",
+  hospitalsSourceLink: "कोषको आधिकारिक सूची ↗",
+  hospitalsHelp: "उपचार दाबी वा KYC मा अड्किनुभयो? हामीलाई सोध्नुहोस्",
+  hospitalsMessage: "नमस्कार, मलाई SSF को उपचार/अस्पतालबारे जानकारी चाहियो।",
+  hospitalsNamesNote: "",
 };
 
 export type Dictionary = typeof ne;
@@ -602,6 +622,25 @@ const en: Dictionary = {
     "You can easily fill in the passport form and book your date yourself on the Department of Passports official website. Please try it yourself first. Only if you cannot, and with your permission, will we do it for you.",
   ssfPageIntro:
     "Your SSF KYC update, and what you need to know to protect yourself and your family, in plain words.",
+
+  hospitalsTitle: "SSF-affiliated hospitals",
+  hospitalsPageIntro: "Hospitals where Social Security Fund contributors can get treatment, by province and district.",
+  hospitalsLinkTitle: "Find hospitals that treat SSF members",
+  hospitalsLinkText: "{count} hospitals in all 7 provinces. See the ones in your district, with a map.",
+  hospitalsAll: "All",
+  hospitalsProvince: "Province",
+  hospitalsDistrict: "District",
+  hospitalsAllDistricts: "All districts",
+  hospitalsSearch: "Hospital or place name",
+  hospitalsSearchPlaceholder: "In Nepali, e.g. बिराटनगर, पोखरा",
+  hospitalsCount: "{count} hospitals",
+  hospitalsNone: "No hospital matches this search. Try another name or district.",
+  hospitalsMap: "View on map",
+  hospitalsSource: "This list was taken from the Social Security Fund's official website on {date}. The Fund can change it, so please check the Fund's list or call the hospital before you go.",
+  hospitalsSourceLink: "The Fund's official list ↗",
+  hospitalsHelp: "Stuck with a treatment claim or KYC? Ask us",
+  hospitalsMessage: "Hello, I need information about SSF treatment and hospitals.",
+  hospitalsNamesNote: "Hospital, district and place names are shown in Nepali, as the Fund lists them.",
 };
 
 const DICTIONARIES: Localized<Dictionary> = { ne, en };
