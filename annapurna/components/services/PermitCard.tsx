@@ -61,7 +61,7 @@ export function PermitCard() {
       [
         t.permitMessage,
         "",
-        `• ${t.permitAge}: ${result.age}`,
+        `• ${t.waMyAge}: ${result.age}`,
         `• ${t.permitCompany}: ${result.company}`,
         `• ${t.permitTotal}: ${formatNpr(result.fee.total)}`,
         `  (${t.splitGovernment} ${formatNpr(result.fee.government)}, ${t.splitOurs} ${formatNpr(result.fee.ours)}, ${t.splitOnline} ${formatNpr(result.fee.online)})`,

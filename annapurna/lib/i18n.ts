@@ -190,6 +190,7 @@ const ne = {
     "“कम्पनी परिवर्तन” भन्नाले पहिला श्रम गरेको भन्दा फरक कम्पनी, वा कम्पनीको नाम परिवर्तन भएको अवस्था बुझिन्छ।",
 
   permitAge: "तपाईंको उमेर",
+  waMyAge: "मेरो उमेर",
   permitDocs: "चाहिने कागजात (WhatsApp मा पठाउनुहोस्)",
   permitCompany: "कम्पनी",
   permitTotal: "जम्मा लाग्ने रकम",
@@ -644,6 +645,7 @@ const en: Dictionary = {
     "“Company changed” means a different company from your last approval, or a change in the company’s name.",
 
   permitAge: "Your age",
+  waMyAge: "My age",
   permitDocs: "Documents needed (send them on WhatsApp)",
   permitCompany: "Company",
   permitTotal: "Total you pay",
