@@ -14,14 +14,16 @@ export function PromiseBand({ lang }: { lang: Lang }) {
             <h2 id="promise-title" className="text-lg leading-snug font-bold sm:text-xl">
               {t.promiseTitle}
             </h2>
-            <p className="mt-1 text-sm leading-relaxed text-white/80">{t.promiseText}</p>
-            {/* On a phone the fee link is a small line here instead of a big button. */}
-            <a
-              href={PATHS.shram[lang]}
-              className="mt-1.5 inline-block text-xs font-semibold text-accent underline underline-offset-2 sm:hidden"
-            >
-              {t.promiseFees} →
-            </a>
+            <p className="mt-1 text-sm leading-relaxed text-white/80">
+              {t.promiseText}
+              {/* On a phone the fee link sits at the end of this same line, in small letters, instead of a big button. */}
+              <a
+                href={PATHS.shram[lang]}
+                className="ml-1 whitespace-nowrap text-xs font-semibold text-accent underline underline-offset-2 sm:hidden"
+              >
+                {t.promiseFees} →
+              </a>
+            </p>
           </div>
         </div>
         <a
