@@ -19,6 +19,13 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Short links to share on WhatsApp: straight to the renewal fee box.
+  async redirects() {
+    return [
+      { source: "/shulka", destination: "/shram#shulka", permanent: false },
+      { source: "/en/shulka", destination: "/en/shram#shulka", permanent: false },
+    ];
+  },
   images: {
     formats: ["image/webp"],
   },

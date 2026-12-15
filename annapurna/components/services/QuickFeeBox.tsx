@@ -58,7 +58,11 @@ export function QuickFeeBox({ className, detailed = false }: { className?: strin
     "w-full min-w-0 rounded-lg border-2 border-slate-200 bg-white px-2 py-1.5 text-center text-base text-dark outline-none placeholder:text-sm placeholder:text-dark/40 focus:border-primary";
 
   return (
-    <section className={cn("mx-auto w-full max-w-md", !detailed && "px-3", className)} aria-label={t.quickTitle}>
+    <section
+      id={detailed ? undefined : "shulka"}
+      className={cn("mx-auto w-full max-w-md scroll-mt-32", !detailed && "px-3", className)}
+      aria-label={t.quickTitle}
+    >
       <div className={cn(!detailed && "rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5")}>
         {!detailed && (
           <h2 className="text-center text-base font-extrabold text-primary-dark sm:text-lg">{t.quickTitle}</h2>
