@@ -4,6 +4,8 @@ export interface MenuItem {
   page: keyof typeof PATHS;
   icon: string;
   label: Localized;
+  /** A spot on the page, e.g. "#yogdan" for the SSF calculator. */
+  hash?: string;
 }
 
 export interface MenuGroup {
@@ -18,6 +20,7 @@ export const MENU_GROUPS: MenuGroup[] = [
     items: [
       { page: "shram", icon: "📄", label: { ne: "श्रम नवीकरण र शुल्क", en: "Work permit renewal and fees" } },
       { page: "ssf", icon: "🛡️", label: { ne: "SSF KYC", en: "SSF KYC" } },
+      { page: "ssf", hash: "#yogdan", icon: "🧮", label: { ne: "SSF योगदान क्याल्कुलेटर", en: "SSF contribution calculator" } },
       { page: "shramCheck", icon: "🔍", label: { ne: "श्रम भएको छ कि छैन? जाँच्नुहोस्", en: "Check your labour approval" } },
       { page: "police", icon: "👮", label: { ne: "प्रहरी रिपोर्ट", en: "Police report" } },
       { page: "ticket", icon: "✈️", label: { ne: "हवाई टिकट", en: "Flight tickets" } },

@@ -3,6 +3,7 @@ import { buildJsonLd } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { NoticeSlider } from "@/components/notice/NoticeSlider";
 import { QuickFeeBox } from "@/components/services/QuickFeeBox";
+import { CalculatorLinks } from "@/components/services/CalculatorLinks";
 import { WelcomeOverlay } from "@/components/welcome/WelcomeOverlay";
 import { FlagsMarquee } from "@/components/marquee/FlagsMarquee";
 import { PromiseBand } from "@/components/hero/PromiseBand";
@@ -27,6 +28,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <PromiseBand lang={lang} />
         <NoticeSlider lang={lang} />
         <QuickFeeBox className="pt-4" />
+        <CalculatorLinks lang={lang} className="pt-2" />
         <FlagsMarquee />
         <Hero lang={lang} />
         <ServiceTiles lang={lang} />

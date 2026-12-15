@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/shulka", destination: "/shram#shulka", permanent: false },
       { source: "/en/shulka", destination: "/en/shram#shulka", permanent: false },
+      { source: "/ssf-hisab", destination: "/ssf#yogdan", permanent: false },
+      { source: "/en/ssf-hisab", destination: "/en/ssf#yogdan", permanent: false },
     ];
   },
   images: {

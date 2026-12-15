@@ -1,0 +1,15 @@
+{
+  "source": "Owner's SSF Collection screenshots, given 2026-12-15. Amounts in paisa (1 rupee = 100 paisa), copied exactly; do not recalculate.",
+  "officialUrl": "https://ssf.gov.np/",
+  "options": [
+    { "months": 1, "total": 259586, "extra": 0, "discount": 0, "dues": 0, "penalty": 0, "net": 259586 },
+    { "months": 3, "total": 778758, "extra": 0, "discount": 0, "dues": 0, "penalty": 0, "net": 778758 },
+    { "months": 6, "total": 1557517, "extra": 0, "discount": 0, "dues": 0, "penalty": 0, "net": 1557517 },
+    { "months": 7, "total": 1817103, "extra": 0, "discount": 63722, "dues": 0, "penalty": 0, "net": 1753381 },
+    { "months": 10, "total": 2595861, "extra": 0, "discount": 91032, "dues": 0, "penalty": 0, "net": 2504829 },
+    { "months": 12, "total": 3115033, "extra": 0, "discount": 109238, "dues": 0, "penalty": 0, "net": 3005795 },
+    { "months": 15, "total": 3893792, "extra": 0, "discount": 136547, "dues": 0, "penalty": 0, "net": 3757245 },
+    { "months": 20, "total": 5191722, "extra": 0, "discount": 182063, "dues": 0, "penalty": 0, "net": 5009659 },
+    { "months": 24, "total": 6230066, "extra": 0, "discount": 218476, "dues": 0, "penalty": 0, "net": 6011590 }
+  ]
+}

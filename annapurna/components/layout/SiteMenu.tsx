@@ -86,10 +86,10 @@ export function SiteMenu({ lang }: { lang: Lang }) {
                   <p className="px-3 text-xs font-bold uppercase tracking-wide text-muted">{group.title[lang]}</p>
                   <ul className="mt-1">
                     {group.items.map((item, index) => {
-                      const href = PATHS[item.page][lang];
-                      const current = pathname === href;
+                      const href = PATHS[item.page][lang] + (item.hash ?? "");
+                      const current = !item.hash && pathname === href;
                       return (
-                        <li key={item.page}>
+                        <li key={item.page + (item.hash ?? "")}>
                           <Link
                             href={href}
                             onClick={() => setOpen(false)}

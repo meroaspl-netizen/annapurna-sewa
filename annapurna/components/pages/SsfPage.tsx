@@ -4,6 +4,7 @@ import { fill, getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { SSF_HOSPITALS } from "@/lib/ssf-hospitals";
 import { SsfSection } from "@/components/ssf/SsfSection";
 import { ServiceBanner } from "@/components/services/ServiceBanner";
+import { SsfContributionCalculator } from "@/components/ssf/SsfContributionCalculator";
 import { ServicePage } from "./ServicePage";
 
 export function SsfPage({ lang }: { lang: Lang }) {
@@ -17,6 +18,7 @@ export function SsfPage({ lang }: { lang: Lang }) {
       intro={t.ssfPageIntro}
     >
       <ServiceBanner id="ssf" />
+      <SsfContributionCalculator className="pt-5" />
       <div className="mx-auto max-w-5xl px-4 pt-5 sm:px-6">
         <Link
           href={PATHS.ssfHospitals[lang]}
