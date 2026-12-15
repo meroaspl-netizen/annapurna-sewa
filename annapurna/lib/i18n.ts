@@ -79,6 +79,8 @@ const ne = {
   directorLabel: "सञ्चालकको सन्देश",
   directorRead: "पूरा सन्देश पढ्नुहोस्",
   bannerNotGovernment: "अन्नपूर्ण सेवा निजी सहजीकरण संस्था हो, सरकारी निकाय होइन।",
+  shramHolidayNotice:
+    "छुट्टीमा नेपाल आउनुभएको छ? श्रम स्वीकृतिको म्याद ९० दिनभित्र सकिँदै छ भने नवीकरण गरेर मात्र विदेश फर्कनुहोला। यो नबिर्सनुहोस्!",
   bannerInfoNotice:
     "सूचना: यो चित्र जानकारीका लागि मात्र हो, ताकि कुनै पनि नेपाली नागरिक यस्ता काममा ठगीमा नपरुन्। आधिकारिक काम सम्बन्धित सरकारी निकायबाटै हुन्छ।",
   teamTitle: "अन्नपूर्ण सेवाका सदस्यहरू",
@@ -571,6 +573,8 @@ const en: Dictionary = {
   directorLabel: "A message from our director",
   directorRead: "Read the full message",
   bannerNotGovernment: "Annapurna Sewa is a private help service, not a government office.",
+  shramHolidayNotice:
+    "Home on holiday from your job abroad? If your labour approval ends within 90 days, renew it before you fly back. Do not forget!",
   bannerInfoNotice:
     "Notice: this picture is for information only, so that no Nepali citizen is cheated over this work. The official work is done by the government office concerned.",
   teamTitle: "Meet the people behind Annapurna Sewa",

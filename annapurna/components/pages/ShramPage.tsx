@@ -3,7 +3,7 @@ import { CalendarClock } from "lucide-react";
 import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { getFaq } from "@/lib/site-content";
 import { FeeTable } from "@/components/calculator/FeeTable";
-import { PermitCard } from "@/components/services/PermitCard";
+import { DocsResponsibilityNote } from "@/components/ui/DocsResponsibilityNote";
 import { FaqAccordion } from "@/components/ui/Disclosure";
 import { ServiceBanner } from "@/components/services/ServiceBanner";
 import { QuickFeeBox } from "@/components/services/QuickFeeBox";
@@ -31,8 +31,8 @@ export function ShramPage({ lang }: { lang: Lang }) {
           <span aria-hidden="true">→</span>
         </Link>
       </div>
-      <div className="mx-auto max-w-xl px-4 py-8 sm:px-6">
-        <PermitCard />
+      <div className="mx-auto max-w-xl px-4 py-6 sm:px-6">
+        <DocsResponsibilityNote lang={lang} />
       </div>
       <FeeTable lang={lang} />
       <section className="mx-auto max-w-3xl px-4 sm:px-6">

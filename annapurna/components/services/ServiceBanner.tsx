@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Info, MessageCircle } from "lucide-react";
+import { AlertTriangle, Info, MessageCircle } from "lucide-react";
 import { BANNERS } from "@/lib/banners";
 import { useLang } from "@/components/ui/LangProvider";
 import { useSendWhatsApp } from "@/components/ui/useSendWhatsApp";
@@ -58,6 +58,12 @@ export function ServiceBanner({ id }: { id: keyof typeof BANNERS }) {
               {t.bannerInfoNotice} {t.bannerNotGovernment}
             </span>
           </p>
+          {id === "shram" && (
+            <p className="flex items-start gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-2 text-xs font-semibold leading-relaxed text-amber-900 sm:text-sm">
+              <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600" aria-hidden="true" />
+              <span>{t.shramHolidayNotice}</span>
+            </p>
+          )}
           <button
             type="button"
             onClick={() => send([b.message[lang], ...documentLines(t.waDocsTitle, bannerDocuments(id, lang, t)), "", t.kycMessageEnd].join("\n"))}
