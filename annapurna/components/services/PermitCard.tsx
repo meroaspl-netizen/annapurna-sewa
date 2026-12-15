@@ -12,6 +12,7 @@ import {
   SERVICES,
 } from "@/lib/site-content";
 import { ChoiceButton } from "@/components/ui/ChoiceButton";
+import { DocsResponsibilityNote } from "@/components/ui/DocsResponsibilityNote";
 import { useLang } from "@/components/ui/LangProvider";
 import { useSendWhatsApp } from "@/components/ui/useSendWhatsApp";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
@@ -190,6 +191,7 @@ export function PermitCard() {
       </div>
 
       <div className="mt-auto">
+        <DocsResponsibilityNote lang={lang} className="mb-3" />
         {showError && !result && (
           <p role="alert" className="mb-2 text-sm text-secondary-dark">
             {t.permitError}

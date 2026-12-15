@@ -37,14 +37,23 @@ const LOOKAHEAD_DAYS = 30;
 
 /** "आज: …" on the day, "… · पुस ९" up to a month before, otherwise null. */
 export function festivalNote(year: number, month: number, day: number): string | null {
+  return festivalNotes(year, month, day)[0] ?? null;
+}
+
+/** Every festival from today up to a month ahead, in date order, for the date strip to rotate. */
+export function festivalNotes(year: number, month: number, day: number): string[] {
   const today = Date.UTC(year, month - 1, day);
+  const notes: string[] = [];
   for (const festival of FESTIVALS) {
     const [y, m, d] = festival.date.split("-").map(Number) as [number, number, number];
     const days = (Date.UTC(y, m - 1, d) - today) / 86_400_000;
     if (days < 0) continue;
-    if (days === 0) return `🎉 आज: ${festival.name}`;
-    if (days > LOOKAHEAD_DAYS) return null;
-    return `🎊 ${festival.name} · ${BS_MONTHS[festival.bs[0] - 1]} ${toNepaliDigits(festival.bs[1])}`;
+    if (days > LOOKAHEAD_DAYS) break;
+    notes.push(
+      days === 0
+        ? `🎉 आज: ${festival.name}`
+        : `🎊 ${festival.name} · ${BS_MONTHS[festival.bs[0] - 1]} ${toNepaliDigits(festival.bs[1])}`,
+    );
   }
-  return null;
+  return notes;
 }

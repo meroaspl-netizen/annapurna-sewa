@@ -1,65 +1,87 @@
-import type { LucideIcon } from "lucide-react";
-import { AlertTriangle, Briefcase, FileText, Hospital, Plane, ShieldCheck } from "lucide-react";
 import type { Localized, PATHS } from "./i18n";
 
-/** The sliding notices at the top of the home page, in the owner's order (2026-12-13). */
+/**
+ * The picture notices at the top of the home page, in the owner's order (2026-12-15).
+ * Each picture is a 3:1 banner made by the owner; tapping it opens the page it names.
+ */
 export interface NoticeSlide {
-  Icon: LucideIcon;
   page: keyof typeof PATHS;
-  title: Localized;
-  action: Localized;
-  /** Tailwind classes for the box, its icon tile and its text. */
-  box: string;
-  tile: string;
+  image: string;
+  /** What the picture says, for screen readers and search engines. */
+  alt: Localized;
 }
 
 export const NOTICE_SLIDES: NoticeSlide[] = [
   {
-    Icon: FileText,
     page: "shram",
-    title: { ne: "श्रम नवीकरण गर्नु छ?", en: "Need to renew your labour permit?" },
-    action: { ne: "उमेरअनुसार जम्मा शुल्क हेर्नुहोस्", en: "See the total fee for your age" },
-    box: "border-amber-300 bg-amber-50 text-amber-950",
-    tile: "bg-amber-400 text-white",
+    image: "/images/notices/shram.jpg",
+    alt: {
+      ne: "श्रम नवीकरण गर्ने समय भयो? उमेर र कम्पनी छान्नुहोस्, जम्मा शुल्क, लाग्ने समय र कागजात हेर्नुहोस्",
+      en: "Time to renew your labour approval? Choose your age and company to see the total fee, time and documents",
+    },
   },
   {
-    Icon: Briefcase,
-    page: "newShram",
-    title: { ne: "नयाँ श्रमबारे बुझ्न खोज्नुभएको छ?", en: "Want to know about a new labour approval?" },
-    action: { ne: "यहाँ हेर्नुहोस्", en: "See here" },
-    box: "border-emerald-300 bg-emerald-50 text-emerald-950",
-    tile: "bg-emerald-500 text-white",
-  },
-  {
-    Icon: Plane,
-    page: "ticket",
-    title: { ne: "सस्तो हवाई टिकट चाहिएको छ?", en: "Looking for a cheap flight ticket?" },
-    action: { ne: "अहिले बुक गर्नुहोस्", en: "Book now" },
-    box: "border-sky-300 bg-sky-50 text-sky-950",
-    tile: "bg-sky-500 text-white",
-  },
-  {
-    Icon: Hospital,
-    page: "ssfHospitals",
-    title: { ne: "SSF मा आबद्ध अस्पताल कुन-कुन छन्?", en: "Which hospitals work with SSF?" },
-    action: { ne: "अहिले हेर्नुहोस्", en: "See them now" },
-    box: "border-teal-300 bg-teal-50 text-teal-950",
-    tile: "bg-teal-500 text-white",
-  },
-  {
-    Icon: ShieldCheck,
-    page: "ssf",
-    title: { ne: "SSF KYC अपडेट गर्नुभयो? के छन् फाइदा?", en: "Updated your SSF KYC? See the benefits" },
-    action: { ne: "KYC र फाइदा हेर्नुहोस्", en: "KYC and benefits" },
-    box: "border-violet-300 bg-violet-50 text-violet-950",
-    tile: "bg-violet-500 text-white",
-  },
-  {
-    Icon: AlertTriangle,
     page: "fraud",
-    title: { ne: "ठगीबाट बच्नुहोस्", en: "Protect yourself from fraud" },
-    action: { ne: "उजुरी यसरी दिनुहोस्", en: "How to file a complaint" },
-    box: "border-rose-300 bg-rose-50 text-rose-950",
-    tile: "bg-rose-500 text-white",
+    image: "/images/notices/thagi.jpg",
+    alt: {
+      ne: "वैदेशिक रोजगारीमा जानुअघि सबै कुरा बुझ्नुहोस्, ठगीबाट बच्नुहोस्, उजुरी गर्ने तरिका",
+      en: "Before going abroad for work, understand everything, avoid fraud and know how to complain",
+    },
+  },
+  {
+    page: "passport",
+    image: "/images/notices/passport.jpg",
+    alt: {
+      ne: "पासपोर्ट नयाँ वा नवीकरण: तपाईं आफैँ गर्न सक्नुहुन्छ, सम्पूर्ण जानकारी यहाँ हेर्नुहोस्",
+      en: "New or renewed passport: you can do it yourself, see all the information here",
+    },
+  },
+  {
+    page: "visa",
+    image: "/images/notices/visa.jpg",
+    alt: {
+      ne: "भिसा सक्कली हो कि होइन? पैसा तिर्नुअघि आफैँ जाँच्नुहोस्",
+      en: "Is the visa real? Check it yourself before you pay",
+    },
+  },
+  {
+    page: "embassy",
+    image: "/images/notices/dutawas.jpg",
+    alt: {
+      ne: "आफू काम गरिरहेको देशको नेपाली दूतावासको सम्पर्क नम्बर र जानकारी",
+      en: "Contact numbers and details of the Nepali embassy in the country where you work",
+    },
+  },
+  {
+    page: "police",
+    image: "/images/notices/police.jpg",
+    alt: {
+      ne: "नेपाल प्रहरी रिपोर्ट (Police Clearance Certificate) सम्बन्धी पूरा विवरण",
+      en: "Everything about the Nepal Police Clearance Certificate",
+    },
+  },
+  {
+    page: "ticket",
+    image: "/images/notices/ticket.jpg",
+    alt: {
+      ne: "सस्तो हवाई टिकट चाहिएको छ? टिकट आजै बुक गर्नुहोस्",
+      en: "Need a cheap flight ticket? Book today",
+    },
+  },
+  {
+    page: "ssf",
+    image: "/images/notices/ssf-kyc.jpg",
+    alt: {
+      ne: "SSF KYC अपडेट गर्नुभयो? के-कुन फाइदा? KYC र फाइदा हेर्नुहोस्",
+      en: "Updated your SSF KYC? See the KYC steps and benefits",
+    },
+  },
+  {
+    page: "ssfHospitals",
+    image: "/images/notices/ssf-aspatal.jpg",
+    alt: {
+      ne: "SSF मा आबद्ध अस्पताल कुन-कुन छन्? अहिले हेर्नुहोस्",
+      en: "Which hospitals work with SSF? See them now",
+    },
   },
 ];

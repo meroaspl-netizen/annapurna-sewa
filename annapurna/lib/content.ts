@@ -45,6 +45,25 @@ interface PolicyCard {
   text: Localized;
 }
 
+/** The owner's notice on documents (2026-12-15), shown by the renewal request and in the refund policy. */
+export const DOCS_RESPONSIBILITY: { title: Localized; points: Localized[] } = {
+  title: { ne: "महत्त्वपूर्ण सूचना", en: "Important notice" },
+  points: [
+    {
+      ne: "WhatsApp मार्फत पठाइएका भिसा, सम्झौता (एग्रिमेन्ट) र अन्य कागजात सही र वैध हुनुपर्छ।",
+      en: "The visa, agreement and other documents you send on WhatsApp must be correct and valid.",
+    },
+    {
+      ne: "गलत विवरण वा नक्कली कागजात पठाइएमा त्यसको सम्पूर्ण जिम्मेवारी पठाउने व्यक्ति स्वयंको हुनेछ।",
+      en: "If wrong details or fake documents are sent, the person who sent them is fully responsible.",
+    },
+    {
+      ne: "हामी सहजीकरण गर्ने संस्था मात्र हौँ: तपाईंको कागजात अनलाइन आवेदन गरिदिन्छौँ। स्वीकृति सम्बन्धित सरकारी निकायले दिन्छ।",
+      en: "We only facilitate: we apply online with your documents. The approval is given by the government office concerned.",
+    },
+  ],
+};
+
 export const RETURN_POLICY: {
   title: Localized;
   subtitle: Localized;

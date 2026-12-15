@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Megaphone } from "lucide-react";
+import { Megaphone } from "lucide-react";
 import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { NOTICE_SLIDES } from "@/lib/notice-slides";
 import { cn } from "@/lib/cn";
 
-const INTERVAL_MS = 4000;
+const INTERVAL_MS = 4500;
 const TURN_MS = 850;
 
 /** A page turn: forward turns the old page away, back turns the new page in over it. */
@@ -18,7 +19,7 @@ interface Turn {
 }
 
 /**
- * The notice box at the top of the home page. Each notice is its own coloured box,
+ * The notice box at the top of the home page. Each notice is one of the owner's 3:1 picture banners,
  * and every few seconds the box turns like the page of a book to the next one. It stops while the
  * visitor's finger or mouse is on it, can be swiped on a phone, and stays still for
  * people who ask their device for less motion.
@@ -52,15 +53,15 @@ export function NoticeSlider({ lang }: { lang: Lang }) {
     <section
       aria-label={t.noticeStripLabel}
       aria-roledescription="carousel"
-      className="mx-auto max-w-6xl px-4 pt-3 sm:px-6"
+      className="mx-auto max-w-3xl px-3 pt-3 sm:px-6"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="mb-1.5 flex items-center justify-between gap-3 text-xs font-bold text-dark sm:text-sm">
-        <span className="flex items-center gap-1.5">
-          <Megaphone className="size-4 text-accent" aria-hidden="true" />
+      <div className="mb-1 flex items-center justify-between gap-3 text-[11px] font-semibold text-dark/70 sm:text-xs">
+        <span className="flex items-center gap-1">
+          <Megaphone className="size-3.5 text-accent" aria-hidden="true" />
           {t.noticeStripLabel}
         </span>
         <Link href={PATHS.notices[lang]} className="font-semibold text-primary-dark underline">
@@ -96,25 +97,23 @@ export function NoticeSlider({ lang }: { lang: Lang }) {
               aria-hidden={i !== index}
               tabIndex={i === index ? 0 : -1}
               aria-roledescription="slide"
-              aria-label={`${slide.title[lang]} ${slide.action[lang]}`}
+              aria-label={slide.alt[lang]}
               className={cn(
-                "flex min-h-[84px] w-full items-center gap-3 rounded-2xl border-2 px-3.5 py-3 [grid-area:1/1] sm:min-h-[92px] sm:gap-4 sm:px-5",
-                slide.box,
+                "block aspect-[3/1] w-full overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5 [grid-area:1/1] sm:rounded-2xl",
                 shown ? "visible" : "invisible",
                 turning ? (turn?.back ? "page-turn-back z-20" : "page-turn z-20") : shown ? "z-10" : "z-0",
                 under && "page-under",
               )}
             >
-              <span className={cn("flex size-12 shrink-0 items-center justify-center rounded-xl shadow-sm sm:size-14", slide.tile)}>
-                <slide.Icon className="size-6 sm:size-7" aria-hidden="true" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-base font-extrabold leading-snug sm:text-xl">{slide.title[lang]}</span>
-                <span className="mt-0.5 inline-flex items-center gap-1 text-sm font-semibold underline underline-offset-2 sm:text-base">
-                  {slide.action[lang]}
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </span>
-              </span>
+              <Image
+                src={slide.image}
+                alt={slide.alt[lang]}
+                width={699}
+                height={233}
+                sizes="(min-width: 768px) 720px, 100vw"
+                priority={i === 0}
+                className="h-full w-full object-contain"
+              />
             </Link>
             );
           })}

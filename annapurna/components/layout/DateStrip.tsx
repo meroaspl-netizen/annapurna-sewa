@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { festivalNote } from "@/lib/festivals";
+import { festivalNotes } from "@/lib/festivals";
 import { BS_MONTHS, BS_WEEKDAYS, kathmanduToday, toBikramSambat, toNepaliDigits } from "@/lib/nepali-date";
 
 interface Today {
   nepali: string;
   english: string;
   englishShort: string;
-  festival: string | null;
+  festivals: string[];
 }
 
 function readToday(): Today | null {
@@ -28,7 +28,7 @@ function readToday(): Today | null {
     englishShort: new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "numeric", month: "short" }).format(
       new Date(Date.UTC(today.year, today.month - 1, today.day)),
     ),
-    festival: festivalNote(today.year, today.month, today.day),
+    festivals: festivalNotes(today.year, today.month, today.day),
   };
 }
 
@@ -39,6 +39,8 @@ function readToday(): Today | null {
  */
 export function DateStrip() {
   const [today, setToday] = useState<Today | null>(null);
+  const [turn, setTurn] = useState(0);
+  const count = today?.festivals.length ?? 0;
 
   useEffect(() => {
     const update = () => setToday(readToday());
@@ -46,6 +48,15 @@ export function DateStrip() {
     const timer = window.setInterval(update, 60_000);
     return () => window.clearInterval(timer);
   }, []);
+
+  // One festival at a time, the next every 4.5 seconds (still for people who ask for less motion).
+  useEffect(() => {
+    if (count < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setTurn((n) => n + 1), 4500);
+    return () => window.clearInterval(timer);
+  }, [count]);
+
+  const festival = count ? today!.festivals[turn % count] : null;
 
   return (
     <div className="border-b border-black/5 bg-white">
@@ -56,9 +67,12 @@ export function DateStrip() {
             <span className="hidden text-black/20 sm:inline" aria-hidden="true">|</span>
             <span className="shrink-0 text-[11px] text-muted sm:hidden">{today.englishShort}</span>
             <span className="hidden shrink-0 text-xs text-muted sm:inline">{today.english}</span>
-            {today.festival && (
-              <span className="min-w-0 truncate ml-auto rounded-full bg-amber-100 px-2 py-0.5 sm:ml-0 text-[11px] font-semibold text-amber-900 sm:text-xs">
-                {today.festival}
+            {festival && (
+              <span
+                key={festival}
+                className="festival-in ml-auto min-w-0 truncate rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-900 sm:ml-0 sm:text-xs"
+              >
+                {festival}
               </span>
             )}
           </>

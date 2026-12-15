@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FESTIVALS, festivalNote } from "./festivals";
+import { FESTIVALS, festivalNote, festivalNotes } from "./festivals";
 import { toBikramSambat } from "./nepali-date";
 
 describe("FESTIVALS", () => {
@@ -22,6 +22,14 @@ describe("festivalNote", () => {
   });
   it("names today's festival", () => {
     expect(festivalNote(2027, 1, 15)).toBe("🎉 आज: माघे सङ्क्रान्ति");
+  });
+  it("lists every festival within a month, in order", () => {
+    expect(festivalNotes(2026, 12, 15)).toEqual([
+      "🎊 य:मरि पुन्हि · पुस ९",
+      "🎊 क्रिसमस · पुस १०",
+      "🎊 तमु ल्होसार · पुस १५",
+      "🎊 पृथ्वी जयन्ती · पुस २७",
+    ]);
   });
   it("shows nothing after the list ends", () => {
     expect(festivalNote(2027, 4, 7)).toBeNull();

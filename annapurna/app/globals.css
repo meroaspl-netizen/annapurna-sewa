@@ -117,3 +117,13 @@
   .page-turn, .page-turn-back, .page-under { animation: none; }
   .page-turn { opacity: 0; }
 }
+
+/* The festival in the date strip slides up into place each time it changes. */
+@keyframes festival-in {
+  from { opacity: 0; transform: translateY(60%); }
+  to { opacity: 1; transform: none; }
+}
+.festival-in { animation: festival-in 450ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .festival-in { animation: none; }
+}

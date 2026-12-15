@@ -82,7 +82,7 @@ export function DocsCard<T extends string>(props: DocsCardProps<T>) {
         {choice ? (
           <>
             {props.before?.(choice) && (
-              <p className="mb-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm leading-relaxed text-dark">
+              <p className="mb-3 whitespace-pre-line rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm leading-relaxed text-dark">
                 {props.before(choice)}
               </p>
             )}

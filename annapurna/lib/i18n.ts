@@ -291,9 +291,9 @@ const ne = {
   newShramFirst: "पहिलो पटक विदेश जाँदै",
   newShramChanged: "देश परिवर्तन वा भिजिटबाट फर्केको",
   newShramFirstBefore:
-    "सबैभन्दा पहिले: तपाईंको भिसा सम्बन्धित देशको नेपाली दूतावास (Embassy) बाट प्रमाणित (आधिकारिक छापसहित) हुनुपर्छ, र दूतावासले भिसाको विवरण नेपालको वैदेशिक रोजगार विभागमा इमेलबाट पठाएको हुनुपर्छ।",
+    "सबैभन्दा पहिले, जाने देशअनुसार:\n• खाडी मुलुक: भिसा सम्बन्धित देशको नेपाली दूतावासबाट प्रमाणित (आधिकारिक छापसहित) हुनुपर्छ, र दूतावासले भिसाको विवरण नेपालको वैदेशिक रोजगार विभागमा इमेलबाट पठाएको हुनुपर्छ।\n• युरोप (व्यक्तिगत श्रम स्वीकृति): दूतावासको पत्र चाहिँदैन। तर काम गर्ने कम्पनीबाट आधिकारिक इमेल आएको हुनुपर्छ।",
   newShramChangedBefore:
-    "पहिले भिजिटमा गएर आएको, वा पहिले श्रम गरेको भन्दा फरक देश जाँदै हुनुहुन्छ भने पनि नयाँ श्रम नै गर्नुपर्छ। मेडिकल र ओरिएन्टेसन कक्षा पनि लिनुपर्छ।",
+    "पहिले भिजिटमा गएर आएको, वा पहिले श्रम गरेको भन्दा फरक देश जाँदै हुनुहुन्छ भने पनि नयाँ श्रम नै गर्नुपर्छ।\n• मेडिकल र ओरिएन्टेसन कक्षा फेरि लिनैपर्छ।\n• EPS कोरिया: भिसा E-7 मा परिवर्तन भएमा पनि नेपालमै आएर फेरि मेडिकल र ओरिएन्टेसन कक्षा लिनु अनिवार्य छ।",
   newShramButton: "नयाँ श्रमका लागि WhatsApp मा पठाउनुहोस्",
   newShramMessage: "नमस्कार, मलाई नयाँ श्रम स्वीकृति लिनु छ।",
   tilePoliceTitle: "प्रहरी रिपोर्ट चाहियो? MOFA प्रमाणीकरणसहित",
@@ -761,9 +761,9 @@ const en: Dictionary = {
   newShramFirst: "First time abroad",
   newShramChanged: "Changing country or back from a visit",
   newShramFirstBefore:
-    "First of all: your visa must be attested (with the official stamp) by the Nepali embassy in that country, and the embassy must have emailed the visa details to Nepal's Department of Foreign Employment.",
+    "First of all, depending on the country:\n• Gulf countries: your visa must be attested (with the official stamp) by the Nepali embassy in that country, and the embassy must have emailed the visa details to Nepal's Department of Foreign Employment.\n• Europe (individual labour approval): no embassy letter is needed, but the company you will work for must send an official email.",
   newShramChangedBefore:
-    "If you went on a visit visa, or are going to a different country from your last labour approval, you need a new labour approval. You must also do the medical and the orientation class.",
+    "If you went on a visit visa, or are going to a different country from your last labour approval, you need a new labour approval.\n• You must do the medical and the orientation class again.\n• EPS Korea: even when your visa changes to E-7, you must come back to Nepal and do the medical and the orientation class again.",
   newShramButton: "Send for a new labour approval on WhatsApp",
   newShramMessage: "Hello, I need a new labour approval.",
   tilePoliceTitle: "Need a police report? With MOFA attestation",

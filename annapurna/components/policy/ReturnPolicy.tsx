@@ -2,6 +2,7 @@ import { Info } from "lucide-react";
 import { RETURN_POLICY } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 import { FaqAccordion } from "@/components/ui/Disclosure";
+import { DocsResponsibilityNote } from "@/components/ui/DocsResponsibilityNote";
 
 /** The refund policy, one part per row: tap a row to read it. */
 export function ReturnPolicy({ lang }: { lang: Lang }) {
@@ -18,6 +19,7 @@ export function ReturnPolicy({ lang }: { lang: Lang }) {
     <section id="refund" className="mx-auto max-w-3xl scroll-mt-24 px-4 pb-16 sm:px-6">
       <p className="mt-4 text-center text-sm text-muted">{RETURN_POLICY.subtitle[lang]}</p>
       <FaqAccordion items={items} groupId="refund" className="mt-4" />
+      <DocsResponsibilityNote lang={lang} className="mt-6" />
       <p className="mt-6 flex items-center justify-center gap-2 text-center text-xs text-muted">
         <Info className="size-3.5 shrink-0" aria-hidden="true" />
         {RETURN_POLICY.note[lang]}
