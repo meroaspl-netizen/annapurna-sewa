@@ -24,7 +24,7 @@ export function Header({ lang, page }: { lang: Lang; page: keyof typeof PATHS })
           <Image src="/logo.jpg" alt="" width={48} height={48} priority fetchPriority="high" className="size-11 rounded-full sm:size-12" />
           <div className="min-w-0 leading-none">
             <p className="truncate text-xl font-extrabold leading-tight text-dark sm:text-2xl">{t.businessName}</p>
-            <p className="mt-0.5 truncate text-[10px] font-semibold uppercase tracking-[0.1em] text-primary-dark/80 sm:text-xs">
+            <p className="mt-0.5 truncate text-[10px] font-semibold tracking-[0.06em] text-primary-dark/80 sm:text-xs">
               {t.headerSubName}
             </p>
           </div>
