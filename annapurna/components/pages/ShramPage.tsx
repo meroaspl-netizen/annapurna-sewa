@@ -7,6 +7,7 @@ import { DocsResponsibilityNote } from "@/components/ui/DocsResponsibilityNote";
 import { FaqAccordion } from "@/components/ui/Disclosure";
 import { ServiceBanner } from "@/components/services/ServiceBanner";
 import { QuickFeeBox } from "@/components/services/QuickFeeBox";
+import { PermitBenefits } from "@/components/services/PermitBenefits";
 import { ServicePage } from "./ServicePage";
 
 export function ShramPage({ lang }: { lang: Lang }) {
@@ -21,6 +22,7 @@ export function ShramPage({ lang }: { lang: Lang }) {
     >
       <ServiceBanner id="shram" />
       <QuickFeeBox className="pt-5" />
+      <PermitBenefits lang={lang} />
       <div className="mx-auto max-w-5xl px-4 pt-4 sm:px-6">
         <Link
           href={PATHS.reminder[lang]}
