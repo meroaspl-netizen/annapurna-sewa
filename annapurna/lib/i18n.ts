@@ -36,6 +36,7 @@ const ne = {
   businessName: "अन्नपूर्ण सेवा",
   tagline: "व्यावसायिक सेवाका लागि तपाईंको भरपर्दो साथी",
   headerTagline: "Annapurna Sewa · व्यावसायिक सेवा",
+  headerSubName: "Annapurna Sewa",
   switchLanguage: "View this page in English",
   welcome: "अन्नपूर्ण सेवामा स्वागत छ",
 
@@ -496,6 +497,7 @@ const en: Dictionary = {
   businessName: "Annapurna Sewa",
   tagline: "Your Trusted Partner for Professional Services",
   headerTagline: "अन्नपूर्ण सेवा · Professional Business Services",
+  headerSubName: "अन्नपूर्ण सेवा",
   switchLanguage: "यो पेज नेपालीमा हेर्नुहोस्",
   welcome: "Welcome to Annapurna Sewa",
 
