@@ -20,7 +20,7 @@ export interface ServiceBanner {
 
 export const BANNERS = {
   shram: {
-    image: "/images/banners/suraj-portrait.webp",
+    image: "/images/banners/shram.webp",
     kicker: { ne: "श्रम नवीकरण (Labour Permit Renewal)", en: "Labour permit renewal" },
     title: { ne: "श्रम नवीकरण गर्ने समय भयो?", en: "Time to renew your labour permit?" },
     subtitle: { ne: "सहजीकरण सेवा, शुल्क पहिल्यै प्रस्ट", en: "Help with the process, fees made clear first" },
@@ -36,7 +36,7 @@ export const BANNERS = {
     message: { ne: "नमस्कार, मलाई श्रम नवीकरण गर्नु छ।", en: "Hello, I want to renew my labour permit." },
   },
   police: {
-    image: "/images/banners/suraj-portrait.webp",
+    image: "/images/banners/police.webp",
     kicker: { ne: "MOFA प्रमाणीकरणसहित", en: "With MOFA attestation" },
     title: { ne: "नेपाल प्रहरी क्लियरेन्स रिपोर्ट", en: "Nepal Police Clearance Report" },
     subtitle: {
@@ -54,7 +54,7 @@ export const BANNERS = {
     message: { ne: "नमस्कार, मलाई प्रहरी रिपोर्ट (MOFA सहित) बनाउनु छ।", en: "Hello, I need a police report with MOFA attestation." },
   },
   ssf: {
-    image: "/images/banners/suraj-portrait.webp",
+    image: "/images/banners/ssf.webp",
     kicker: { ne: "सामाजिक सुरक्षा कोष (SSF)", en: "Social Security Fund (SSF)" },
     title: { ne: "आजै KYC अपडेट गर्नुहोस्!", en: "Update your KYC today!" },
     subtitle: { ne: "KYC अपडेट भएपछि यी सुविधा पाउन सजिलो हुन्छ", en: "With your KYC up to date, these benefits are easier to claim" },
