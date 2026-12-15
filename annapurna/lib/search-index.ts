@@ -70,6 +70,7 @@ export function getSearchEntries(lang: Lang): SearchEntry[] {
       `${t.passportPageIntro} ${lines(passportDocuments("renewal", lang))}`,
     ),
     page("refund", t.tileRefundTitle, `${t.refundPageIntro} ${t.tileRefundText}`),
+    page("shramCheck", t.tileShramCheckTitle, `${t.shramCheckIntro} श्रम जाँच verify check भेरिफाई स्वीकृति भयो भएको छ कि छैन म्याद validity पासपोर्ट passport स्टिकर sticker`),
     page("reminder", t.tileReminderTitle, `${t.reminderPageIntro} म्याद expiry सकिने मिति कहिले सम्झना reminder`),
     page(
       "welfare",

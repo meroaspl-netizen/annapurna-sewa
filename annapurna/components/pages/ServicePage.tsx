@@ -6,7 +6,7 @@ import { Header } from "@/components/layout/Header";
 
 interface ServicePageProps {
   lang: Lang;
-  page: "shram" | "newShram" | "ticket" | "ssf" | "police" | "passport" | "faq" | "refund" | "ask" | "ssfHospitals" | "reminder" | "welfare" | "fraud" | "documents" | "nid" | "licence" | "embassy" | "visa" | "official" | "app" | "medical" | "about";
+  page: "shram" | "newShram" | "ticket" | "ssf" | "police" | "passport" | "faq" | "refund" | "ask" | "ssfHospitals" | "reminder" | "welfare" | "fraud" | "documents" | "nid" | "licence" | "embassy" | "visa" | "official" | "app" | "medical" | "about" | "shramCheck";
   title: string;
   intro: string;
   children: ReactNode;

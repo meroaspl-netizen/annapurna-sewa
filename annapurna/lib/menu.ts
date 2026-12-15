@@ -18,6 +18,7 @@ export const MENU_GROUPS: MenuGroup[] = [
     items: [
       { page: "shram", icon: "📄", label: { ne: "श्रम नवीकरण र शुल्क", en: "Work permit renewal and fees" } },
       { page: "ssf", icon: "🛡️", label: { ne: "SSF KYC", en: "SSF KYC" } },
+      { page: "shramCheck", icon: "🔍", label: { ne: "श्रम भएको छ कि छैन? जाँच्नुहोस्", en: "Check your labour approval" } },
       { page: "police", icon: "👮", label: { ne: "प्रहरी रिपोर्ट", en: "Police report" } },
       { page: "ticket", icon: "✈️", label: { ne: "हवाई टिकट", en: "Flight tickets" } },
     ],

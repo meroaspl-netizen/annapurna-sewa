@@ -16,6 +16,7 @@ import {
   CheckCircle2,
   Briefcase,
   FileText,
+  FileSearch,
   Hospital,
   MessageCircleQuestion,
   Search,
@@ -51,7 +52,8 @@ interface Tile {
     | "embassy"
     | "visa"
     | "official"
-    | "medical";
+    | "medical"
+    | "shramCheck";
   Icon: LucideIcon;
   title: string;
   text: string;
@@ -234,6 +236,16 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       },
     },
     {
+      page: "shramCheck",
+      Icon: FileSearch,
+      title: t.tileShramCheckTitle,
+      text: t.tileShramCheckText,
+      tone: {
+        badge: "from-indigo-500 to-blue-700",
+        card: "border-indigo-200 bg-indigo-50/80 hover:border-indigo-400",
+      },
+    },
+    {
       page: "ask",
       Icon: Search,
       title: t.tileAskTitle,
@@ -264,8 +276,8 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       },
     },
   ];
-  // Renewal, SSF KYC, police reports and tickets are most of our work, so they come first.
-  const MAIN: Tile["page"][] = ["shram", "ssf", "police", "ticket"];
+  // Renewal, SSF KYC, the permit check, police reports and tickets are asked about most, so they come first.
+  const MAIN: Tile["page"][] = ["shram", "ssf", "shramCheck", "police", "ticket"];
   const MORE: Tile["page"][] = ["newShram", "visa", "medical", "ssfHospitals", "passport", "embassy", "licence"];
   const INFO: Tile["page"][] = ["official", "reminder", "ask", "fraud", "welfare", "documents", "nid", "faq", "refund"];
   const byPage = (pages: Tile["page"][]) =>
@@ -360,7 +372,7 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       <h3 className="mt-5 text-center text-lg font-bold text-dark">
         {t.tilesMainTitle}
       </h3>
-      {row(mainTiles, 2)}
+      {row(mainTiles)}
       <ul className="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-2">
         {trust.map((item) => (
           <li
