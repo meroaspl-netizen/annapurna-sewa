@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { fill } from "@/lib/i18n";
-import { formatNprFor } from "@/lib/fees";
+import { formatNprFor, GOVERNMENT } from "@/lib/fees";
+import { PERMIT_DOCUMENTS } from "@/lib/site-content";
+import { documentLines } from "@/lib/whatsapp";
 import { quickAgeGroup } from "@/lib/quick-fee";
 import { cn } from "@/lib/cn";
 import { useLang } from "@/components/ui/LangProvider";
@@ -13,8 +15,11 @@ type Company = "sameCompany" | "changedCompany";
 const toLangDigits = (value: number, lang: "ne" | "en") =>
   lang === "ne" ? String(value).replace(/\d/g, (d) => "०१२३४५६७८९".charAt(Number(d))) : String(value);
 
-/** A short fee box: type the age, pick the company, see the total at once. Same fees and month rules as the calculator. */
-export function QuickFeeBox({ className }: { className?: string }) {
+/**
+ * A short fee box: type the age, pick the company, see the total at once. Same fees and month rules as before.
+ * `detailed` (the calculator pop-up) also lists insurance, welfare fund and SSF, and sends the documents list.
+ */
+export function QuickFeeBox({ className, detailed = false }: { className?: string; detailed?: boolean }) {
   const { lang, t } = useLang();
   const send = useSendWhatsApp();
   const [years, setYears] = useState("");
@@ -42,6 +47,7 @@ export function QuickFeeBox({ className }: { className?: string }) {
         `• ${t.permitCompany}: ${company === "sameCompany" ? t.quickSame : t.quickChanged}`,
         `• ${t.permitTotalTitle}: ${formatNprFor(age.group[company], lang)}`,
         `  (${t.permitTotalNote})`,
+        ...(detailed ? documentLines(t.waDocsTitle, PERMIT_DOCUMENTS[company].map((item) => item[lang])) : []),
         "",
         t.permitMessageEnd,
       ].join("\n"),
@@ -52,15 +58,14 @@ export function QuickFeeBox({ className }: { className?: string }) {
     "w-full min-w-0 rounded-lg border-2 border-slate-200 bg-white px-2 py-1.5 text-center text-base text-dark outline-none placeholder:text-sm placeholder:text-dark/40 focus:border-primary";
 
   return (
-    <section className={cn("mx-auto w-full max-w-md px-3", className)} aria-labelledby="quick-fee-title">
-      <div className="rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5">
-        <h2 id="quick-fee-title" className="text-center text-base font-extrabold text-primary-dark sm:text-lg">
-          {t.quickTitle}
-        </h2>
+    <section className={cn("mx-auto w-full max-w-md", !detailed && "px-3", className)} aria-label={t.quickTitle}>
+      <div className={cn(!detailed && "rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5")}>
+        {!detailed && (
+          <h2 className="text-center text-base font-extrabold text-primary-dark sm:text-lg">{t.quickTitle}</h2>
+        )}
 
         <div className="mt-2 grid grid-cols-[minmax(0,1fr)_3.75rem_auto] items-center gap-1.5">
           <input
-            id="quick-age"
             aria-label={t.quickAgeLabel}
             inputMode="numeric"
             autoComplete="off"
@@ -110,21 +115,38 @@ export function QuickFeeBox({ className }: { className?: string }) {
                 <p className="text-[10px] leading-snug text-dark/65">
                   {fill(t.quickGroupLine, { range: age.group.short[lang] })} · {t.quickAllIncluded}
                 </p>
+                {detailed && (
+                  <p className="mt-0.5 text-[11px] leading-snug text-dark/75">
+                    {t.calcInsurance} {formatNprFor(age.group.insurance, lang)} · {t.calcWelfare}{" "}
+                    {formatNprFor(GOVERNMENT.welfareFund, lang)} · {t.calcSsf} {formatNprFor(GOVERNMENT.socialSecurity, lang)}
+                  </p>
+                )}
               </>
             )}
           </div>
-          <button
-            type="button"
-            onClick={handleSend}
-            className="shrink-0 rounded-lg bg-[#25D366] px-3 py-2 text-sm font-bold text-white shadow-sm"
-          >
-            💬 WhatsApp
-          </button>
+          {!detailed && (
+            <button
+              type="button"
+              onClick={handleSend}
+              className="shrink-0 rounded-lg bg-[#25D366] px-3 py-2 text-sm font-bold text-white shadow-sm"
+            >
+              💬 WhatsApp
+            </button>
+          )}
         </div>
         {age.kind === "group" && age.nearBoundary && (
           <p className="mt-1.5 rounded-md bg-amber-50 px-2 py-1 text-[11px] font-semibold text-amber-800">
             {fill(t.quickBoundary, { years: toLangDigits(age.years, lang) })}
           </p>
+        )}
+        {detailed && (
+          <button
+            type="button"
+            onClick={handleSend}
+            className="mt-3 w-full rounded-xl bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-sm"
+          >
+            💬 {t.quickSendDocs}
+          </button>
         )}
       </div>
     </section>
