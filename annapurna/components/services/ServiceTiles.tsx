@@ -308,7 +308,7 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
       key={page}
       href={PATHS[page][lang]}
       className={cn(
-        "group flex w-full items-center gap-4 rounded-2xl border-2 p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md md:flex-col md:items-start md:p-5",
+        "glow-border group flex w-full items-center gap-4 rounded-2xl border-2 p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md md:flex-col md:items-start md:p-5",
         tone.card,
       )}
     >
