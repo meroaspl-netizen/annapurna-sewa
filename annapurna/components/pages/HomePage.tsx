@@ -2,6 +2,7 @@ import type { Lang } from "@/lib/i18n";
 import { buildJsonLd } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { NoticeSlider } from "@/components/notice/NoticeSlider";
+import { QuickFeeBox } from "@/components/services/QuickFeeBox";
 import { WelcomeOverlay } from "@/components/welcome/WelcomeOverlay";
 import { FlagsMarquee } from "@/components/marquee/FlagsMarquee";
 import { PromiseBand } from "@/components/hero/PromiseBand";
@@ -25,6 +26,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       <main>
         <PromiseBand lang={lang} />
         <NoticeSlider lang={lang} />
+        <QuickFeeBox className="pt-4" />
         <FlagsMarquee />
         <Hero lang={lang} />
         <ServiceTiles lang={lang} />

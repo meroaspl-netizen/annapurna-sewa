@@ -6,6 +6,7 @@ import { FeeTable } from "@/components/calculator/FeeTable";
 import { PermitCard } from "@/components/services/PermitCard";
 import { FaqAccordion } from "@/components/ui/Disclosure";
 import { ServiceBanner } from "@/components/services/ServiceBanner";
+import { QuickFeeBox } from "@/components/services/QuickFeeBox";
 import { ServicePage } from "./ServicePage";
 
 export function ShramPage({ lang }: { lang: Lang }) {
@@ -19,6 +20,7 @@ export function ShramPage({ lang }: { lang: Lang }) {
       intro={t.shramPageIntro}
     >
       <ServiceBanner id="shram" />
+      <QuickFeeBox className="pt-5" />
       <div className="mx-auto max-w-5xl px-4 pt-4 sm:px-6">
         <Link
           href={PATHS.reminder[lang]}
