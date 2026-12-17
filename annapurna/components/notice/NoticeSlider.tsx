@@ -9,45 +9,53 @@ import { NOTICE_SLIDES } from "@/lib/notice-slides";
 import { cn } from "@/lib/cn";
 
 const INTERVAL_MS = 4500;
-const TURN_MS = 850;
-
-/** A page turn: forward turns the old page away, back turns the new page in over it. */
-interface Turn {
-  from: number;
-  to: number;
-  back: boolean;
-}
+const SLIDE_MS = 700;
 
 /**
  * The notice box at the top of the home page. Each notice is one of the owner's 3:1 picture banners,
- * and every few seconds the box turns like the page of a book to the next one. It stops while the
- * visitor's finger or mouse is on it, can be swiped on a phone, and stays still for
- * people who ask their device for less motion.
+ * and every few seconds the row of pictures slides smoothly to the next one, always forwards: after
+ * the last notice a copy of the first slides in, then the row quietly jumps back to the real first.
+ * It stops while the visitor's finger or mouse is on it, can be swiped on a phone, and stays still
+ * for people who ask their device for less motion.
  */
 export function NoticeSlider({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [turn, setTurn] = useState<Turn | null>(null);
-  const turnTimer = useRef<number | undefined>(undefined);
-  const touchX = useRef<number | null>(null);
   const count = NOTICE_SLIDES.length;
+  /** Position in the row: 0..count-1 are the notices, count is the copy of the first one. */
+  const [pos, setPos] = useState(0);
+  const [animate, setAnimate] = useState(true);
+  const [paused, setPaused] = useState(false);
+  const touchX = useRef<number | null>(null);
+  const index = pos % count;
 
-  function goTo(next: number, back = false) {
-    if (next === index) return;
-    window.clearTimeout(turnTimer.current);
-    setTurn({ from: index, to: next, back });
-    setIndex(next);
-    turnTimer.current = window.setTimeout(() => setTurn(null), TURN_MS);
+  function slideTo(next: number) {
+    setAnimate(true);
+    setPos(next);
+  }
+
+  function next() {
+    if (pos < count) return slideTo(pos + 1);
+    // Still on the copy (no slide happened, e.g. less motion): stand on the real first, then go on.
+    setAnimate(false);
+    setPos(0);
+    requestAnimationFrame(() => requestAnimationFrame(() => slideTo(1)));
+  }
+
+  function prev() {
+    if (pos > 0) return slideTo(pos - 1);
+    // From the first notice, stand on the copy at the end without moving, then slide back one.
+    setAnimate(false);
+    setPos(count);
+    requestAnimationFrame(() => requestAnimationFrame(() => slideTo(count - 1)));
   }
 
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setTimeout(() => goTo((index + 1) % count), INTERVAL_MS);
+    const timer = window.setTimeout(next, INTERVAL_MS);
     return () => window.clearTimeout(timer);
   });
 
-  useEffect(() => () => window.clearTimeout(turnTimer.current), []);
+  const slides = [...NOTICE_SLIDES, NOTICE_SLIDES[0]!];
 
   return (
     <section
@@ -70,7 +78,7 @@ export function NoticeSlider({ lang }: { lang: Lang }) {
       </div>
 
       <div
-        className="grid [perspective:1400px]"
+        className="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5 sm:rounded-2xl"
         onTouchStart={(e) => {
           touchX.current = e.touches[0]!.clientX;
           setPaused(true);
@@ -82,41 +90,50 @@ export function NoticeSlider({ lang }: { lang: Lang }) {
           if (start === null) return;
           const moved = e.changedTouches[0]!.clientX - start;
           if (Math.abs(moved) < 40) return;
-          if (moved < 0) goTo((index + 1) % count);
-          else goTo((index + count - 1) % count, true);
+          if (moved < 0) next();
+          else prev();
         }}
       >
-          {NOTICE_SLIDES.map((slide, i) => {
-            const turning = turn !== null && i === (turn.back ? turn.to : turn.from);
-            const under = turn !== null && i === (turn.back ? turn.from : turn.to);
-            const shown = i === index || turning || under;
+        <div
+          className={cn("flex", animate ? "motion-safe:transition-transform" : "transition-none")}
+          style={{
+            transform: `translateX(-${pos * 100}%)`,
+            transitionDuration: `${SLIDE_MS}ms`,
+            transitionTimingFunction: "cubic-bezier(0.22, 0.61, 0.36, 1)",
+          }}
+          onTransitionEnd={(e) => {
+            if (e.target !== e.currentTarget || pos !== count) return;
+            setAnimate(false);
+            setPos(0);
+          }}
+        >
+          {slides.map((slide, i) => {
+            const current = i === pos;
+            const copy = i === count;
             return (
-            <Link
-              key={slide.page}
-              href={PATHS[slide.page][lang]}
-              aria-hidden={i !== index}
-              tabIndex={i === index ? 0 : -1}
-              aria-roledescription="slide"
-              aria-label={slide.alt[lang]}
-              className={cn(
-                "block aspect-[3/1] w-full overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5 [grid-area:1/1] sm:rounded-2xl",
-                shown ? "visible" : "invisible",
-                turning ? (turn?.back ? "page-turn-back z-20" : "page-turn z-20") : shown ? "z-10" : "z-0",
-                under && "page-under",
-              )}
-            >
-              <Image
-                src={slide.image}
-                alt={slide.alt[lang]}
-                width={699}
-                height={233}
-                sizes="(min-width: 768px) 720px, 100vw"
-                priority={i === 0}
-                className="h-full w-full object-contain"
-              />
-            </Link>
+              <Link
+                key={copy ? "copy" : slide.page}
+                href={PATHS[slide.page][lang]}
+                aria-hidden={!current || copy}
+                tabIndex={current && !copy ? 0 : -1}
+                aria-roledescription="slide"
+                aria-label={slide.alt[lang]}
+                className="block aspect-[3/1] w-full shrink-0"
+              >
+                <Image
+                  src={slide.image}
+                  alt={copy ? "" : slide.alt[lang]}
+                  width={2172}
+                  height={724}
+                  sizes="(min-width: 768px) 720px, 100vw"
+                  priority={i === 0}
+                  loading={i === 0 ? undefined : "eager"}
+                  className="h-full w-full object-contain"
+                />
+              </Link>
             );
           })}
+        </div>
       </div>
 
       <div className="mt-2 flex justify-center gap-1.5">
@@ -124,7 +141,7 @@ export function NoticeSlider({ lang }: { lang: Lang }) {
           <button
             key={slide.page}
             type="button"
-            onClick={() => goTo(i, i < index)}
+            onClick={() => slideTo(i)}
             aria-label={`${i + 1} / ${count}`}
             aria-current={i === index ? "true" : undefined}
             className={cn("h-2 rounded-full transition-all", i === index ? "w-6 bg-primary-dark" : "w-2 bg-black/20")}
