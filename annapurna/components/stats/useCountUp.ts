@@ -12,11 +12,15 @@ interface UseCountUpOptions {
 /**
  * Counts up to `target` once the element scrolls into view. Takes the target
  * number and suffix as props rather than parsing a display string at runtime.
+ *
+ * The page is first drawn with the real number, so search engines, slow phones and
+ * people who never scroll down see the right figure, never "0". The count-up is only
+ * a small show on top of that, once the numbers come into view.
  */
 export function useCountUp<T extends HTMLElement>(target: number, options: UseCountUpOptions = {}) {
   const { suffix = "", duration = 1500, locale = "en-US" } = options;
   const { ref, isInView } = useInView<T>(0.4);
-  const [display, setDisplay] = useState(`0${suffix}`);
+  const [display, setDisplay] = useState(`${target.toLocaleString(locale)}${suffix}`);
 
   useEffect(() => {
     if (!isInView) return;

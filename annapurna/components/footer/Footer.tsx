@@ -17,7 +17,7 @@ import Link from "next/link";
 import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
-const FOOTER_LINKS = ["about", "notices", "faq", "refund", "official"] as const;
+const FOOTER_LINKS = ["about", "notices", "faq", "refund", "privacy", "official"] as const;
 
 const SOCIAL_LINKS = [
   { name: "Facebook", url: FACEBOOK_URL },

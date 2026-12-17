@@ -1,0 +1,76 @@
+import type { Localized } from "./i18n";
+
+/**
+ * The privacy policy, written from what the site really does (checked in the code, 2026-12-17):
+ * no accounts, no forms that store data, no tracking cookies, anonymous visitor counts only,
+ * and customer details only through WhatsApp. Change this text whenever any of that changes.
+ */
+export const PRIVACY_UPDATED: Localized = { ne: "पुस २, २०८३", en: "2 Poush 2083 (17 December 2026)" };
+
+export const PRIVACY_SECTIONS: { title: Localized; points: Localized[] }[] = [
+  {
+    title: { ne: "वेबसाइटले तपाईंको विवरण राख्दैन", en: "This website does not keep your details" },
+    points: [
+      {
+        ne: "यो वेबसाइटमा खाता खोल्नु, लगइन गर्नु वा फारम भरेर विवरण पठाउनु पर्दैन। तपाईंको नाम, फोन, पासपोर्ट वा कागजात वेबसाइटमा राखिँदैन।",
+        en: "There are no accounts, logins or forms that store details. Your name, phone, passport or documents are not kept on this website.",
+      },
+      {
+        ne: "हामी विज्ञापन वा पछ्याउने (tracking) कुकी प्रयोग गर्दैनौँ।",
+        en: "We do not use advertising or tracking cookies.",
+      },
+    ],
+  },
+  {
+    title: { ne: "क्याल्कुलेटर र म्याद सम्झाउने टुल", en: "Calculators and the reminder tool" },
+    points: [
+      {
+        ne: "श्रम शुल्क, SSF योगदान र अन्य हिसाब तपाईंकै मोबाइल वा कम्प्युटरमा हुन्छन्। तपाईंले लेखेको उमेर, मिति वा अंक कतै पठाइँदैन।",
+        en: "The labour fee, SSF contribution and other calculations run on your own phone or computer. The age, dates or numbers you type are not sent anywhere.",
+      },
+      {
+        ne: "म्याद सम्झाउने टुलले सम्झना तपाईंकै क्यालेन्डरमा राख्छ। Google Calendar रोज्नुभयो भने त्यो जानकारी Google मा जान्छ, हामीकहाँ आउँदैन।",
+        en: "The reminder tool puts the reminders in your own calendar. If you choose Google Calendar, that information goes to Google, not to us.",
+      },
+    ],
+  },
+  {
+    title: { ne: "भ्रमण संख्या", en: "Visitor counts" },
+    points: [
+      {
+        ne: "कति जनाले कुन पेज हेरे भन्ने कुल संख्या मात्र हेर्न Vercel Web Analytics प्रयोग हुन्छ। यसले कुकी राख्दैन र तपाईंलाई व्यक्तिगत रूपमा चिनाउँदैन।",
+        en: "We use Vercel Web Analytics only to see how many people visit each page in total. It sets no cookies and does not identify you.",
+      },
+      {
+        ne: "स्वागत सन्देश एकपटक मात्र देखाउन ब्राउजरको अस्थायी मेमोरीमा एउटा सानो चिनो राखिन्छ। ब्राउजर बन्द गर्दा त्यो आफैँ मेटिन्छ।",
+        en: "To show the welcome message only once, a small mark is kept in your browser's temporary memory. It is removed when you close the browser.",
+      },
+    ],
+  },
+  {
+    title: { ne: "WhatsApp र कागजात", en: "WhatsApp and documents" },
+    points: [
+      {
+        ne: "WhatsApp बटन थिच्दा तपाईंको सन्देश WhatsApp मार्फत हाम्रो नम्बरमा आउँछ। त्यसमा WhatsApp (Meta) को आफ्नै गोपनीयता नीति लागू हुन्छ।",
+        en: "When you tap a WhatsApp button, your message reaches our number through WhatsApp. WhatsApp's (Meta's) own privacy policy applies to it.",
+      },
+      {
+        ne: "सेवाका लागि पठाउनुभएका कागजात त्यही कामका लागि मात्र प्रयोग गर्छौँ। सम्बन्धित सरकारी प्रणालीमा पेस गर्नुपर्ने बाहेक अरू कसैलाई दिँदैनौँ, र काम सकिएपछि मेटाउँछौँ।",
+        en: "Documents you send for a service are used only for that work. We do not give them to anyone except the government system the work needs, and we delete them after the work is done.",
+      },
+      {
+        ne: "हामी कहिल्यै पासवर्ड, OTP कोड वा बैंकको PIN माग्दैनौँ। कसैले हाम्रो नाममा मागेमा नदिनुहोस्।",
+        en: "We never ask for passwords, OTP codes or bank PINs. If anyone asks for them in our name, do not share them.",
+      },
+    ],
+  },
+  {
+    title: { ne: "अरू वेबसाइटका लिङ्क", en: "Links to other websites" },
+    points: [
+      {
+        ne: "यो वेबसाइटमा सरकारी र अन्य आधिकारिक वेबसाइटका लिङ्क छन्। ती वेबसाइटमा तिनकै गोपनीयता नीति लागू हुन्छ।",
+        en: "This website links to government and other official websites. Their own privacy policies apply there.",
+      },
+    ],
+  },
+];

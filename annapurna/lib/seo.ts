@@ -80,7 +80,7 @@ export function noticesMetadata(lang: Lang): Metadata {
 
 export function servicePageMetadata(
   lang: Lang,
-  page: "shram" | "newShram" | "ticket" | "ssf" | "police" | "passport" | "faq" | "refund" | "ask" | "ssfHospitals" | "reminder" | "welfare" | "fraud" | "documents" | "nid" | "licence" | "embassy" | "visa" | "official" | "app" | "medical" | "about" | "shramCheck" | "destinations",
+  page: "shram" | "newShram" | "ticket" | "ssf" | "police" | "passport" | "faq" | "refund" | "ask" | "ssfHospitals" | "reminder" | "welfare" | "fraud" | "documents" | "nid" | "licence" | "embassy" | "visa" | "official" | "app" | "medical" | "about" | "shramCheck" | "destinations" | "privacy",
 ): Metadata {
   const t = getDictionary(lang);
   const text = {
@@ -108,6 +108,7 @@ export function servicePageMetadata(
     about: [t.aboutTitle, t.aboutPageIntro],
     shramCheck: [t.shramCheckTitle, t.shramCheckIntro],
     destinations: [t.destTitle, t.destPageIntro],
+    privacy: [t.privacyTitle, t.privacyPageIntro],
   }[page];
   return pageMetadata(lang, page, `${text[0]} | ${t.businessName}`, text[1]!);
 }
