@@ -30,6 +30,7 @@ import { SSF_HOSPITALS } from "@/lib/ssf-hospitals";
 import { cn } from "@/lib/cn";
 import { REGISTRATION_NUMBER } from "@/lib/constants";
 import { AppPromo } from "@/components/app/AppPromo";
+import { JourneyGroups } from "./JourneyGroups";
 
 interface Tile {
   page:
@@ -278,29 +279,9 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
   ];
   // Renewal, SSF KYC, the permit check, police reports and tickets are asked about most, so they come first.
   const MAIN: Tile["page"][] = ["shram", "ssf", "shramCheck", "police", "ticket"];
-  const MORE: Tile["page"][] = ["newShram", "visa", "medical", "ssfHospitals", "passport", "embassy", "licence"];
-  const INFO: Tile["page"][] = ["official", "reminder", "ask", "fraud", "welfare", "documents", "nid", "faq", "refund"];
   const byPage = (pages: Tile["page"][]) =>
     pages.map((page) => allTiles.find((tile) => tile.page === page)!);
   const mainTiles = byPage(MAIN);
-  const infoTiles = byPage(INFO);
-  const moreTiles = byPage(MORE);
-  // Show the first row, keep the rest one tap away so the home page stays short.
-  const SHOWN = 3;
-  const collapsible = (tiles: Tile[]) => (
-    <>
-      {row(tiles.slice(0, SHOWN))}
-      {tiles.length > SHOWN && (
-        <details className="group mt-4">
-          <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-2 rounded-full border-2 border-primary/30 bg-white px-5 py-2.5 font-bold text-primary-dark shadow-sm hover:border-primary [&::-webkit-details-marker]:hidden">
-            <span className="group-open:hidden">{fill(t.tilesShowAll, { count: tiles.length - SHOWN })} ▾</span>
-            <span className="hidden group-open:inline">{t.tilesShowLess} ▴</span>
-          </summary>
-          {row(tiles.slice(SHOWN))}
-        </details>
-      )}
-    </>
-  );
   const row = (tiles: Tile[], perRow: 2 | 3 = 3) => (
     <div className="mt-4 flex flex-wrap justify-center gap-4">
       {tiles.map((tile) => (
@@ -387,14 +368,8 @@ export function ServiceTiles({ lang }: { lang: Lang }) {
         ))}
       </ul>
       <AppPromo lang={lang} />
-      <h3 className="mt-10 text-center text-lg font-bold text-dark">
-        {t.tilesMoreTitle}
-      </h3>
-      {collapsible(moreTiles)}
-      <h3 className="mt-10 text-center text-lg font-bold text-dark">
-        {t.tilesInfoTitle}
-      </h3>
-      {collapsible(infoTiles)}
+      {/* Everything else, grouped by the worker's journey like the ☰ menu (owner, 2026-12-17). */}
+      <JourneyGroups lang={lang} />
     </section>
   );
 }
