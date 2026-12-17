@@ -77,6 +77,7 @@ export function PictureSlider({
             height={height}
             sizes="(min-width: 1024px) 480px, (min-width: 768px) 720px, 100vw"
             priority={i === 0}
+            loading={i === 0 ? undefined : "eager"}
             aria-hidden={i !== index}
             className={cn(
               "absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none",
