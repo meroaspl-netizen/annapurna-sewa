@@ -14,7 +14,7 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { documentLines } from "@/lib/whatsapp";
 
 /**
- * The moving strip of destination countries. Tapping one opens the main
+ * The moving strip of destination countries, first on the home page right under the header (owner, 2026-12-17). Tapping one opens the main
  * renewal documents for that country. The strip stops while a finger, the
  * mouse or the keyboard is on it, and while a country is open.
  */
@@ -26,14 +26,14 @@ export function FlagsMarquee() {
   const looped = [...DESTINATIONS, ...DESTINATIONS];
 
   return (
-    <div className="border-y border-black/5 bg-dark pt-4 pb-3">
+    <div className="border-b border-black/5 bg-dark pt-3 pb-2.5">
       <div className="px-4 text-center">
-        <p className="text-base font-bold text-white sm:text-lg">
+        <p className="text-[15px] leading-snug font-bold text-white sm:text-lg">
           {t.countryAsk}
         </p>
-        <p className="mt-0.5 text-xs text-white/70">{t.countryHint}</p>
+        <p className="mt-0.5 text-[11px] text-white/70 sm:text-xs">{t.countryHint}</p>
       </div>
-      <div className="group mt-3 overflow-hidden">
+      <div className="group mt-2.5 overflow-hidden">
         <div
           className={cn(
             "flex w-max animate-marquee gap-3 motion-reduce:animate-none group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] group-active:[animation-play-state:paused]",
@@ -48,7 +48,7 @@ export function FlagsMarquee() {
               tabIndex={index >= DESTINATIONS.length ? -1 : undefined}
               aria-hidden={index >= DESTINATIONS.length ? true : undefined}
               onClick={() => setChosen(destination)}
-              className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white/90 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-white/90 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <Image
                 src={`/flags/${destination.code}.svg`}

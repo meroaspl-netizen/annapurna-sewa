@@ -24,11 +24,11 @@ export function HomePage({ lang }: { lang: Lang }) {
       <WelcomeOverlay />
       <Header lang={lang} page="home" />
       <main>
-        <PromiseBand lang={lang} />
+        <FlagsMarquee />
         <NoticeSlider lang={lang} />
         <HomeCalculators lang={lang} />
-        <FlagsMarquee />
         <Hero lang={lang} />
+        <PromiseBand lang={lang} />
         <ServiceTiles lang={lang} />
         <DirectorNote lang={lang} />
         <Stats />

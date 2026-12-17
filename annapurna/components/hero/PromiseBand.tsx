@@ -1,13 +1,13 @@
 import { HandHelping } from "lucide-react";
 import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 
-/** The company's promise, placed first on the home page, above the notice. */
+/** The company's promise, as a card just above the list of services (owner, 2026-12-17). */
 export function PromiseBand({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
 
   return (
-    <section aria-labelledby="promise-title" className="bg-dark text-white">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-3.5 sm:flex-row sm:py-5 sm:items-center sm:justify-between sm:px-6">
+    <section aria-labelledby="promise-title" className="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
+      <div className="flex flex-col gap-4 rounded-2xl bg-dark px-4 py-4 text-white shadow-sm sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5">
         <div className="flex items-start gap-3">
           <HandHelping className="mt-1 size-6 shrink-0 text-accent" aria-hidden="true" />
           <div>
