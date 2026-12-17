@@ -14,67 +14,83 @@ export interface MenuGroup {
 }
 
 /**
- * The ☰ menu, in the five parts of a worker's journey (owner, 2026-12-17), then the company.
- * Every page of the site is in it once; lib/menu.test.ts checks that nothing is left out.
- * Each item opens the same page as its button on the home page.
+ * The five parts of a worker's journey (owner, 2026-12-17), in words workers use (owner, 2026-12-17).
+ * Every page of the site is in them or in the company group once; lib/menu.test.ts checks that
+ * nothing is left out. The home page shows these same groups, so the two never drift apart.
  */
-export const MENU_GROUPS: MenuGroup[] = [
+export const JOURNEY_GROUPS: MenuGroup[] = [
   {
-    title: { ne: "✈️ विदेश जानुअघि", en: "✈️ Before going abroad" },
+    title: { ne: "✈️ विदेश जाने तयारी", en: "✈️ Getting ready to go" },
     items: [
-      { page: "newShram", icon: "💼", label: { ne: "नयाँ श्रम (पहिलो पटक)", en: "New labour approval" } },
+      { page: "newShram", icon: "💼", label: { ne: "पहिलो पटक श्रम स्वीकृति", en: "First labour approval" } },
       { page: "passport", icon: "📘", label: { ne: "पासपोर्ट", en: "Passport" } },
       { page: "police", icon: "👮", label: { ne: "प्रहरी रिपोर्ट", en: "Police report" } },
       { page: "medical", icon: "🩺", label: { ne: "मेडिकल र ओरिएन्टेसन केन्द्र", en: "Medical and orientation centres" } },
       { page: "visa", icon: "🔍", label: { ne: "भिसा सक्कली हो? जाँच्नुहोस्", en: "Check a visa is genuine" } },
-      { page: "fraud", icon: "⚠️", label: { ne: "ठगीबाट बच्नुहोस् र उजुरी", en: "Fraud and complaints" } },
+      { page: "fraud", icon: "⚠️", label: { ne: "ठगी भयो? उजुरी र बच्ने उपाय", en: "Cheated? Complaints and how to stay safe" } },
       { page: "ticket", icon: "🎫", label: { ne: "हवाई टिकट", en: "Flight tickets" } },
     ],
   },
   {
-    title: { ne: "🌍 विदेशमा हुँदा", en: "🌍 While abroad" },
+    title: { ne: "🌍 विदेशमा काम गर्दा", en: "🌍 While working abroad" },
     items: [
-      { page: "shram", icon: "📄", label: { ne: "श्रम नवीकरण र शुल्क", en: "Work permit renewal and fees" } },
+      { page: "shram", icon: "📄", label: { ne: "श्रम नवीकरण (रिन्यु) र शुल्क", en: "Work permit renewal and fees" } },
       { page: "shramCheck", icon: "🔎", label: { ne: "श्रम भएको छ कि छैन? जाँच्नुहोस्", en: "Check your labour approval" } },
-      { page: "reminder", icon: "⏰", label: { ne: "श्रमको म्याद सम्झाउने टुल", en: "Permit expiry reminder" } },
-      { page: "ssf", icon: "🛡️", label: { ne: "SSF KYC", en: "SSF KYC" } },
+      { page: "reminder", icon: "⏰", label: { ne: "श्रमको म्याद नबिर्सनुहोस्: सम्झना राख्नुहोस्", en: "Never miss your permit expiry: set a reminder" } },
+      { page: "ssf", icon: "🛡️", label: { ne: "सामाजिक सुरक्षा कोष (SSF) KYC", en: "Social Security Fund (SSF) KYC" } },
       { page: "embassy", icon: "🏛️", label: { ne: "दूतावासको सम्पर्क", en: "Embassy contacts" } },
-      { page: "welfare", icon: "🤝", label: { ne: "बीमा र सहायता दाबी", en: "Insurance and welfare claims" } },
+      { page: "welfare", icon: "🤝", label: { ne: "दुर्घटना वा मृत्यु भए: बीमा र सहायता", en: "Accident or death: insurance and support" } },
     ],
   },
   {
-    title: { ne: "🏠 नेपाल फर्केपछि", en: "🏠 Back in Nepal" },
+    title: { ne: "🏠 घर फर्केपछि", en: "🏠 Back home" },
     items: [
-      { page: "ssfHospitals", icon: "🏥", label: { ne: "SSF आबद्ध अस्पताल", en: "SSF hospitals" } },
-      { page: "documents", icon: "📜", label: { ne: "नेपालका कागजात", en: "Nepali documents" } },
+      { page: "ssfHospitals", icon: "🏥", label: { ne: "सामाजिक सुरक्षा कोषबाट उपचार हुने अस्पताल", en: "Hospitals for Social Security Fund treatment" } },
+      { page: "documents", icon: "📜", label: { ne: "नाता प्रमाणित, विवाह दर्ता र अख्तियारनामा", en: "Relationship, marriage and power of attorney papers" } },
       { page: "nid", icon: "🪪", label: { ne: "राष्ट्रिय परिचयपत्र", en: "National ID" } },
       { page: "licence", icon: "🚗", label: { ne: "ड्राइभिङ लाइसेन्स", en: "Driving licence" } },
     ],
   },
   {
-    title: { ne: "📱 डिजिटल सेवा", en: "📱 Digital services" },
+    title: { ne: "🧮 आफैँ हिसाब गर्नुहोस्", en: "🧮 Work it out yourself" },
     items: [
-      { page: "shram", hash: "#shulka", icon: "🧮", label: { ne: "श्रम शुल्क क्याल्कुलेटर", en: "Labour fee calculator" } },
-      { page: "ssf", hash: "#yogdan", icon: "🧮", label: { ne: "SSF योगदान क्याल्कुलेटर", en: "SSF contribution calculator" } },
-      { page: "ask", icon: "💬", label: { ne: "प्रश्न खोज्नुहोस्", en: "Search answers" } },
+      { page: "shram", hash: "#shulka", icon: "🧮", label: { ne: "श्रम नवीकरणमा कति खर्च? हिसाब गर्नुहोस्", en: "How much is renewal? Work it out" } },
+      { page: "ssf", hash: "#yogdan", icon: "💰", label: { ne: "सामाजिक सुरक्षा कोषमा कति रकम? हिसाब गर्नुहोस्", en: "How much in your Social Security Fund? Work it out" } },
+      { page: "ask", icon: "💬", label: { ne: "जे पनि सोध्नुहोस्: उत्तर खोज्नुहोस्", en: "Ask anything: find the answer" } },
       { page: "app", icon: "📲", label: { ne: "वैदेशिक रोजगार एप", en: "Baideshik Rojgar app" } },
     ],
   },
   {
-    title: { ne: "📊 सूचना तथा तथ्याङ्क", en: "📊 Notices and data" },
+    title: { ne: "📢 सूचना र जानकारी", en: "📢 Notices and information" },
     items: [
       { page: "notices", icon: "📢", label: { ne: "हाम्रा सूचनाहरू", en: "Our notices" } },
       { page: "official", icon: "📰", label: { ne: "सरकारी सूचना, समाचार र IPO", en: "Government notices and IPOs" } },
       { page: "destinations", icon: "🌏", label: { ne: "श्रम स्वीकृति भएका ११४ गन्तव्य", en: "114 labour-approval destinations" } },
-      { page: "faq", icon: "❓", label: { ne: "बारम्बार सोधिने प्रश्न", en: "FAQ" } },
-    ],
-  },
-  {
-    title: { ne: "🏢 अन्नपूर्ण सेवा", en: "🏢 Annapurna Sewa" },
-    items: [
-      { page: "about", icon: "ℹ️", label: { ne: "हाम्रो बारेमा", en: "About us" } },
-      { page: "refund", icon: "💰", label: { ne: "रिफन्ड नीति", en: "Refund policy" } },
-      { page: "privacy", icon: "🔒", label: { ne: "गोपनीयता नीति", en: "Privacy policy" } },
+      { page: "faq", icon: "❓", label: { ne: "धेरैले सोध्ने प्रश्न", en: "Common questions" } },
     ],
   },
 ];
+
+/** What most people come for, at the top of the ☰ menu so it is one tap away (owner, 2026-12-17). */
+export const POPULAR_GROUP: MenuGroup = {
+  title: { ne: "⭐ धेरैले खोज्ने", en: "⭐ Most searched" },
+  items: [
+    { page: "shram", icon: "📄", label: { ne: "श्रम नवीकरण (रिन्यु) र शुल्क", en: "Work permit renewal and fees" } },
+    { page: "ssf", icon: "🛡️", label: { ne: "सामाजिक सुरक्षा कोष (SSF) KYC", en: "Social Security Fund (SSF) KYC" } },
+    { page: "shramCheck", icon: "🔎", label: { ne: "श्रम भएको छ कि छैन? जाँच्नुहोस्", en: "Check your labour approval" } },
+    { page: "police", icon: "👮", label: { ne: "प्रहरी रिपोर्ट", en: "Police report" } },
+    { page: "ticket", icon: "🎫", label: { ne: "हवाई टिकट", en: "Flight tickets" } },
+  ],
+};
+
+export const COMPANY_GROUP: MenuGroup = {
+  title: { ne: "🏢 हाम्रो बारेमा र नीति", en: "🏢 About us and policies" },
+  items: [
+    { page: "about", icon: "ℹ️", label: { ne: "हाम्रो बारेमा", en: "About us" } },
+    { page: "refund", icon: "💰", label: { ne: "रिफन्ड नीति", en: "Refund policy" } },
+    { page: "privacy", icon: "🔒", label: { ne: "गोपनीयता नीति", en: "Privacy policy" } },
+  ],
+};
+
+/** The ☰ menu: the most searched first, then the journey, then the company. */
+export const MENU_GROUPS: MenuGroup[] = [POPULAR_GROUP, ...JOURNEY_GROUPS, COMPANY_GROUP];
