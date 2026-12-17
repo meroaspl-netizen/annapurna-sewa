@@ -17,8 +17,10 @@ export function SsfPage({ lang }: { lang: Lang }) {
       title={t.ssfTitle}
       intro={t.ssfPageIntro}
     >
-      <ServiceBanner id="ssf" />
-      <SsfContributionCalculator className="pt-5" />
+      <div className="mx-auto max-w-5xl lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:px-6 lg:pt-6">
+        <ServiceBanner id="ssf" className="lg:max-w-none lg:px-0 lg:pt-0" />
+        <SsfContributionCalculator className="pt-5 lg:max-w-none lg:px-0 lg:pt-0" />
+      </div>
       <div className="mx-auto max-w-5xl px-4 pt-5 sm:px-6">
         <Link
           href={PATHS.ssfHospitals[lang]}

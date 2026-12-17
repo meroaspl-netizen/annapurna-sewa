@@ -20,9 +20,13 @@ export function ShramPage({ lang }: { lang: Lang }) {
       title={t.shramPageTitle}
       intro={t.shramPageIntro}
     >
-      <ServiceBanner id="shram" />
-      <QuickFeeBox className="pt-5" />
-      <PermitBenefits lang={lang} />
+      <div className="mx-auto max-w-5xl lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:px-6 lg:pt-6">
+        <ServiceBanner id="shram" className="lg:max-w-none lg:px-0 lg:pt-0" />
+        <div>
+          <QuickFeeBox className="pt-5 lg:max-w-none lg:px-0 lg:pt-0" />
+          <PermitBenefits lang={lang} className="lg:max-w-none lg:px-0 lg:pt-4" />
+        </div>
+      </div>
       <div className="mx-auto max-w-5xl px-4 pt-4 sm:px-6">
         <Link
           href={PATHS.reminder[lang]}
@@ -33,11 +37,11 @@ export function ShramPage({ lang }: { lang: Lang }) {
           <span aria-hidden="true">→</span>
         </Link>
       </div>
-      <div className="mx-auto max-w-xl px-4 py-6 sm:px-6">
+      <div className="mx-auto max-w-xl px-4 py-6 sm:px-6 lg:max-w-5xl">
         <DocsResponsibilityNote lang={lang} />
       </div>
       <FeeTable lang={lang} />
-      <section className="mx-auto max-w-3xl px-4 sm:px-6">
+      <section className="mx-auto max-w-3xl px-4 sm:px-6 lg:max-w-5xl">
         <h2 className="text-xl font-bold text-dark sm:text-2xl">
           {t.faqTitle}
         </h2>

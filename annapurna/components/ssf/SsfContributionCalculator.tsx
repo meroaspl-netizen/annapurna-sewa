@@ -80,7 +80,7 @@ export function SsfContributionCalculator({ className }: { className?: string })
       aria-labelledby="ssf-calc-title"
       className={cn("mx-auto w-full max-w-md scroll-mt-32 px-3", className)}
     >
-      <div className="rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5">
+      <div className="@container flex h-full flex-col rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5 lg:p-4">
         <p className="text-center text-[11px] font-bold tracking-wide text-emerald-700">अन्नपूर्ण सेवा</p>
         <h2 id="ssf-calc-title" className="text-center text-base font-extrabold leading-snug text-primary-dark sm:text-lg">
           {TEXT.title[lang]}
@@ -88,7 +88,8 @@ export function SsfContributionCalculator({ className }: { className?: string })
         <p className="text-center text-[11px] font-semibold text-dark/70">{TEXT.subtitle[lang]}</p>
         <p className="mt-1 text-center text-[11px] leading-snug text-dark/60">{TEXT.description[lang]}</p>
 
-        <div role="radiogroup" aria-label={TEXT.pick[lang]} className="mt-2.5 grid grid-cols-3 gap-1.5">
+        <div className="mt-2.5 grid flex-1 gap-2 @md:grid-cols-2 @md:gap-3">
+        <div role="radiogroup" aria-label={TEXT.pick[lang]} className="grid grid-cols-3 content-start gap-1.5">
           {SSF_CONTRIBUTIONS.map((option) => {
             const active = option.months === months;
             return (
@@ -99,7 +100,7 @@ export function SsfContributionCalculator({ className }: { className?: string })
                 aria-checked={active}
                 onClick={() => setMonths(option.months)}
                 className={cn(
-                  "rounded-lg border-2 px-1 py-1.5 text-sm font-bold transition-colors",
+                  "rounded-lg border-2 px-1 py-1.5 text-sm font-bold transition-colors @md:py-2.5",
                   active
                     ? "border-primary-dark bg-primary-dark text-white shadow-sm"
                     : "border-slate-200 bg-white text-dark/80 hover:border-primary/50",
@@ -116,8 +117,8 @@ export function SsfContributionCalculator({ className }: { className?: string })
           })}
         </div>
 
-        <div className="mt-2 rounded-xl bg-blue-50 px-3 py-2" aria-live="polite">
-          {!chosen && <p className="text-xs text-dark/60">{TEXT.empty[lang]}</p>}
+        <div className="rounded-xl bg-blue-50 px-3 py-2 @md:flex @md:flex-col @md:justify-center" aria-live="polite">
+          {!chosen && <p className="text-xs text-dark/60 @md:text-center">{TEXT.empty[lang]}</p>}
           {chosen && (
             <>
               <dl className="grid grid-cols-[1fr_auto] gap-x-2 gap-y-0.5 text-xs">
@@ -126,7 +127,7 @@ export function SsfContributionCalculator({ className }: { className?: string })
                     <dt className={cn("text-dark/65", key === "discount" && "font-semibold text-emerald-700")}>{TEXT[key][lang]}</dt>
                     <dd
                       className={cn(
-                        "text-right font-semibold tabular-nums text-dark",
+                        "whitespace-nowrap text-right font-semibold tabular-nums text-dark",
                         key === "discount" && chosen.discount > 0 && "rounded bg-emerald-100 px-1 text-emerald-700",
                       )}
                     >
@@ -135,12 +136,13 @@ export function SsfContributionCalculator({ className }: { className?: string })
                   </div>
                 ))}
               </dl>
-              <div className="mt-1.5 flex items-baseline justify-between border-t border-blue-200 pt-1.5">
+              <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-2 border-t border-blue-200 pt-1.5">
                 <span className="text-xs font-bold text-dark">{TEXT.net[lang]}</span>
-                <span className="text-xl font-extrabold tabular-nums text-primary-dark">{formatPaisa(chosen.net, lang)}</span>
+                <span className="ml-auto whitespace-nowrap text-xl font-extrabold tabular-nums text-primary-dark">{formatPaisa(chosen.net, lang)}</span>
               </div>
             </>
           )}
+        </div>
         </div>
 
         <div className="mt-2 grid grid-cols-3 gap-1.5 text-xs font-bold">

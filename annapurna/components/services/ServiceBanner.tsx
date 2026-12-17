@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { AlertTriangle, Info, MessageCircle } from "lucide-react";
+import { cn } from "@/lib/cn";
 import { BANNERS } from "@/lib/banners";
 import { useLang } from "@/components/ui/LangProvider";
 import { useSendWhatsApp } from "@/components/ui/useSendWhatsApp";
@@ -34,13 +35,13 @@ function bannerDocuments(id: keyof typeof BANNERS, lang: Lang, t: Dictionary): s
  * The owner's picture banner at the top of a service page (16:9, shown whole on a phone and a laptop),
  * a small notice that it is for information, and one WhatsApp button that sends every document.
  */
-export function ServiceBanner({ id }: { id: keyof typeof BANNERS }) {
+export function ServiceBanner({ id, className }: { id: keyof typeof BANNERS; className?: string }) {
   const { lang, t } = useLang();
   const send = useSendWhatsApp();
   const b = BANNERS[id];
 
   return (
-    <section className="mx-auto max-w-3xl px-3 pt-4 sm:px-6 sm:pt-6">
+    <section className={cn("mx-auto max-w-3xl px-3 pt-4 sm:px-6 sm:pt-6", className)}>
       <div className="overflow-hidden rounded-2xl border border-sky-200 bg-white shadow-md">
         <Image
           src={b.image}

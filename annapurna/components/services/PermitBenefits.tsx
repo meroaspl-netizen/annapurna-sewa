@@ -1,5 +1,6 @@
 import { Ambulance, HandHeart, HeartPulse, Home, Phone, Plane, ShieldCheck } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
+import { cn } from "@/lib/cn";
 
 /**
  * What a worker gets by going abroad with a valid labour approval.
@@ -54,9 +55,9 @@ const TEXT = {
   },
 } as const;
 
-export function PermitBenefits({ lang }: { lang: Lang }) {
+export function PermitBenefits({ lang, className }: { lang: Lang; className?: string }) {
   return (
-    <section className="mx-auto max-w-xl px-4 pt-6 sm:px-6" aria-labelledby="permit-benefits">
+    <section className={cn("mx-auto max-w-xl px-4 pt-6 sm:px-6", className)} aria-labelledby="permit-benefits">
       <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 shadow-sm">
         <h2 id="permit-benefits" className="flex items-center gap-2 text-base font-bold text-dark sm:text-lg">
           <ShieldCheck className="size-5 shrink-0 text-emerald-600" aria-hidden="true" />
