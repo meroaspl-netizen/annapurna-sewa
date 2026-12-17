@@ -20,8 +20,8 @@ export function TicketPage({ lang }: { lang: Lang }) {
         <PictureSlider
           slides={TICKET_SLIDES.map((slide) => ({ src: slide.src, alt: slide.alt[lang] }))}
           label={t.ticketPageTitle}
-          width={700}
-          height={394}
+          width={1672}
+          height={941}
         />
         <div className="pt-5 lg:row-span-2 lg:pt-0">
           <FlightCard />
