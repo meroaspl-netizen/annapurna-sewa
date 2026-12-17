@@ -52,3 +52,27 @@ describe("labour-approval destinations (owner's list, 2026-12-17)", () => {
     expect(matchesCountry(qatar, "  ")).toBe(true);
   });
 });
+
+describe("embassy links on the destination cards", async () => {
+  const { MISSION_WEBSITES } = await import("./mission-websites");
+  const { EMBASSIES } = await import("./embassies");
+  const codes = DESTINATION_REGIONS.flatMap((r) => r.countries.map((c) => c.code));
+
+  it("adds website links only for destinations without an existing embassy entry", () => {
+    for (const code of Object.keys(MISSION_WEBSITES)) {
+      expect(codes).toContain(code);
+      expect(EMBASSIES[code]).toBeUndefined();
+    }
+  });
+
+  it("links only to official Nepali government mission websites", () => {
+    for (const site of Object.values(MISSION_WEBSITES)) {
+      expect(site.url).toMatch(/^https:\/\/[a-z]+\.nepal(embassy|mission|consulate)\.gov\.np\/$/);
+    }
+  });
+
+  it("leaves out only the destinations with no confirmed mission", () => {
+    const missing = codes.filter((c) => !EMBASSIES[c] && !MISSION_WEBSITES[c]);
+    expect(missing.sort()).toEqual(["bm", "cf", "cg", "ck", "km", "ky", "tc", "vg", "xk"]);
+  });
+});

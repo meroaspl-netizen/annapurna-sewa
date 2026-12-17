@@ -13,6 +13,7 @@ import {
   type DestinationRegion,
 } from "@/lib/destinations";
 import { EMBASSIES } from "@/lib/embassies";
+import { MISSION_WEBSITES } from "@/lib/mission-websites";
 import { fill, PATHS } from "@/lib/i18n";
 import { toNepaliDigits } from "@/lib/nepali-date";
 import { cn } from "@/lib/cn";
@@ -153,6 +154,10 @@ function CountryCard({ country }: { country: DestinationCountry }) {
   const main = lang === "ne" ? country.ne : country.en;
   const other = lang === "ne" ? country.en : country.ne;
   const hasEmbassy = Boolean(EMBASSIES[country.code]);
+  // Countries without our own embassy entry link straight to the official website of the Nepali
+  // embassy or mission that covers them (lib/mission-websites.ts), opened in a new tab.
+  const site = hasEmbassy ? undefined : MISSION_WEBSITES[country.code];
+  const badgeText = site ? `${t.destEmbassySite}: ${site.name[lang]}` : t.destEmbassy;
 
   const body = (
     <>
@@ -169,19 +174,27 @@ function CountryCard({ country }: { country: DestinationCountry }) {
         <span className="block text-[13px] leading-tight font-semibold text-dark">{main}</span>
         <span className="block truncate text-[11px] leading-tight text-dark/60">{other}</span>
       </span>
-      {hasEmbassy && (
-        <span className="absolute top-1.5 right-1.5 flex size-5 items-center justify-center rounded-full bg-primary/10 text-primary-dark" title={t.destEmbassy}>
+      {(hasEmbassy || site) && (
+        <span className="absolute top-1.5 right-1.5 flex size-5 items-center justify-center rounded-full bg-primary/10 text-primary-dark" title={badgeText}>
           <Landmark className="size-3" aria-hidden="true" />
-          <span className="sr-only">{t.destEmbassy}</span>
+          <span className="sr-only">{badgeText}</span>
         </span>
       )}
     </>
   );
 
   const box = "relative flex h-full min-h-14 items-center gap-2 rounded-xl border border-black/10 bg-white py-2 pr-6 pl-2.5";
+  const hover = "hover:border-primary-dark/40 hover:bg-primary/5";
+  if (site) {
+    return (
+      <a href={site.url} target="_blank" rel="noopener noreferrer" title={badgeText} className={cn(box, hover)}>
+        {body}
+      </a>
+    );
+  }
   if (!hasEmbassy) return <div className={box}>{body}</div>;
   return (
-    <Link href={`${PATHS.embassy[lang]}#${country.code}`} className={cn(box, "hover:border-primary-dark/40 hover:bg-primary/5")}>
+    <Link href={`${PATHS.embassy[lang]}#${country.code}`} className={cn(box, hover)}>
       {body}
     </Link>
   );
