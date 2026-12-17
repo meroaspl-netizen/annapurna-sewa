@@ -43,6 +43,7 @@ export const MENU_GROUPS: MenuGroup[] = [
     title: { ne: "📚 जानकारी केन्द्र", en: "📚 Learning centre" },
     items: [
       { page: "official", icon: "📰", label: { ne: "सरकारी सूचना, समाचार र IPO", en: "Government notices and IPOs" } },
+      { page: "destinations", icon: "🌏", label: { ne: "श्रम स्वीकृति भएका ११४ गन्तव्य", en: "114 labour-approval destinations" } },
       { page: "notices", icon: "📢", label: { ne: "हाम्रा सूचनाहरू", en: "Our notices" } },
       { page: "reminder", icon: "⏰", label: { ne: "श्रमको म्याद सम्झाउने टुल", en: "Permit expiry reminder" } },
       { page: "ask", icon: "🔎", label: { ne: "प्रश्न खोज्नुहोस्", en: "Search answers" } },
