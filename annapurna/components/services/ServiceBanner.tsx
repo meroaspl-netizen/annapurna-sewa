@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { AlertTriangle, Info, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { BANNERS } from "@/lib/banners";
+import { BANNERS, type ServiceBanner as ServiceBannerData } from "@/lib/banners";
 import { useLang } from "@/components/ui/LangProvider";
+import { PictureSlider } from "@/components/ui/PictureSlider";
 import { useSendWhatsApp } from "@/components/ui/useSendWhatsApp";
 import type { Dictionary, Lang } from "@/lib/i18n";
 import { PERMIT_DOCUMENTS } from "@/lib/site-content";
@@ -38,20 +39,34 @@ function bannerDocuments(id: keyof typeof BANNERS, lang: Lang, t: Dictionary): s
 export function ServiceBanner({ id, className }: { id: keyof typeof BANNERS; className?: string }) {
   const { lang, t } = useLang();
   const send = useSendWhatsApp();
-  const b = BANNERS[id];
+  const b: ServiceBannerData = BANNERS[id];
 
   return (
     <section className={cn("mx-auto max-w-3xl px-3 pt-4 sm:px-6 sm:pt-6", className)}>
       <div className="overflow-hidden rounded-2xl border border-sky-200 bg-white shadow-md">
-        <Image
-          src={b.image}
-          alt={`${b.title[lang]} – ${b.subtitle[lang]}`}
-          width={1672}
-          height={941}
-          sizes="(min-width: 768px) 720px, 100vw"
-          className="h-auto w-full"
-          priority
-        />
+        {b.moreImages ? (
+          <PictureSlider
+            slides={[
+              { src: b.image, alt: `${b.title[lang]} – ${b.subtitle[lang]}` },
+              ...b.moreImages.map((slide) => ({ src: slide.src, alt: slide.alt[lang] })),
+            ]}
+            label={b.title[lang]}
+            width={1672}
+            height={941}
+            framed={false}
+            sizes="(min-width: 768px) 720px, 100vw"
+          />
+        ) : (
+          <Image
+            src={b.image}
+            alt={`${b.title[lang]} – ${b.subtitle[lang]}`}
+            width={1672}
+            height={941}
+            sizes="(min-width: 768px) 720px, 100vw"
+            className="h-auto w-full"
+            priority
+          />
+        )}
         <div className="space-y-2 px-3 py-3 sm:px-4">
           <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-dark/70 sm:text-xs">
             <Info className="mt-0.5 size-3.5 shrink-0 text-sky-600" aria-hidden="true" />

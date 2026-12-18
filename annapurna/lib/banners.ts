@@ -8,6 +8,8 @@ import type { Localized } from "./i18n";
  */
 export interface ServiceBanner {
   image: string;
+  /** More of the owner's 16:9 pictures, shown after `image` in a slider. */
+  moreImages?: { src: string; alt: Localized }[];
   kicker: Localized;
   title: Localized;
   subtitle: Localized;
@@ -21,6 +23,23 @@ export interface ServiceBanner {
 export const BANNERS = {
   shram: {
     image: "/images/banners/shram.webp",
+    // The owner's own designs (2026-12-18); every personal detail on the sample passport is blurred.
+    moreImages: [
+      {
+        src: "/images/banners/shram-2.webp",
+        alt: {
+          ne: "श्रम स्वीकृति लिएर काम गर्दा के फाइदा पाइन्छ?",
+          en: "What do you gain by working abroad with labour approval?",
+        },
+      },
+      {
+        src: "/images/banners/shram-3.webp",
+        alt: {
+          ne: "श्रम स्वीकृति नवीकरण: तपाईंको श्रम रिन्यु हो वा नयाँ गर्नुपर्ने हो?",
+          en: "Labour permit renewal: do you need a renewal or a new labour approval?",
+        },
+      },
+    ],
     kicker: { ne: "श्रम नवीकरण (Labour Permit Renewal)", en: "Labour permit renewal" },
     title: { ne: "श्रम नवीकरण गर्ने समय भयो?", en: "Time to renew your labour permit?" },
     subtitle: { ne: "सहजीकरण सेवा, शुल्क पहिल्यै प्रस्ट", en: "Help with the process, fees made clear first" },

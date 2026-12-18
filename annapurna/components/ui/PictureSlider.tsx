@@ -23,12 +23,17 @@ export function PictureSlider({
   width,
   height,
   className,
+  framed = true,
+  sizes = "(min-width: 1024px) 480px, (min-width: 768px) 720px, 100vw",
 }: {
   slides: readonly Slide[];
   label: string;
   width: number;
   height: number;
   className?: string;
+  /** False when the slider already sits inside a card with its own border. */
+  framed?: boolean;
+  sizes?: string;
 }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -53,7 +58,7 @@ export function PictureSlider({
       onBlur={() => setPaused(false)}
     >
       <div
-        className="relative overflow-hidden rounded-2xl border border-sky-200 bg-white shadow-md"
+        className={cn("relative overflow-hidden bg-white", framed && "rounded-2xl border border-sky-200 shadow-md")}
         style={{ aspectRatio: `${width} / ${height}` }}
         onTouchStart={(e) => {
           touchX.current = e.touches[0]!.clientX;
@@ -75,7 +80,7 @@ export function PictureSlider({
             alt={slide.alt}
             width={width}
             height={height}
-            sizes="(min-width: 1024px) 480px, (min-width: 768px) 720px, 100vw"
+            sizes={sizes}
             priority={i === 0}
             loading={i === 0 ? undefined : "eager"}
             aria-hidden={i !== index}
