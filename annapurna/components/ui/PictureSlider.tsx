@@ -16,6 +16,7 @@ const INTERVAL_MS = 4500;
  * 16:9 pictures that fade from one to the next every few seconds.
  * Stops while the mouse or a finger is on it, can be swiped on a phone, has arrows and dots,
  * and stays still for people who ask their device for less motion.
+ * Pictures only: none is a link, and they cannot be dragged or selected.
  */
 export function PictureSlider({
   slides,
@@ -84,8 +85,9 @@ export function PictureSlider({
             priority={i === 0}
             loading={i === 0 ? undefined : "eager"}
             aria-hidden={i !== index}
+            draggable={false}
             className={cn(
-              "absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none",
+              "pointer-events-none absolute inset-0 h-full w-full select-none object-cover transition-opacity duration-700 motion-reduce:transition-none",
               i === index ? "opacity-100" : "opacity-0",
             )}
           />

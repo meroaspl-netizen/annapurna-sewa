@@ -74,6 +74,30 @@ export const BANNERS = {
   },
   ssf: {
     image: "/images/banners/ssf.webp",
+    // The owner's own designs (2026-12-18). The 123 hospitals match content/ssf-hospitals.json (ssf.gov.np).
+    moreImages: [
+      {
+        src: "/images/banners/ssf-2.webp",
+        alt: {
+          ne: "सामाजिक सुरक्षा कार्डबाट उपचार सुविधा सहजै पाइन्छ: आबद्ध अस्पतालमा जानुहोस्, कार्ड देखाउनुहोस्, उपचार लिनुहोस्",
+          en: "Treatment made easy with the Social Security card: go to an affiliated hospital, show your card, get treated",
+        },
+      },
+      {
+        src: "/images/banners/ssf-3.webp",
+        alt: {
+          ne: "सामाजिक सुरक्षा कोषमा देशभर १२३ वटा अस्पताल आबद्ध छन्",
+          en: "123 hospitals across Nepal are affiliated with the Social Security Fund",
+        },
+      },
+      {
+        src: "/images/banners/ssf-4.webp",
+        alt: {
+          ne: "सामाजिक सुरक्षा कोष (SSF) KYC अपडेट किन गर्नुपर्छ?",
+          en: "Why update your Social Security Fund (SSF) KYC?",
+        },
+      },
+    ],
     kicker: { ne: "सामाजिक सुरक्षा कोष (SSF)", en: "Social Security Fund (SSF)" },
     title: { ne: "आजै KYC अपडेट गर्नुहोस्!", en: "Update your KYC today!" },
     subtitle: { ne: "KYC अपडेट भएपछि यी सुविधा पाउन सजिलो हुन्छ", en: "With your KYC up to date, these benefits are easier to claim" },

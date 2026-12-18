@@ -2,6 +2,7 @@ import Image from "next/image";
 import { CheckCircle2, Info, MessageCircle } from "lucide-react";
 import { getDictionary, type Lang } from "@/lib/i18n";
 import { APP_LINKS } from "@/lib/constants";
+import { PageSlider } from "@/components/ui/PageSlider";
 import { ServicePage } from "./ServicePage";
 
 export function AppPage({ lang }: { lang: Lang }) {
@@ -14,6 +15,7 @@ export function AppPage({ lang }: { lang: Lang }) {
 
   return (
     <ServicePage lang={lang} page="app" title={t.appTitle} intro={t.appPageIntro}>
+      <PageSlider page="app" lang={lang} label={t.appTitle} />
       <div className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6">
         <div className="rounded-3xl bg-gradient-to-br from-red-600 to-blue-700 p-6 text-white shadow-lg">
           <div className="flex items-center gap-4">
