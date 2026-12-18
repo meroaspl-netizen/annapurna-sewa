@@ -23,7 +23,7 @@ export interface ServiceBanner {
 export const BANNERS = {
   shram: {
     image: "/images/banners/shram.webp",
-    // The owner's own designs (2026-12-18); every personal detail on the sample passport is blurred.
+    // The owner's own designs (2026-12-18); on the sample passport only the face, name, personal number, birth date, machine-readable lines and emergency contact are lightly blurred (owner asked to keep the rest clear).
     moreImages: [
       {
         src: "/images/banners/shram-2.webp",
