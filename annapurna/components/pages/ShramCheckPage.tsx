@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ExternalLink, Info, Search } from "lucide-react";
 import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
+import { PictureSlider } from "@/components/ui/PictureSlider";
+import { PAGE_SLIDES } from "@/lib/page-slides";
 import { ServicePage } from "./ServicePage";
 
 /** The Department of Foreign Employment's public search, read on 2026-12-15. */
@@ -10,9 +12,21 @@ export const SHRAM_CHECK_URL = "https://foreignjob.dofe.gov.np/";
 export function ShramCheckPage({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
   const steps = [t.shramCheckStep1, t.shramCheckStep2, t.shramCheckStep3];
+  const slides = PAGE_SLIDES.shramCheck;
 
   return (
     <ServicePage lang={lang} page="shramCheck" title={t.shramCheckTitle} intro={t.shramCheckIntro}>
+      {slides.length > 0 && (
+        <div className="mx-auto max-w-3xl px-3 pt-4 sm:px-6 sm:pt-6">
+          <PictureSlider
+            slides={slides.map((slide) => ({ src: slide.src, alt: slide.alt[lang] }))}
+            label={t.shramCheckTitle}
+            width={1672}
+            height={941}
+            sizes="(min-width: 768px) 720px, 100vw"
+          />
+        </div>
+      )}
       <section className="mx-auto max-w-3xl px-3 pt-6 sm:px-6">
         <div className="glow-border rounded-2xl border-2 border-blue-200 bg-blue-50/80 p-4 shadow-sm sm:p-6">
           <a
