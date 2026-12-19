@@ -74,13 +74,23 @@ export function SiteMenu({ lang }: { lang: Lang }) {
             </div>
 
             <div className="flex-1 overflow-y-auto px-3 py-3">
-              <Link
-                href={PATHS.home[lang]}
-                onClick={() => setOpen(false)}
-                className="block rounded-xl px-3 py-2 font-semibold text-primary-dark hover:bg-blue-50"
-              >
-                🏠 {t.menuHome}
-              </Link>
+              <div className="flex flex-wrap items-baseline gap-x-1">
+                <Link
+                  href={PATHS.home[lang]}
+                  onClick={() => setOpen(false)}
+                  className="rounded-xl px-3 py-2 font-semibold text-primary-dark hover:bg-blue-50"
+                >
+                  🏠 {t.menuHome}
+                </Link>
+                <a
+                  href={WHATSAPP_CHANNEL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-1 text-xs font-semibold text-green-700 underline underline-offset-2 hover:text-green-800"
+                >
+                  ({t.channelJoin})
+                </a>
+              </div>
               {MENU_GROUPS.map((group) => (
                 <div key={group.title.en} className="mt-3">
                   <p className="px-3 text-xs font-bold uppercase tracking-wide text-muted">{group.title[lang]}</p>
