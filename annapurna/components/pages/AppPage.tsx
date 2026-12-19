@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CheckCircle2, Info, MessageCircle } from "lucide-react";
+import { CheckCircle2, Info, MessageCircle, Newspaper } from "lucide-react";
 import { getDictionary, type Lang } from "@/lib/i18n";
 import { APP_LINKS } from "@/lib/constants";
 import { PageSlider } from "@/components/ui/PageSlider";
@@ -7,7 +7,8 @@ import { ServicePage } from "./ServicePage";
 
 export function AppPage({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
-  const features = [t.appFeature1, t.appFeature2, t.appFeature3, t.appFeature4, t.appFeature5];
+  const features = [t.appFeature1, t.appFeature2, t.appFeature3, t.appFeature4, t.appFeature5, t.appFeature6];
+  const stats = [t.appStat1, t.appStat2, t.appStat3, t.appStat4];
   const stores = [
     { url: APP_LINKS.android, label: t.appGetAndroid },
     { url: APP_LINKS.ios, label: t.appGetIos },
@@ -16,25 +17,38 @@ export function AppPage({ lang }: { lang: Lang }) {
   return (
     <ServicePage lang={lang} page="app" title={t.appTitle} intro={t.appPageIntro}>
       <PageSlider page="app" lang={lang} label={t.appTitle} />
-      <div className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6">
-        <div className="rounded-3xl bg-gradient-to-br from-red-600 to-blue-700 p-6 text-white shadow-lg">
-          <div className="flex items-center gap-4">
-            <Image src="/images/rojgar-app-logo.png" alt={t.appLogoAlt} width={96} height={96} priority className="size-20 shrink-0 rounded-full ring-4 ring-white/70 sm:size-24" />
-            <p className="text-xl font-extrabold leading-snug sm:text-2xl">{t.appPromoTitle.replace("📱 ", "")}</p>
+      <div className="mx-auto max-w-3xl space-y-5 px-4 py-6 sm:px-6">
+        {/* A small notice-style band (owner, 2026-12-19: the big card took too much room). */}
+        <div className="flex flex-wrap items-center gap-3 rounded-2xl border-l-4 border-red-600 bg-white/95 px-4 py-3 shadow-sm">
+          <Image src="/images/rojgar-app-logo.png" alt={t.appLogoAlt} width={48} height={48} priority className="size-12 shrink-0 rounded-full ring-2 ring-red-100" />
+          <div className="min-w-0 flex-1">
+            <p className="font-bold leading-snug text-dark">{t.appPromoTitle.replace("📱 ", "")}</p>
+            <p className="text-sm text-dark/70">{t.appHeroText}</p>
           </div>
-          <p className="mt-3 text-white/90">{t.appHeroText}</p>
           {stores.length > 0 ? (
-            <div className="mt-4 flex flex-wrap gap-3">
+            <div className="flex w-full flex-wrap gap-2 sm:w-auto">
               {stores.map((s) => (
-                <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-white px-5 py-2.5 font-bold text-red-700 shadow">
+                <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-gradient-to-r from-red-600 to-blue-700 px-3 py-1.5 text-sm font-bold text-white shadow-sm">
                   {s.label}
                 </a>
               ))}
             </div>
           ) : (
-            <p className="mt-4 inline-block rounded-xl bg-white/15 px-4 py-2 text-sm font-semibold">{t.appSearchHint}</p>
+            <p className="w-full rounded-lg bg-amber-50 px-3 py-1.5 text-sm font-semibold text-amber-900">{t.appSearchHint}</p>
           )}
         </div>
+
+        <section className="rounded-2xl border border-blue-200 bg-white/90 p-5 shadow-sm">
+          <h2 className="text-lg font-bold text-dark">{t.appAboutTitle}</h2>
+          <p className="mt-2 text-dark/85">{t.appAboutText}</p>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            {stats.map((s) => (
+              <li key={s} className="rounded-xl bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-900">
+                {s}
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section className="rounded-2xl border border-blue-200 bg-white/90 p-5 shadow-sm">
           <h2 className="text-lg font-bold text-dark">{t.appFeaturesTitle}</h2>
@@ -46,6 +60,16 @@ export function AppPage({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="rounded-2xl border border-red-200 bg-white/90 p-5 shadow-sm">
+          <h2 className="flex items-center gap-2 text-lg font-bold text-dark">
+            <Newspaper className="size-5 text-red-600" aria-hidden="true" />
+            {t.appFounderTitle}
+          </h2>
+          <p className="mt-2 text-dark/85">{t.appFounderText1}</p>
+          <p className="mt-2 text-dark/85">{t.appFounderText2}</p>
+          <p className="mt-2 font-semibold text-dark">{t.appFounderFollow}</p>
         </section>
 
         <section className="rounded-2xl border border-green-200 bg-green-50/90 p-5">

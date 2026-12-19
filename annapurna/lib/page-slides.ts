@@ -13,7 +13,7 @@ export interface PageSlide {
  */
 export const PAGE_SLIDES = {
   // Space made 2026-12-18; the owner is sending three pictures (/images/banners/shram-janch-1..3.webp).
-  // The owner's own designs (2026-12-19). Pictures 2 and 3 came at 1515 × 1038: fitted whole, sides filled with a blurred copy.
+  // The owner's own designs (2026-12-19). Pictures 2 and 3 replaced the same day with the owner's corrected versions (spelling: जानुअघि, तपाईंको, अन्तिम, आधिकारिक).
   shramCheck: [
     {
       src: "/images/banners/shram-janch-1.webp",
@@ -23,20 +23,43 @@ export const PAGE_SLIDES = {
       },
     },
     {
-      src: "/images/banners/shram-janch-2.webp",
+      src: "/images/banners/shram-janch-2-v2.webp",
       alt: {
-        ne: "तपाईंको श्रम स्वीकृति वा नवीकरण भएको छ कि छैन? पासपोर्ट नम्बर राखेर जाँच्नुहोस्। सधैँ आधिकारिक स्रोतबाट मात्र जानकारी लिनुहोस्",
-        en: "Has your labour approval or renewal been done? Check with your passport number, and only trust the official source",
+        ne: "वैदेशिक रोजगारीमा जानुअघि तपाईंको श्रम स्वीकृति र नवीकरण भएको छ कि छैन foreignjob.dofe.gov.np मा पासपोर्ट नम्बर राखेर जाँच्नुहोस्। ठगीबाट बच्न आधिकारिक वेबसाइट मात्र प्रयोग गर्नुहोस्",
+        en: "Before going abroad, check on foreignjob.dofe.gov.np with your passport number whether your labour approval and renewal are done. Use only the official website to stay safe from fraud",
       },
     },
     {
-      src: "/images/banners/shram-janch-3.webp",
+      src: "/images/banners/shram-janch-3-v2.webp",
       alt: {
-        ne: "वैदेशिक रोजगारीमा जानुअघि श्रम स्वीकृति वा नवीकरण भएको छ कि छैन आफैँ पुष्टि गर्नुहोस्, झुक्याउने संस्था वा एजेन्टबाट सुरक्षित रहनुहोस्",
-        en: "Before going abroad, confirm your labour approval or renewal yourself and stay safe from misleading agents",
+        ne: "वैदेशिक रोजगारीमा जानुअघि श्रम स्वीकृति भएको छ कि छैन वैदेशिक रोजगार विभागको वेबसाइट foreignjob.dofe.gov.np मा आफैं जाँच्नुहोस्",
+        en: "Before going abroad, check yourself on the Department of Foreign Employment website foreignjob.dofe.gov.np whether your labour approval is done",
       },
     },
   ] as PageSlide[],
-  // Space made 2026-12-18 for the owner's 2–3 pictures (/images/banners/rojgar-app-1..3.webp).
-  app: [] as PageSlide[],
+  // The owner's three app pictures (2026-12-19). Fixed before adding: टिंकट→टिकट, श्रोत→स्रोत on picture 2;
+  // the AI-made QR codes on pictures 1 and 3 were covered with "Play Store मा खोज्नुहोस्" because they were not real links.
+  app: [
+    {
+      src: "/images/banners/rojgar-app-1.webp",
+      alt: {
+        ne: "विदेश जाने सोचमा हुनुहुन्छ? वैदेशिक रोजगार एप: म्यानपावर कम्पनी खोजी, श्रम स्वीकृति, श्रम नवीकरण, हवाई टिकट, तालिम र CV सहयोग एउटै एपमा",
+        en: "Thinking of going abroad? The Baideshik Rojgar app: recruiting agency search, labour approval, renewal, air tickets, training and CV help in one app",
+      },
+    },
+    {
+      src: "/images/banners/rojgar-app-2.webp",
+      alt: {
+        ne: "वैदेशिक रोजगार एप: सम्पूर्ण सेवा एउटै एपमा। CV, म्यानपावर, श्रम स्वीकृति, नवीकरण, हवाई टिकट र सीप तालिम",
+        en: "Baideshik Rojgar app: every service in one app. CV, recruiting agencies, labour approval, renewal, air tickets and skills training",
+      },
+    },
+    {
+      src: "/images/banners/rojgar-app-3.webp",
+      alt: {
+        ne: "वैदेशिक रोजगारीमा जान परे सही सूचना र जानकारी लिएर मात्रै जानुहोला। आधिकारिक र भरपर्दो सूचनाका लागि वैदेशिक रोजगार एप प्रयोग गर्नुहोस्",
+        en: "If you go abroad for work, go only with correct information. Use the Baideshik Rojgar app for official, reliable information",
+      },
+    },
+  ] as PageSlide[],
 } as const;
