@@ -55,41 +55,58 @@ export function QuickFeeBox({ className, detailed = false }: { className?: strin
   }
 
   const field =
-    "w-full min-w-0 rounded-lg border-2 border-slate-200 bg-white px-2 py-1.5 text-center text-base text-dark outline-none placeholder:text-sm placeholder:text-dark/40 focus:border-primary";
+    "w-full min-w-0 rounded-xl border-2 border-slate-300 bg-white px-3 py-2.5 text-center text-lg font-bold text-dark outline-none placeholder:text-base placeholder:font-normal placeholder:text-dark/40 focus:border-primary";
+  const label = "block text-sm font-bold text-dark sm:text-base";
 
   return (
     <section
       id={detailed ? undefined : "shulka"}
-      className={cn("mx-auto w-full max-w-md scroll-mt-32", !detailed && "px-3", className)}
+      className={cn("mx-auto w-full max-w-lg scroll-mt-32", !detailed && "px-3", className)}
       aria-label={t.quickTitle}
     >
-      <div className={cn(!detailed && "rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5")}>
+      <div className={cn(!detailed && "rounded-2xl bg-white p-4 shadow-md ring-1 ring-black/5 sm:p-5")}>
         {!detailed && (
-          <h2 className="text-center text-base font-extrabold text-primary-dark sm:text-lg">{t.quickTitle}</h2>
+          <h2 className="text-center text-lg font-extrabold text-primary-dark sm:text-xl">{t.quickTitle}</h2>
         )}
 
-        <div className="mt-2 grid grid-cols-[minmax(0,1fr)_3.75rem_auto] items-center gap-1.5">
-          <input
-            aria-label={t.quickAgeLabel}
-            inputMode="numeric"
-            autoComplete="off"
-            maxLength={3}
-            value={years}
-            onChange={(event) => setYears(event.target.value)}
-            placeholder={t.quickAgePlaceholder}
-            className={field}
-          />
-          <input
-            aria-label={t.quickMonths}
-            inputMode="numeric"
-            autoComplete="off"
-            maxLength={2}
-            value={months}
-            onChange={(event) => setMonths(event.target.value)}
-            placeholder={t.quickMonths}
-            className={cn(field, age.kind === "group" && age.nearBoundary && "border-amber-400")}
-          />
-          <div className="flex rounded-lg border-2 border-slate-200 p-0.5" role="radiogroup" aria-label={t.quickCompanyLabel}>
+        <div className="mt-3">
+          <label htmlFor={detailed ? "quick-age-d" : "quick-age"} className={label}>
+            {t.quickAgeLabel}
+          </label>
+          <div className="mt-1.5 grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-2">
+            <input
+              id={detailed ? "quick-age-d" : "quick-age"}
+              inputMode="numeric"
+              autoComplete="off"
+              maxLength={3}
+              value={years}
+              onChange={(event) => setYears(event.target.value)}
+              placeholder={t.quickAgePlaceholder}
+              className={field}
+            />
+            <input
+              aria-label={t.quickMonths}
+              inputMode="numeric"
+              autoComplete="off"
+              maxLength={2}
+              value={months}
+              onChange={(event) => setMonths(event.target.value)}
+              placeholder={t.quickMonths}
+              className={cn(field, age.kind === "group" && age.nearBoundary && "border-amber-400")}
+            />
+          </div>
+          <p className="mt-1 text-xs leading-snug text-dark/60">{t.quickMonthsHint}</p>
+        </div>
+
+        <div className="mt-3">
+          <p className={label} id={detailed ? "quick-company-d" : "quick-company"}>
+            {t.quickCompanyLabel}
+          </p>
+          <div
+            className="mt-1.5 grid grid-cols-2 gap-2"
+            role="radiogroup"
+            aria-labelledby={detailed ? "quick-company-d" : "quick-company"}
+          >
             {(["sameCompany", "changedCompany"] as const).map((option) => (
               <button
                 key={option}
@@ -98,25 +115,27 @@ export function QuickFeeBox({ className, detailed = false }: { className?: strin
                 aria-checked={company === option}
                 onClick={() => setCompany(option)}
                 className={cn(
-                  "rounded-md px-2 py-1 text-xs font-bold transition-colors sm:text-sm",
-                  company === option ? "bg-primary-dark text-white" : "text-dark/70 hover:bg-black/5",
+                  "rounded-xl border-2 px-3 py-2.5 text-base font-bold transition-colors",
+                  company === option
+                    ? "border-primary-dark bg-primary-dark text-white"
+                    : "border-slate-300 bg-white text-dark/75 hover:bg-black/5",
                 )}
               >
+                {company === option ? "✓ " : ""}
                 {option === "sameCompany" ? t.quickSame : t.quickChanged}
               </button>
             ))}
           </div>
         </div>
-        <p className="mt-1 text-[10px] leading-snug text-dark/55">{t.quickCompanyHint}</p>
 
-        <div className="mt-2 flex items-center gap-2 rounded-xl bg-blue-50 px-3 py-2" aria-live="polite">
-          <div className="min-w-0 flex-1">
-            {age.kind === "empty" && <p className="text-xs text-dark/60">👆 {t.quickEmpty}</p>}
-            {age.kind === "outside" && <p className="text-xs text-dark/80">{t.quickOutside}</p>}
+        <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl bg-blue-50 px-4 py-3" aria-live="polite">
+          <div className="min-w-[10rem] flex-1">
+            {age.kind === "empty" && <p className="text-sm text-dark/70">👆 {t.quickEmpty}</p>}
+            {age.kind === "outside" && <p className="text-sm text-dark/80">{t.quickOutside}</p>}
             {age.kind === "group" && (
               <>
-                <p className="text-xl font-extrabold leading-tight text-primary-dark">{formatNprFor(age.group[company], lang)}</p>
-                <p className="text-[10px] leading-snug text-dark/65">
+                <p className="text-2xl font-extrabold leading-tight text-primary-dark">{formatNprFor(age.group[company], lang)}</p>
+                <p className="mt-0.5 text-xs leading-snug text-dark/70">
                   {fill(t.quickGroupLine, { range: age.group.short[lang] })} · {t.quickAllIncluded}
                 </p>
                 {detailed && (
@@ -132,14 +151,14 @@ export function QuickFeeBox({ className, detailed = false }: { className?: strin
             <button
               type="button"
               onClick={handleSend}
-              className="shrink-0 rounded-lg bg-[#25D366] px-3 py-2 text-sm font-bold text-white shadow-sm"
+              className="shrink-0 rounded-xl bg-[#25D366] px-4 py-2.5 text-base font-bold text-white shadow-sm"
             >
               💬 WhatsApp
             </button>
           )}
         </div>
         {age.kind === "group" && age.nearBoundary && (
-          <p className="mt-1.5 rounded-md bg-amber-50 px-2 py-1 text-[11px] font-semibold text-amber-800">
+          <p className="mt-2 rounded-md bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800">
             {fill(t.quickBoundary, { years: toLangDigits(age.years, lang) })}
           </p>
         )}
