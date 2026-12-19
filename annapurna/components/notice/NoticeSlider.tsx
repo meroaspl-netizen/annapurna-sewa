@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { WHATSAPP_CHANNEL_URL } from "@/lib/constants";
 import { Megaphone } from "lucide-react";
 import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { NOTICE_SLIDES } from "@/lib/notice-slides";
@@ -72,9 +73,19 @@ export function NoticeSlider({ lang }: { lang: Lang }) {
           <Megaphone className="size-3.5 text-accent" aria-hidden="true" />
           {t.noticeStripLabel}
         </span>
-        <Link href={PATHS.notices[lang]} className="font-semibold text-primary-dark underline">
-          {t.noticeAll}
-        </Link>
+        <span className="flex items-center gap-3">
+          <a
+            href={WHATSAPP_CHANNEL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-green-600 px-2 py-0.5 font-bold text-white hover:bg-green-700"
+          >
+            📢 {t.channelShort}
+          </a>
+          <Link href={PATHS.notices[lang]} className="font-semibold text-primary-dark underline">
+            {t.noticeAll}
+          </Link>
+        </span>
       </div>
 
       <div

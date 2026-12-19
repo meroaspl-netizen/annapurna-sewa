@@ -22,6 +22,8 @@ export const LANDLINE_DISPLAY = "01-4516816";
 /** The company page. facebook.com/annapurna.sewa belongs to another business. */
 export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61560812296686";
 export const TIKTOK_URL = "https://www.tiktok.com/@annapurna.sewa";
+/** The owner's official WhatsApp Business channel (2026-12-19): notices and updates, follow only. */
+export const WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029Vb6uXhrFHWq3tMOa0G0n";
 
 export const EMAIL = "info@annapurnasewa.com";
 

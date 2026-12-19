@@ -11,6 +11,7 @@ import {
   LANDLINE_E164,
   REGISTRATION_NUMBER,
   TIKTOK_URL,
+  WHATSAPP_CHANNEL_URL,
   WHATSAPP_NUMBER,
 } from "@/lib/constants";
 import Link from "next/link";
@@ -22,6 +23,7 @@ const FOOTER_LINKS = ["about", "notices", "faq", "refund", "privacy", "official"
 const SOCIAL_LINKS = [
   { name: "Facebook", url: FACEBOOK_URL },
   { name: "TikTok", url: TIKTOK_URL },
+  { name: "WhatsApp Channel", url: WHATSAPP_CHANNEL_URL },
 ];
 
 export function Footer({ lang }: { lang: Lang }) {

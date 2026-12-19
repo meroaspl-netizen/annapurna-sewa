@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { MapPin, Menu, Phone, X } from "lucide-react";
-import { ADDRESS_DISPLAY, LANDLINE_DISPLAY, LANDLINE_E164, MAPS_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_MESSAGES } from "@/lib/constants";
+import { WHATSAPP_CHANNEL_URL, ADDRESS_DISPLAY, LANDLINE_DISPLAY, LANDLINE_E164, MAPS_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_MESSAGES } from "@/lib/constants";
 import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { MENU_GROUPS } from "@/lib/menu";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -122,6 +122,14 @@ export function SiteMenu({ lang }: { lang: Lang }) {
                 >
                   <WhatsAppIcon className="size-5" />
                   WhatsApp · {PHONE_DISPLAY}
+                </a>
+                <a
+                  href={WHATSAPP_CHANNEL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 flex items-center gap-2 rounded-xl border-2 border-green-600 bg-white px-3 py-2 text-sm font-bold text-green-800 hover:bg-green-100"
+                >
+                  📢 {t.channelFollow}
                 </a>
                 <a href={`tel:${PHONE_E164}`} className="mt-2 flex items-center gap-2 px-2 py-1.5 text-sm font-semibold text-dark">
                   <Phone className="size-4 text-green-700" aria-hidden="true" />
