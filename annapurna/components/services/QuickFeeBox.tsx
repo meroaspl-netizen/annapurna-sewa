@@ -128,8 +128,8 @@ export function QuickFeeBox({ className, detailed = false }: { className?: strin
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl bg-blue-50 px-4 py-3" aria-live="polite">
-          <div className="min-w-[10rem] flex-1">
+        <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl bg-blue-50 px-4 py-3" aria-live="polite">
+          <div className="min-w-0 basis-full">
             {age.kind === "empty" && <p className="text-sm text-dark/70">👆 {t.quickEmpty}</p>}
             {age.kind === "outside" && <p className="text-sm text-dark/80">{t.quickOutside}</p>}
             {age.kind === "group" && (
@@ -151,10 +151,9 @@ export function QuickFeeBox({ className, detailed = false }: { className?: strin
             <button
               type="button"
               onClick={handleSend}
-              className="flex shrink-0 flex-col items-center rounded-xl bg-[#25D366] px-4 py-2 text-white shadow-sm"
+              className="w-full basis-full rounded-lg bg-[#25D366] px-3 py-1.5 text-sm font-bold text-white shadow-sm"
             >
-              <span className="text-base font-bold leading-tight">💬 {t.quickSendShort}</span>
-              <span className="text-[11px] font-semibold leading-tight text-white/90">👆 {t.quickSendTap}</span>
+              💬 {t.quickSendTap}
             </button>
           )}
         </div>
