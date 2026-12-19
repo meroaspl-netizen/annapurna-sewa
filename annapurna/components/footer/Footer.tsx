@@ -23,7 +23,7 @@ const FOOTER_LINKS = ["about", "notices", "faq", "refund", "privacy", "official"
 const SOCIAL_LINKS = [
   { name: "Facebook", url: FACEBOOK_URL },
   { name: "TikTok", url: TIKTOK_URL },
-  { name: "WhatsApp Channel", url: WHATSAPP_CHANNEL_URL },
+  { name: "WhatsApp Channel", url: WHATSAPP_CHANNEL_URL, join: { ne: "हामीसँग जोडिनुहोस्", en: "Join us" } },
 ];
 
 export function Footer({ lang }: { lang: Lang }) {
@@ -97,6 +97,7 @@ export function Footer({ lang }: { lang: Lang }) {
                 className="py-1 font-semibold text-white underline underline-offset-4 hover:text-white/80"
               >
                 {link.name}
+                {link.join && ` (${link.join[lang]})`}
               </a>
             ))}
           </p>
