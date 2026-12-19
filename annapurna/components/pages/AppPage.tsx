@@ -7,7 +7,7 @@ import { ServicePage } from "./ServicePage";
 
 export function AppPage({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
-  const features = [t.appFeature1, t.appFeature2, t.appFeature3, t.appFeature4, t.appFeature5, t.appFeature6];
+  const features = [t.appFeature1, t.appFeature2, t.appFeature3, t.appFeature4, t.appFeature5, t.appFeature6, t.appFeature7];
   const stats = [t.appStat1, t.appStat2, t.appStat3, t.appStat4];
   const stores = [
     { url: APP_LINKS.android, label: t.appGetAndroid },
