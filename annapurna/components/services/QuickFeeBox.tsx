@@ -64,7 +64,7 @@ export function QuickFeeBox({ className, detailed = false }: { className?: strin
       className={cn("mx-auto w-full max-w-lg scroll-mt-32", !detailed && "px-3", className)}
       aria-label={t.quickTitle}
     >
-      <div className={cn(!detailed && "rounded-2xl bg-white p-4 shadow-md ring-1 ring-black/5 sm:p-5")}>
+      <div className={cn(!detailed && "rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5 sm:p-5")}>
         {!detailed && (
           <h2 className="text-center text-lg font-extrabold text-primary-dark sm:text-xl">{t.quickTitle}</h2>
         )}
@@ -128,7 +128,7 @@ export function QuickFeeBox({ className, detailed = false }: { className?: strin
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl bg-blue-50 px-4 py-3" aria-live="polite">
+        <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl bg-blue-50 px-2 py-3 sm:px-4" aria-live="polite">
           <div className="min-w-0 basis-full">
             {age.kind === "empty" && <p className="text-sm text-dark/70">👆 {t.quickEmpty}</p>}
             {age.kind === "outside" && <p className="text-sm text-dark/80">{t.quickOutside}</p>}
@@ -151,9 +151,9 @@ export function QuickFeeBox({ className, detailed = false }: { className?: strin
             <button
               type="button"
               onClick={handleSend}
-              className="w-full basis-full rounded-lg bg-[#25D366] px-3 py-1.5 text-sm font-bold text-white shadow-sm"
+              className="w-full basis-full rounded-lg bg-[#25D366] px-1.5 py-1.5 text-[12.5px] font-bold leading-snug sm:text-sm text-white shadow-sm"
             >
-              💬 {t.quickSendTap}
+              💬 {t.quickSendTap} <span className="whitespace-nowrap text-[10.5px] font-semibold text-white/90 sm:text-xs">(WhatsApp)</span>
             </button>
           )}
         </div>
