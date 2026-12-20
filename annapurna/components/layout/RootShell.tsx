@@ -28,7 +28,7 @@ const notoDevanagari = Noto_Sans_Devanagari({
 export function RootShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
     <html lang={lang} className={`${poppins.variable} ${notoDevanagari.variable}`}>
-      <body className="relative min-h-screen overflow-x-hidden">
+      <body className="relative min-h-screen">
         <noscript>
           <style>{`.js-reveal { opacity: 1 !important; transform: none !important; }`}</style>
         </noscript>
