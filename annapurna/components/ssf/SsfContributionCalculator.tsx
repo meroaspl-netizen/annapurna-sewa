@@ -108,7 +108,7 @@ export function SsfContributionCalculator({ className }: { className?: string })
               >
                 {periodText(option.months)}
                 {option.discount > 0 && (
-                  <span className={cn("block text-[9px] font-semibold", active ? "text-emerald-200" : "text-emerald-600")}>
+                  <span className={cn("block text-[10.5px] font-semibold", active ? "text-emerald-200" : "text-emerald-600")}>
                     {lang === "ne" ? "छुट" : "discount"}
                   </span>
                 )}
@@ -168,7 +168,7 @@ export function SsfContributionCalculator({ className }: { className?: string })
           </a>
         </div>
 
-        <p className="mt-2 text-[10px] leading-relaxed text-dark/55">{TEXT.notice[lang]}</p>
+        <p className="mt-2 text-[11px] leading-relaxed text-dark/60">{TEXT.notice[lang]}</p>
       </div>
     </section>
   );

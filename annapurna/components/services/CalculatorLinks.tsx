@@ -31,7 +31,7 @@ export function CalculatorLinks({ lang, className }: { lang: Lang; className?: s
           <span className="block text-xs font-bold leading-snug text-dark sm:text-sm">
             {card.icon} {card.title[lang]}
           </span>
-          <span className="mt-0.5 block text-[10px] leading-snug text-dark/65 sm:text-[11px]">{card.text[lang]}</span>
+          <span className="mt-0.5 block text-[11px] leading-snug text-dark/70 sm:text-xs">{card.text[lang]}</span>
         </Link>
       ))}
     </nav>

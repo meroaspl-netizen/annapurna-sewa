@@ -67,12 +67,15 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* A slide-in or a wide background never makes the page scroll sideways on phones. */
+    overflow-x: clip;
   }
 
   body {
     font-family: var(--font-sans);
     color: var(--color-dark);
     background-color: var(--color-light);
+    overflow-x: clip;
   }
 
   .font-nepali {

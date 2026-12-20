@@ -36,7 +36,7 @@ export function FloatingWhatsApp() {
       <WhatsAppIcon className="size-5 sm:size-7" />
       <span className="flex flex-col items-start leading-tight sm:hidden">
         <span>WhatsApp</span>
-        <span className="text-[10px] font-medium opacity-95">
+        <span className="text-[11px] font-medium opacity-95">
           {PHONE_DISPLAY.replace("+977 ", "")} · {t.whatsAppTapHint}
         </span>
       </span>
