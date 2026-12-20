@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ScanSearch } from "lucide-react";
 import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { NewShramCard } from "@/components/services/NewShramCard";
+import { FacilitationNotice } from "@/components/ui/FacilitationNotice";
 import { ServicePage } from "./ServicePage";
 
 export function NewShramPage({ lang }: { lang: Lang }) {
@@ -26,6 +27,7 @@ export function NewShramPage({ lang }: { lang: Lang }) {
       </div>
       <div className="mx-auto max-w-xl px-4 py-8 sm:px-6">
         <NewShramCard />
+        <FacilitationNotice lang={lang} className="mt-6" />
       </div>
     </ServicePage>
   );

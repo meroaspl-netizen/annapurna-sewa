@@ -4,6 +4,7 @@ import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { getFaq } from "@/lib/site-content";
 import { FeeTable } from "@/components/calculator/FeeTable";
 import { DocsResponsibilityNote } from "@/components/ui/DocsResponsibilityNote";
+import { FacilitationNotice } from "@/components/ui/FacilitationNotice";
 import { FaqAccordion } from "@/components/ui/Disclosure";
 import { ServiceBanner } from "@/components/services/ServiceBanner";
 import { QuickFeeBox } from "@/components/services/QuickFeeBox";
@@ -38,7 +39,8 @@ export function ShramPage({ lang }: { lang: Lang }) {
         </Link>
       </div>
       <div className="mx-auto max-w-xl px-4 py-6 sm:px-6 lg:max-w-5xl">
-        <DocsResponsibilityNote lang={lang} />
+        <FacilitationNotice lang={lang} />
+        <DocsResponsibilityNote lang={lang} className="mt-3" />
       </div>
       <FeeTable lang={lang} />
       <section className="mx-auto max-w-3xl px-4 sm:px-6 lg:max-w-5xl">

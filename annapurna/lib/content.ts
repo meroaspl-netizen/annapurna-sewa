@@ -127,3 +127,42 @@ export const RETURN_POLICY: {
     en: "The NPR 450 covers the time we spend on advice and facilitation. Flight ticket refunds follow the airline’s rules.",
   },
 };
+
+/**
+ * The owner's notice (2026-12-20): we only facilitate; the government decides.
+ * Numbers checked on dofe.gov.np 2026-12-20: 01-5907659 and 9768998473 (श्रम स्वीकृति शाखा).
+ * 1141 is the labour call centre number the site already uses.
+ */
+export const FACILITATION_NOTICE: {
+  title: Localized;
+  points: Localized[];
+  contactsTitle: Localized;
+  contacts: { label: Localized; value: string; tel: string }[];
+  tagline: Localized;
+} = {
+  title: { ne: "📢 महत्त्वपूर्ण सूचना तथा अग्रिम जानकारी", en: "📢 Important notice" },
+  points: [
+    {
+      ne: "अन्नपूर्ण सेवाले वैदेशिक रोजगारीका लागि श्रम स्वीकृति सहजीकरण सेवा मात्र प्रदान गर्दछ। सेवाग्राहीका आवश्यक कागजातहरू सम्बन्धित निकायमा सोही दिन पठाइन्छ।",
+      en: "Annapurna Sewa only provides a facilitation service for foreign employment labour approval. Your documents are sent to the relevant office the same day.",
+    },
+    {
+      ne: "श्रम स्वीकृति जारी गर्ने अन्तिम निर्णय सम्बन्धित सरकारी निकायको हुने भएकाले विभागीय निर्णय, ढिलाइ वा प्राविधिक समस्याका कारण काम सम्पन्न नभएमा अन्नपूर्ण सेवा जिम्मेवार हुने छैन।",
+      en: "The final decision to issue labour approval belongs to the government office, so Annapurna Sewa is not responsible if the work is not completed because of a department decision, delay or technical problem.",
+    },
+    {
+      ne: "थप जानकारी, समस्या वा गुनासोका लागि सम्बन्धित निकायमा सम्पर्क गर्नुहोला।",
+      en: "For more information, problems or complaints, please contact the relevant office.",
+    },
+  ],
+  contactsTitle: { ne: "सम्पर्क नम्बरहरू:", en: "Contact numbers:" },
+  contacts: [
+    { label: { ne: "वैदेशिक रोजगार विभाग", en: "Department of Foreign Employment" }, value: "01-5907659", tel: "015907659" },
+    { label: { ne: "विभाग, श्रम स्वीकृति शाखा", en: "Department, labour approval branch" }, value: "9768998473", tel: "9768998473" },
+    { label: { ne: "श्रम कल सेन्टर", en: "Labour call centre" }, value: "1141", tel: "1141" },
+  ],
+  tagline: {
+    ne: "हामी सहजीकरण गर्छौँ, अन्तिम निर्णय सम्बन्धित निकायको हुन्छ।",
+    en: "We facilitate; the final decision belongs to the relevant office.",
+  },
+};
