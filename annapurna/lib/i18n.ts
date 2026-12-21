@@ -177,7 +177,7 @@ const ne = {
   payGovernment: "सरकारी प्रणालीमा तिरिसकेको रकम हामीले फिर्ता गर्न सक्दैनौँ।",
   payPolicy: "पूरा रिफन्ड नीति हेर्नुहोस्",
   feeIncluded:
-    "सबै शुल्क यसैमा समावेश छ, थप तिर्नु पर्दैन। यसमध्ये डकुमेन्टेसन शुल्क रु {from} मात्र हो (कम्पनी परिवर्तन भए रु {to})। बाँकी सरकारी प्रणालीमा जाने रकम र रु {online} अनलाइन भुक्तानी शुल्क हो।",
+    "यो जम्मा रकम हो। सरकारी राजस्व र सबै शुल्क यसैमा समावेश छ, थप तिर्नु पर्दैन। यसमध्ये सेवा सहजीकरण शुल्क रु {facilitation}, बैंकिङ चार्ज रु 20 र कम्पनीको अवस्था हेरेर डकुमेन्टेसन शुल्क रु 160 देखि 300 सम्म हो। नियम सबै सेवाग्राहीका लागि समान छ। आफैँले अनलाइनबाट आवेदन दिनुभयो भने हामीलाई कुनै शुल्क तिर्नु पर्दैन।",
   splitTitle: "तपाईंको पैसा कहाँ जान्छ?",
   splitIntro:
     "बीमा, कल्याणकारी कोष र सामाजिक सुरक्षा कोषको रकम सरकारी प्रणालीमा जान्छ। बाँकी मात्र डकुमेन्टेसन शुल्क हो।",
@@ -716,7 +716,7 @@ const en: Dictionary = {
     "We cannot refund money already paid into the government system.",
   payPolicy: "See the full refund policy",
   feeIncluded:
-    "Everything is included and there is nothing extra to pay. The documentation fee within it is only NPR {from} (NPR {to} for a company change). The rest goes into the government system, plus an NPR {online} online payment fee.",
+    "This is the full total. Government charges and all fees are included, with nothing extra to pay. Within it, the service facilitation fee is NPR {facilitation}, the banking charge is NPR 20, and the documentation fee is NPR 160 to 300 depending on your company’s case. The rules are the same for everyone. If you apply online yourself, you pay us nothing.",
   splitTitle: "Where does your money go?",
   splitIntro:
     "The insurance, welfare fund and social security fund go into the government system. Only the rest is the documentation fee.",
