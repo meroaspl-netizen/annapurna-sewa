@@ -1,6 +1,6 @@
 // Work permit renewal fees, read from content/fees.json, in NPR. Each total is
 // what the government system takes (insurance by age, welfare fund, social
-// security fund), the online payment fee and our fee. Our fee is the
+// security fund), the banking charge and our fee. Our fee is the
 // facilitation fee (capped by the government) plus documentation and
 // counselling. The build fails if a total does not add up.
 
@@ -81,6 +81,8 @@ export const OUR_FEE_VALUES = {
   from: OUR_FEE.sameCompany,
   to: OUR_FEE.changedCompany,
   facilitation: FACILITATION_FEE,
+  docsFrom: OUR_FEE.sameCompany - FACILITATION_FEE,
+  docsTo: OUR_FEE.changedCompany - FACILITATION_FEE,
   online: ONLINE_PAYMENT_FEE,
 };
 

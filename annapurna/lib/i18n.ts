@@ -177,23 +177,23 @@ const ne = {
   payGovernment: "सरकारी प्रणालीमा तिरिसकेको रकम हामीले फिर्ता गर्न सक्दैनौँ।",
   payPolicy: "पूरा रिफन्ड नीति हेर्नुहोस्",
   feeIncluded:
-    "यो जम्मा रकम हो। सरकारी राजस्व र सबै शुल्क यसैमा समावेश छ, थप तिर्नु पर्दैन। यसमध्ये सेवा सहजीकरण शुल्क रु {facilitation}, बैंकिङ चार्ज रु 20 र कम्पनीको अवस्था हेरेर डकुमेन्टेसन शुल्क रु 160 देखि 300 सम्म हो। नियम सबै सेवाग्राहीका लागि समान छ। आफैँले अनलाइनबाट आवेदन दिनुभयो भने हामीलाई कुनै शुल्क तिर्नु पर्दैन।",
+    "यो जम्मा रकम हो। सरकारी राजस्व र सबै शुल्क यसैमा समावेश छ, थप तिर्नु पर्दैन। यसमध्ये सेवा सहजीकरण शुल्क रु {facilitation}, बैंकिङ चार्ज रु {online} र कम्पनीको अवस्था हेरेर डकुमेन्टेसन शुल्क रु {docsFrom} देखि {docsTo} सम्म हो। नियम सबै सेवाग्राहीका लागि समान छ। आफैँले अनलाइनबाट आवेदन दिनुभयो भने हामीलाई कुनै शुल्क तिर्नु पर्दैन।",
   splitTitle: "तपाईंको पैसा कहाँ जान्छ?",
   splitIntro:
-    "बीमा, कल्याणकारी कोष र सामाजिक सुरक्षा कोषको रकम सरकारी प्रणालीमा जान्छ। बाँकी मात्र डकुमेन्टेसन शुल्क हो।",
+    "बीमा, कल्याणकारी कोष र सामाजिक सुरक्षा कोषको रकम सरकारी प्रणालीमा जान्छ। बाँकी सहजीकरण, डकुमेन्टेसन र बैंकिङ चार्ज मात्र हो।",
   splitInsurance: "बीमा",
   splitWelfare: "कल्याणकारी कोष",
   splitSocialSecurity: "सामाजिक सुरक्षा कोष",
   splitGovernment: "सरकारी प्रणालीमा",
-  splitOurs: "डकुमेन्टेसन शुल्क",
+  splitOurs: "सहजीकरण र डकुमेन्टेसन शुल्क",
   splitOursLine: "रु {from}, कम्पनी परिवर्तन भए रु {to}।",
   splitOursParts:
-    "सेवा सहजीकरण शुल्क रु {facilitation}, बाँकी डकुमेन्टेसन तथा परामर्श शुल्क।",
-  splitOnline: "अनलाइन भुक्तानी शुल्क",
+    "सेवा सहजीकरण शुल्क रु {facilitation} र डकुमेन्टेसन शुल्क रु {docsFrom} (कम्पनी परिवर्तन भए रु {docsTo})।",
+  splitOnline: "बैंकिङ चार्ज",
   splitOnlineNote:
     "सरकारी रकम eSewa बाट तिर्दा लाग्ने शुल्क (कल्याणकारी कोष र सामाजिक सुरक्षा कोष)।",
   splitPartsLine:
-    "सहजीकरण रु {facilitation} · डकुमेन्टेसन तथा परामर्श रु {documentation}",
+    "सहजीकरण रु {facilitation} · डकुमेन्टेसन रु {documentation}",
   splitSameForAll:
     "कल्याणकारी कोष रु {welfare} र सामाजिक सुरक्षा कोष रु {ssf} सबै उमेरमा उही हो। उमेरअनुसार बीमा मात्र फरक हुन्छ।",
   splitNote: "सरकारी रकम सरकारले बदलेमा हामी यहाँ पनि तुरुन्तै बदल्छौँ।",
@@ -716,23 +716,23 @@ const en: Dictionary = {
     "We cannot refund money already paid into the government system.",
   payPolicy: "See the full refund policy",
   feeIncluded:
-    "This is the full total. Government charges and all fees are included, with nothing extra to pay. Within it, the service facilitation fee is NPR {facilitation}, the banking charge is NPR 20, and the documentation fee is NPR 160 to 300 depending on your company’s case. The rules are the same for everyone. If you apply online yourself, you pay us nothing.",
+    "This is the full total. Government charges and all fees are included, with nothing extra to pay. Within it, the service facilitation fee is NPR {facilitation}, the banking charge is NPR {online}, and the documentation fee is NPR {docsFrom} to {docsTo} depending on your company’s case. The rules are the same for everyone. If you apply online yourself, you pay us nothing.",
   splitTitle: "Where does your money go?",
   splitIntro:
-    "The insurance, welfare fund and social security fund go into the government system. Only the rest is the documentation fee.",
+    "The insurance, welfare fund and social security fund go into the government system. The rest is only facilitation, documentation and the banking charge.",
   splitInsurance: "Insurance",
   splitWelfare: "Welfare fund",
   splitSocialSecurity: "Social security fund",
   splitGovernment: "Government system",
-  splitOurs: "Documentation fee",
+  splitOurs: "Facilitation and documentation fee",
   splitOursLine: "NPR {from}, or NPR {to} for a company change.",
   splitOursParts:
-    "Service facilitation fee NPR {facilitation}; the rest is for documentation and counselling.",
-  splitOnline: "Online payment fee",
+    "Service facilitation fee NPR {facilitation} and documentation fee NPR {docsFrom} (NPR {docsTo} for a company change).",
+  splitOnline: "Banking charge",
   splitOnlineNote:
     "The charge for paying the government amounts through eSewa (welfare fund and social security fund).",
   splitPartsLine:
-    "Facilitation NPR {facilitation} · Documentation and counselling NPR {documentation}",
+    "Facilitation NPR {facilitation} · Documentation NPR {documentation}",
   splitSameForAll:
     "The welfare fund (NPR {welfare}) and social security fund (NPR {ssf}) are the same at every age. Only the insurance changes with age.",
   splitNote:

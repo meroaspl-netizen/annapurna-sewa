@@ -14,16 +14,16 @@ describe("fees", () => {
 
   it("splits each total into the government amount and our fee", () => {
     expect(FEE_GROUPS.map(governmentTotal)).toEqual([7804, 9027, 13559]);
-    expect(OUR_FEE).toEqual({ sameCompany: 450, changedCompany: 600 });
+    expect(OUR_FEE).toEqual({ sameCompany: 460, changedCompany: 610 });
     expect(feeBreakdown(FEE_GROUPS[0]!, "sameCompany")).toEqual({
       total: 8284,
       government: 7804,
-      online: 30,
-      ours: 450,
+      online: 20,
+      ours: 460,
       facilitation: 300,
-      documentation: 150,
+      documentation: 160,
     });
-    expect(feeBreakdown(FEE_GROUPS[2]!, "changedCompany").documentation).toBe(300);
+    expect(feeBreakdown(FEE_GROUPS[2]!, "changedCompany").documentation).toBe(310);
   });
 
   it("changes group after 35 years 4 months and 50 years 4 months", () => {
