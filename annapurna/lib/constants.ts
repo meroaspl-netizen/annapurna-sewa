@@ -70,5 +70,8 @@ export const APP_LINKS: { android: string | null; ios: string | null } = {
   ios: "https://apps.apple.com/np/app/baideshik-rojgar/id1565707258",
 };
 
-/** The same app's online radio (owner, 2026-12-25). */
-export const APP_RADIO_URL = "https://sajhajobs.com/radio_player";
+/**
+ * The same app's online radio, straight to the sound (owner, 2026-12-25). This is the station's permanent
+ * address: the stream-NNN.zeno.fm links with "zs=" in them are made for one listener.
+ */
+export const APP_RADIO_URL = "https://stream.zeno.fm/8svn4n3v4yzuv";

@@ -3,10 +3,11 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Headphones, X } from "lucide-react";
+import { X } from "lucide-react";
 import { APP_LINKS, APP_RADIO_URL } from "@/lib/constants";
 import { PATHS } from "@/lib/i18n";
 import { useLang } from "@/components/ui/LangProvider";
+import { RadioPicture } from "./RadioPicture";
 
 /**
  * Computers only: a small app badge on the right edge. Pointing at it (or tabbing to it)
@@ -40,7 +41,7 @@ export function AppSideBadge() {
           aria-label={t.radioTitle}
           className="flex w-[4.5rem] flex-col items-center gap-0.5 rounded-xl bg-red-600 px-1 py-1.5 text-center text-[11px] font-bold leading-tight text-white hover:bg-red-700"
         >
-          <Headphones className="size-4" aria-hidden="true" />
+          <RadioPicture className="h-8 w-10 rounded-md bg-white p-0.5" />
           {t.radioShort}
         </a>
       </div>
@@ -75,7 +76,7 @@ export function AppSideBadge() {
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 rounded-xl bg-red-600 px-3 py-2 text-center text-sm font-bold leading-snug text-white hover:bg-red-700"
           >
-            <Headphones className="size-4 shrink-0" aria-hidden="true" />
+            <RadioPicture className="h-8 w-10 shrink-0 rounded-md bg-white p-0.5" />
             {t.radioTitle}
           </a>
         </div>
