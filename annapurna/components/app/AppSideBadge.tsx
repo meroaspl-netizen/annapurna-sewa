@@ -4,10 +4,11 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { X } from "lucide-react";
-import { APP_LINKS, APP_RADIO_URL } from "@/lib/constants";
+import { APP_LINKS } from "@/lib/constants";
 import { PATHS } from "@/lib/i18n";
 import { useLang } from "@/components/ui/LangProvider";
 import { RadioPicture } from "./RadioPicture";
+import { useRadio } from "./RadioProvider";
 
 /**
  * Computers only: a small app badge on the right edge. Pointing at it (or tabbing to it)
@@ -15,11 +16,14 @@ import { RadioPicture } from "./RadioPicture";
  */
 export function AppSideBadge() {
   const { t } = useLang();
+  const { state, toggle } = useRadio();
+  const radioOn = state !== "off";
   const pathname = usePathname();
   const [closed, setClosed] = useState(false);
 
   const onAppPage = pathname === PATHS.app.ne || pathname === PATHS.app.en;
-  if (closed || onAppPage || (!APP_LINKS.android && !APP_LINKS.ios)) return null;
+  // While the radio plays, the badge stays: it holds the stop button.
+  if (!radioOn && (closed || onAppPage || (!APP_LINKS.android && !APP_LINKS.ios))) return null;
 
   const stores = [
     { url: APP_LINKS.android, label: "Google Play" },
@@ -34,16 +38,15 @@ export function AppSideBadge() {
       <div className="flex flex-col items-center gap-1.5 rounded-2xl border border-blue-200 bg-white/95 p-2 shadow-lg">
         <Image src="/images/rojgar-app-logo.png" alt={t.appLogoAlt} width={56} height={56} className="size-14 rounded-full" />
         <span className="w-16 text-center text-[11px] font-bold leading-tight text-primary-dark">{t.appSideShort}</span>
-        <a
-          href={APP_RADIO_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={t.radioTitle}
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={radioOn ? t.radioStopLabel : t.radioTitle}
           className="flex w-[4.5rem] flex-col items-center gap-0.5 rounded-xl bg-red-600 px-1 py-1.5 text-center text-[11px] font-bold leading-tight text-white hover:bg-red-700"
         >
           <RadioPicture className="h-8 w-10 rounded-md bg-white p-0.5" />
-          {t.radioShort}
-        </a>
+          {radioOn ? t.radioStopLabel : t.radioShort}
+        </button>
       </div>
 
       {/* Opens to the left on hover or keyboard focus. */}
@@ -70,15 +73,14 @@ export function AppSideBadge() {
               {s.label} ↗
             </a>
           ))}
-          <a
-            href={APP_RADIO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={toggle}
             className="flex items-center justify-center gap-2 rounded-xl bg-red-600 px-3 py-2 text-center text-sm font-bold leading-snug text-white hover:bg-red-700"
           >
             <RadioPicture className="h-8 w-10 shrink-0 rounded-md bg-white p-0.5" />
-            {t.radioTitle}
-          </a>
+            {radioOn ? t.radioStopLabel : t.radioTitle}
+          </button>
         </div>
       </div>
     </aside>

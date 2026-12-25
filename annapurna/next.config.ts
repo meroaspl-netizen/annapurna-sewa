@@ -20,6 +20,8 @@ const securityHeaders = [
       "img-src 'self' data: blob:",
       "font-src 'self'",
       "connect-src 'self'",
+      // The online radio; zeno.fm passes the listener on to surfernetwork.com.
+      "media-src 'self' https://*.zeno.fm https://*.surfernetwork.com",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",

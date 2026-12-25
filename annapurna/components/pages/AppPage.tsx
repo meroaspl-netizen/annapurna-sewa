@@ -39,7 +39,7 @@ export function AppPage({ lang }: { lang: Lang }) {
           )}
         </div>
 
-        <RadioStrip lang={lang} />
+        <RadioStrip />
 
         <section className="rounded-2xl border border-blue-200 bg-white/90 p-5 shadow-sm">
           <h2 className="text-lg font-bold text-dark">{t.appAboutTitle}</h2>

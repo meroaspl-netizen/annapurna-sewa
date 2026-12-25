@@ -5,6 +5,7 @@ import { FeeCalculator } from "@/components/calculator/FeeCalculator";
 import { BackgroundLayer } from "@/components/layout/BackgroundLayer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { AppSideBadge } from "@/components/app/AppSideBadge";
+import { RadioProvider } from "@/components/app/RadioProvider";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { LangProvider } from "@/components/ui/LangProvider";
 import { ToastProvider } from "@/components/ui/ToastProvider";
@@ -34,12 +35,14 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
         </noscript>
         <LangProvider lang={lang}>
           <ToastProvider>
-            <BackgroundLayer />
-            {children}
-            <FeeCalculator />
-            <FloatingWhatsApp />
-            <AppSideBadge />
-            <BackToTop lang={lang} />
+            <RadioProvider>
+              <BackgroundLayer />
+              {children}
+              <FeeCalculator />
+              <FloatingWhatsApp />
+              <AppSideBadge />
+              <BackToTop lang={lang} />
+            </RadioProvider>
           </ToastProvider>
         </LangProvider>
         {/* Visitor counts for the owner's Vercel dashboard only: no cookies, nothing shown on the site. */}

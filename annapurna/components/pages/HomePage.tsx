@@ -30,7 +30,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <HomeCalculators lang={lang} />
         {/* Computers have the radio on the app badge at the right edge. */}
         <div className="mx-auto max-w-3xl px-3 pt-3 sm:px-6 lg:hidden">
-          <RadioStrip lang={lang} />
+          <RadioStrip />
         </div>
         <Hero lang={lang} />
         <PromiseBand lang={lang} />
