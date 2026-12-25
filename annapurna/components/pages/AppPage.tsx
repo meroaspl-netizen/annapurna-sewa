@@ -2,6 +2,7 @@ import Image from "next/image";
 import { CheckCircle2, Info, MessageCircle, Newspaper } from "lucide-react";
 import { getDictionary, type Lang } from "@/lib/i18n";
 import { APP_LINKS } from "@/lib/constants";
+import { RadioStrip } from "@/components/app/RadioStrip";
 import { PageSlider } from "@/components/ui/PageSlider";
 import { ServicePage } from "./ServicePage";
 
@@ -37,6 +38,8 @@ export function AppPage({ lang }: { lang: Lang }) {
             <p className="w-full rounded-lg bg-amber-50 px-3 py-1.5 text-sm font-semibold text-amber-900">{t.appSearchHint}</p>
           )}
         </div>
+
+        <RadioStrip lang={lang} />
 
         <section className="rounded-2xl border border-blue-200 bg-white/90 p-5 shadow-sm">
           <h2 className="text-lg font-bold text-dark">{t.appAboutTitle}</h2>

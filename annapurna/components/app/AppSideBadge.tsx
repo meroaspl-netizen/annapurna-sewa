@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { X } from "lucide-react";
-import { APP_LINKS } from "@/lib/constants";
+import { Headphones, X } from "lucide-react";
+import { APP_LINKS, APP_RADIO_URL } from "@/lib/constants";
 import { PATHS } from "@/lib/i18n";
 import { useLang } from "@/components/ui/LangProvider";
 
@@ -33,6 +33,16 @@ export function AppSideBadge() {
       <div className="flex flex-col items-center gap-1.5 rounded-2xl border border-blue-200 bg-white/95 p-2 shadow-lg">
         <Image src="/images/rojgar-app-logo.png" alt={t.appLogoAlt} width={56} height={56} className="size-14 rounded-full" />
         <span className="w-16 text-center text-[11px] font-bold leading-tight text-primary-dark">{t.appSideShort}</span>
+        <a
+          href={APP_RADIO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t.radioTitle}
+          className="flex w-[4.5rem] flex-col items-center gap-0.5 rounded-xl bg-red-600 px-1 py-1.5 text-center text-[11px] font-bold leading-tight text-white hover:bg-red-700"
+        >
+          <Headphones className="size-4" aria-hidden="true" />
+          {t.radioShort}
+        </a>
       </div>
 
       {/* Opens to the left on hover or keyboard focus. */}
@@ -59,6 +69,15 @@ export function AppSideBadge() {
               {s.label} ↗
             </a>
           ))}
+          <a
+            href={APP_RADIO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 rounded-xl bg-red-600 px-3 py-2 text-center text-sm font-bold leading-snug text-white hover:bg-red-700"
+          >
+            <Headphones className="size-4 shrink-0" aria-hidden="true" />
+            {t.radioTitle}
+          </a>
         </div>
       </div>
     </aside>

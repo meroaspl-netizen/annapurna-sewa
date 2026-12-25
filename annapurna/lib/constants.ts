@@ -69,3 +69,6 @@ export const APP_LINKS: { android: string | null; ios: string | null } = {
   android: "https://play.google.com/store/apps/details?id=com.sajhajobs.project",
   ios: "https://apps.apple.com/np/app/baideshik-rojgar/id1565707258",
 };
+
+/** The same app's online radio (owner, 2026-12-25). */
+export const APP_RADIO_URL = "https://sajhajobs.com/radio_player";

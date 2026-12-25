@@ -1,6 +1,7 @@
 import type { Lang } from "@/lib/i18n";
 import { buildJsonLd } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
+import { RadioStrip } from "@/components/app/RadioStrip";
 import { NoticeSlider } from "@/components/notice/NoticeSlider";
 import { HomeCalculators } from "@/components/services/HomeCalculators";
 import { WelcomeOverlay } from "@/components/welcome/WelcomeOverlay";
@@ -27,6 +28,10 @@ export function HomePage({ lang }: { lang: Lang }) {
         <FlagsMarquee />
         <NoticeSlider lang={lang} />
         <HomeCalculators lang={lang} />
+        {/* Computers have the radio on the app badge at the right edge. */}
+        <div className="mx-auto max-w-3xl px-3 pt-3 sm:px-6 lg:hidden">
+          <RadioStrip lang={lang} />
+        </div>
         <Hero lang={lang} />
         <PromiseBand lang={lang} />
         <ServiceTiles lang={lang} />
