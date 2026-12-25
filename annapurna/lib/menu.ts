@@ -87,6 +87,7 @@ export const COMPANY_GROUP: MenuGroup = {
   title: { ne: "🏢 हाम्रो बारेमा र नीति", en: "🏢 About us and policies" },
   items: [
     { page: "about", icon: "ℹ️", label: { ne: "हाम्रो बारेमा", en: "About us" } },
+    { page: "about", hash: "#gunaso", icon: "🗣️", label: { ne: "गुनासो र सुझाव", en: "Complaints and suggestions" } },
     { page: "refund", icon: "💰", label: { ne: "रिफन्ड नीति", en: "Refund policy" } },
     { page: "privacy", icon: "🔒", label: { ne: "गोपनीयता नीति", en: "Privacy policy" } },
   ],

@@ -14,6 +14,7 @@ import {
 } from "@/lib/constants";
 import { DIRECTOR } from "@/lib/banners";
 import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
+import { FeedbackCard } from "@/components/ui/FeedbackCard";
 import { Team } from "@/components/team/Team";
 import { ServicePage } from "./ServicePage";
 
@@ -88,6 +89,8 @@ export function AboutPage({ lang }: { lang: Lang }) {
             </p>
           </div>
         </section>
+
+        <FeedbackCard lang={lang} />
 
         <section className="rounded-2xl border border-black/10 bg-white/90 p-5 shadow-sm">
           <h2 className="text-lg font-bold text-dark">{t.aboutDetailsTitle}</h2>

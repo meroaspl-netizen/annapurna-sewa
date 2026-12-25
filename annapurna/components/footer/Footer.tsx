@@ -120,6 +120,14 @@ export function Footer({ lang }: { lang: Lang }) {
               </Link>
             </li>
           ))}
+          <li>
+            <Link
+              href={`${PATHS.about[lang]}#gunaso`}
+              className="text-white/80 underline-offset-4 hover:text-white hover:underline"
+            >
+              {lang === "ne" ? "गुनासो र सुझाव" : "Complaints and suggestions"}
+            </Link>
+          </li>
         </ul>
       </nav>
 

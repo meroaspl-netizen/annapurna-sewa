@@ -82,7 +82,7 @@ export function getSearchEntries(lang: Lang): SearchEntry[] {
     page("nid", t.tileNidTitle, `${t.nidPageIntro} राष्ट्रिय परिचयपत्र national ID NID NIN परिचय पत्र`),
     page("licence", t.tileLicenceTitle, `${t.licencePageIntro} लाइसेन्स licence license driving ड्राइभिङ सवारी चालक नवीकरण renew`),
     page("medical", t.medicalTitle, `${t.medicalPageIntro} मेडिकल medical health स्वास्थ्य परीक्षण ओरिएन्टेसन orientation अभिमुखीकरण तालिम training`),
-    page("about", t.aboutTitle, `${t.aboutPageIntro} ${t.aboutWhoText} about company कम्पनी दर्ता ठेगाना address सम्पर्क contact`),
+    page("about", t.aboutTitle, `${t.aboutPageIntro} ${t.aboutWhoText} about company कम्पनी दर्ता ठेगाना address सम्पर्क contact गुनासो सुझाव complaint suggestion feedback`),
     page("app", t.appTitle, `${t.appPageIntro} ${t.appPromoText} एप app mobile मोबाइल डाउनलोड download CV डिमान्ड demand`),
     page("official", t.tileOfficialTitle, `${t.officialPageIntro} सूचना notice समाचार news IPO आईपीओ सेयर share MeroShare मेरोसेयर विनिमय दर exchange rate रियाल riyal`),
     page("visa", t.tileVisaTitle, `${t.visaPageIntro} भिसा visa सक्कली नक्कली fake genuine check जाँच पूर्व स्वीकृति pre-approval डिमान्ड demand`),
