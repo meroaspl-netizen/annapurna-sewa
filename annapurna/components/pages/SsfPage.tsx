@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Hospital } from "lucide-react";
 import { fill, getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { SSF_HOSPITALS } from "@/lib/ssf-hospitals";
+import { SsfPayCard } from "@/components/ssf/SsfPayCard";
 import { SsfSection } from "@/components/ssf/SsfSection";
 import { ServiceBanner } from "@/components/services/ServiceBanner";
 import { SsfContributionCalculator } from "@/components/ssf/SsfContributionCalculator";
@@ -21,7 +22,8 @@ export function SsfPage({ lang }: { lang: Lang }) {
         <ServiceBanner id="ssf" className="lg:max-w-none lg:px-0 lg:pt-0" />
         <SsfContributionCalculator className="pt-5 lg:max-w-none lg:px-0 lg:pt-0" />
       </div>
-      <div className="mx-auto max-w-5xl px-4 pt-5 sm:px-6">
+      <div className="mx-auto max-w-5xl space-y-5 px-4 pt-5 sm:px-6">
+        <SsfPayCard lang={lang} />
         <Link
           href={PATHS.ssfHospitals[lang]}
           className="group flex items-center gap-4 rounded-2xl border-2 border-emerald-300 bg-emerald-50/90 p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-md"
