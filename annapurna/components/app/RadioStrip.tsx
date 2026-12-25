@@ -19,7 +19,7 @@ export function RadioStrip() {
       aria-label={on ? t.radioStopLabel : t.radioTitle}
       className="flex w-full items-center gap-3 rounded-2xl border border-red-200 bg-white/95 px-3 py-2 text-left shadow-sm hover:border-red-400"
     >
-      <Image src="/images/rojgar-app-logo.png" alt="" width={44} height={44} className="size-11 shrink-0 rounded-full" />
+      <Image src="/images/rojgar-radio-logo.jpg" alt="" width={56} height={56} className="size-14 shrink-0 rounded-xl" />
       <RadioPicture className="h-9 w-11 shrink-0" />
       <span className="min-w-0 flex-1 text-sm font-bold leading-snug text-dark sm:text-base">{t.radioTitle}</span>
       <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-red-600 px-3 py-1.5 text-sm font-bold text-white">
