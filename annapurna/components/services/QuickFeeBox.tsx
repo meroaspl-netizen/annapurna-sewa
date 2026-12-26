@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { fill } from "@/lib/i18n";
 import { formatNprFor, GOVERNMENT } from "@/lib/fees";
-import { PERMIT_DOCUMENTS } from "@/lib/site-content";
+import { PERMIT_DOCUMENTS, PROCESSING_TIME } from "@/lib/site-content";
 import { documentLines } from "@/lib/whatsapp";
 import { quickAgeGroup } from "@/lib/quick-fee";
 import { cn } from "@/lib/cn";
@@ -126,6 +126,31 @@ export function QuickFeeBox({ className, detailed = false }: { className?: strin
               </button>
             ))}
           </div>
+        </div>
+
+        {/* How long it takes (owner, 2026-12-26): the chosen company's line stands out. */}
+        <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5">
+          <p className="text-sm font-bold text-dark">⏱️ {t.quickTimeTitle}</p>
+          <ul className="mt-1.5 space-y-1">
+            {(
+              [
+                ["sameCompany", t.quickTimeSame, PROCESSING_TIME.sameCompany[lang]],
+                ["changedCompany", t.quickTimeChanged, PROCESSING_TIME.changedCompanyOrNew[lang]],
+              ] as const
+            ).map(([option, name, time]) => (
+              <li
+                key={option}
+                className={cn(
+                  "flex flex-wrap items-baseline justify-between gap-x-3 rounded-lg px-2 py-1 text-sm text-dark",
+                  company === option && "bg-white ring-1 ring-amber-400",
+                )}
+              >
+                <span>{name}</span>
+                <span className="font-extrabold text-primary-dark">{time}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-1.5 text-xs leading-snug text-dark/75">{t.quickTimeNote}</p>
         </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl bg-blue-50 px-2 py-3 sm:px-4" aria-live="polite">
