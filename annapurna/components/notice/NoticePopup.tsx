@@ -12,8 +12,10 @@ import { useSendWhatsApp } from "@/components/ui/useSendWhatsApp";
 const STORAGE_KEY = "annapurna-notice-popup";
 /** Computers show the welcome screen first (about 2 seconds). */
 const DELAY_MS = 2400;
+/** A tab left open this long counts as a new visit when the page loads again. */
+const NEW_VISIT_MS = 30 * 60 * 1000;
 
-/** One important notice over the home page: once a day per visitor, and never after its last day. */
+/** One important notice over the home page: once each time the site is opened (owner, 2026-12-27), never after its last day. */
 export function NoticePopup({ notice }: { notice: NoticePopupView }) {
   const { t } = useLang();
   const send = useSendWhatsApp();
@@ -23,17 +25,18 @@ export function NoticePopup({ notice }: { notice: NoticePopupView }) {
     // The day in Nepal, as YYYY-MM-DD.
     const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kathmandu" });
     if (today > notice.until) return;
-    const mark = `${notice.slug}|${today}`;
     try {
-      if (localStorage.getItem(STORAGE_KEY) === mark) return;
+      // Kept for this tab only, so moving between our pages does not bring it back.
+      const [slug, shownAt] = (sessionStorage.getItem(STORAGE_KEY) ?? "").split("|");
+      if (slug === notice.slug && Date.now() - Number(shownAt) < NEW_VISIT_MS) return;
     } catch {
-      return; // Without storage it would come back on every visit.
+      return; // Without storage it would come back on every page change.
     }
     const timer = setTimeout(() => {
       // Do not interrupt someone who already opened the menu or another box.
       if (document.querySelector('[role="dialog"]')) return;
       try {
-        localStorage.setItem(STORAGE_KEY, mark);
+        sessionStorage.setItem(STORAGE_KEY, `${notice.slug}|${Date.now()}`);
       } catch {
         return;
       }
