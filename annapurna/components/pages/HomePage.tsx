@@ -2,6 +2,8 @@ import type { Lang } from "@/lib/i18n";
 import { buildJsonLd } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { RadioStrip } from "@/components/app/RadioStrip";
+import { getNotices, getPopupNotice } from "@/lib/notices";
+import { NoticePopup } from "@/components/notice/NoticePopup";
 import { NoticeSlider } from "@/components/notice/NoticeSlider";
 import { HomeCalculators } from "@/components/services/HomeCalculators";
 import { WelcomeOverlay } from "@/components/welcome/WelcomeOverlay";
@@ -15,6 +17,7 @@ import { DirectorNote } from "@/components/team/DirectorNote";
 import { Footer } from "@/components/footer/Footer";
 
 export function HomePage({ lang }: { lang: Lang }) {
+  const popup = getPopupNotice(getNotices(), lang);
 
   return (
     <>
@@ -23,6 +26,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(lang)) }}
       />
       <WelcomeOverlay />
+      {popup && <NoticePopup notice={popup} />}
       <Header lang={lang} page="home" />
       <main>
         <FlagsMarquee />

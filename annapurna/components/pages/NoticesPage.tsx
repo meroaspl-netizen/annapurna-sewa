@@ -81,6 +81,16 @@ export function NoticesPage({ lang }: { lang: Lang }) {
                   ))}
                 </ul>
               )}
+              {notice.external && (
+                <a
+                  href={notice.external.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-block text-sm font-semibold text-primary-dark underline"
+                >
+                  🌐 {notice.external.label} →
+                </a>
+              )}
               {notice.href && (
                 <Link href={notice.href} className="mt-3 inline-block text-sm font-semibold text-primary-dark underline">
                   {t.noticeDetails} →

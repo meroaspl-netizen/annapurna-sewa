@@ -51,6 +51,9 @@ const ne = {
   allNotices: "सबै सूचना हेर्नुहोस्",
   noticeStripLabel: "महत्त्वपूर्ण सूचना",
   noticeDetails: "प्रक्रिया हेर्नुहोस्",
+  popupClose: "सूचना बन्द गर्नुहोस्",
+  popupAsk: "WhatsApp मा सोध्नुहोस्",
+  popupMore: "पूरा सूचना पढ्नुहोस्",
   noticeAll: "सबै सूचना",
   noticesTitle: "सूचनाहरू",
   noticesIntro:
@@ -598,6 +601,9 @@ const en: Dictionary = {
   allNotices: "See all notices",
   noticeStripLabel: "Important notice",
   noticeDetails: "See the process",
+  popupClose: "Close notice",
+  popupAsk: "Ask us on WhatsApp",
+  popupMore: "Read the full notice",
   noticeAll: "All notices",
   noticesTitle: "Notices",
   noticesIntro:

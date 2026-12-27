@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-27",
+  "important": true,
+  "showOnHome": false,
+  "title": {
+    "ne": "मलेसिया जाने नेपाली श्रमिकका लागि MDAC सम्बन्धी महत्त्वपूर्ण सूचना",
+    "en": "Important MDAC notice for Nepali workers travelling to Malaysia"
+  },
+  "body": {
+    "ne": "MDAC (Malaysia Digital Arrival Card) मलेसिया पुग्नुअघि अनलाइन भर्ने आगमन फाराम हो। मलेसिया जाने अधिकांश विदेशी नागरिकले यो भर्नुपर्छ। सन् २०२७ जनवरी १ देखि यसमा स्वास्थ्य विवरण (Health Declaration) पनि थपिँदै छ।",
+    "en": "The MDAC (Malaysia Digital Arrival Card) is an online arrival form completed before reaching Malaysia. Most foreign nationals must fill it in. From 1 January 2027 it also includes a Health Declaration."
+  },
+  "items": {
+    "ne": [
+      "नयाँ श्रमिक (VDR वा e-Visa मात्र भएको, PLKS जारी नभएको): MDAC पूरै भर्नुपर्छ।",
+      "वैध PLKS भएको, पुरानै कम्पनीमा फर्किने श्रमिक: सन् २०२६ डिसेम्बर ३१ सम्म MDAC भर्नु पर्दैन। सन् २०२७ जनवरी १ देखि स्वास्थ्य विवरण मात्र भर्नुपर्छ, यात्रा विवरण भर्नु पर्दैन।",
+      "मलेसिया पुग्नुअघिको ३ दिनभित्र भर्नुहोस्।",
+      "जनवरी १ देखि MyNIISe एप (चिप भएको पासपोर्ट) वा मलेसियाको अध्यागमन विभागको वेबसाइटमा रहेको NIISe पोर्टलबाट भर्ने व्यवस्था चरणबद्ध रूपमा सुरु हुँदै छ।",
+      "यात्रा गर्नुअघि आफ्नो भिसा र वर्क परमिटको म्याद अनिवार्य जाँच्नुहोस्।",
+      "स्रोत: मलेसियाको अध्यागमन विभाग, र मलेसियाको गृह मन्त्रालयको २०२६ डिसेम्बर १६ को विज्ञप्ति (Bernama)। नियम फेरिन सक्छ, यात्राअघि आधिकारिक वेबसाइट हेर्नुहोस्।"
+    ],
+    "en": [
+      "New workers (with only a VDR or e-Visa, PLKS not issued yet): complete the full MDAC.",
+      "Workers with a valid PLKS returning to the same company: no MDAC needed up to 31 December 2026. From 1 January 2027 only the Health Declaration is required, not the travel information.",
+      "Complete it within 3 days before arriving in Malaysia.",
+      "From 1 January, submission moves in stages to the MyNIISe app (passports with a chip) or the NIISe portal on the Malaysian Immigration Department's website.",
+      "Always check that your visa and work permit are valid before you travel.",
+      "Sources: Immigration Department of Malaysia, and the Malaysian Home Ministry statement of 16 December 2026 (Bernama). Rules can change, so check the official website before you travel."
+    ]
+  },
+  "external": {
+    "url": "https://imigresen-online.imi.gov.my/mdac/main",
+    "label": { "ne": "MDAC को आधिकारिक वेबसाइट", "en": "Official MDAC website" }
+  },
+  "popup": {
+    "until": "2027-01-31",
+    "flag": "my",
+    "title": { "ne": "मलेसिया जाने श्रमिकका लागि MDAC सूचना", "en": "MDAC notice for workers going to Malaysia" },
+    "intro": { "ne": "MDAC = मलेसिया पुग्नुअघि अनलाइन भर्ने फाराम", "en": "MDAC = the online form to complete before reaching Malaysia" },
+    "rows": [
+      {
+        "label": { "ne": "नयाँ श्रमिक (VDR वा e-Visa मात्र)", "en": "New worker (only a VDR or e-Visa)" },
+        "value": { "ne": "MDAC पूरै भर्नुपर्छ", "en": "Complete the full MDAC" }
+      },
+      {
+        "label": { "ne": "वैध PLKS भएको, पुरानै कम्पनीमा फर्किने", "en": "Valid PLKS, returning to the same company" },
+        "value": {
+          "ne": "२०२७ जनवरी १ देखि स्वास्थ्य विवरण मात्र भर्नुपर्छ (त्यसअघि पुग्नेलाई पर्दैन)",
+          "en": "From 1 January 2027, only the Health Declaration (not needed if you arrive earlier)"
+        }
+      },
+      {
+        "label": { "ne": "कहिले भर्ने?", "en": "When?" },
+        "value": { "ne": "मलेसिया पुग्नुअघिको ३ दिनभित्र", "en": "Within 3 days before arrival" }
+      }
+    ],
+    "message": {
+      "ne": "नमस्ते, मलेसिया जाने MDAC बारे सोध्नु थियो।",
+      "en": "Hello, I have a question about the MDAC for Malaysia."
+    }
+  }
+}

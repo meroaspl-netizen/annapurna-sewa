@@ -21,6 +21,20 @@ export const NoticeSchema = z.object({
   headline: text.optional(),
   /** A page of this site with the details, such as "newShram". */
   link: z.enum(Object.keys(PATHS) as [keyof typeof PATHS, ...(keyof typeof PATHS)[]]).optional(),
+  /** An official website for the notice. */
+  external: z.object({ url: z.url({ protocol: /^https$/ }), label: text }).optional(),
+  /** A short version shown over the home page, up to and including the day `until`. */
+  popup: z
+    .object({
+      until: z.iso.date(),
+      flag: z.string().regex(/^[a-z]{2}$/),
+      title: text,
+      intro: text,
+      rows: z.array(z.object({ label: text, value: text })).min(1),
+      /** The WhatsApp message the visitor sends us. */
+      message: text,
+    })
+    .optional(),
 });
 
 export type Notice = z.infer<typeof NoticeSchema> & { slug: string };
@@ -36,6 +50,20 @@ export interface NoticeView {
   items: string[];
   headline: string;
   href?: string;
+  external?: { url: string; label: string };
+}
+
+export interface NoticePopupView {
+  slug: string;
+  until: string;
+  flag: string;
+  title: string;
+  intro: string;
+  rows: { label: string; value: string }[];
+  message: string;
+  external?: { url: string; label: string };
+  /** The full notice on the notices page. */
+  href: string;
 }
 
 export function parseNotice(fileName: string, json: string): Notice {
@@ -81,5 +109,28 @@ export function toNoticeView(notice: Notice, lang: Lang): NoticeView {
     items: notice.items[lang],
     headline: (notice.headline ?? notice.title)[lang],
     href: notice.link ? PATHS[notice.link][lang] : undefined,
+    external: toExternal(notice, lang),
+  };
+}
+
+function toExternal(notice: Notice, lang: Lang) {
+  return notice.external && { url: notice.external.url, label: notice.external.label[lang] };
+}
+
+/** The newest notice that has a pop-up. The browser checks its last day. */
+export function getPopupNotice(notices: Notice[], lang: Lang): NoticePopupView | undefined {
+  const notice = sortNewestFirst(notices).find((n) => n.popup);
+  if (!notice?.popup) return undefined;
+  const { until, flag, title, intro, rows, message } = notice.popup;
+  return {
+    slug: notice.slug,
+    until,
+    flag,
+    title: title[lang],
+    intro: intro[lang],
+    rows: rows.map((row) => ({ label: row.label[lang], value: row.value[lang] })),
+    message: message[lang],
+    external: toExternal(notice, lang),
+    href: `${PATHS.notices[lang]}#${notice.slug}`,
   };
 }
