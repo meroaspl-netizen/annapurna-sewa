@@ -8,7 +8,7 @@ export function VisaPage({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
   return (
     <ServicePage lang={lang} page="visa" title={t.visaTitle} intro={t.visaPageIntro}>
-      <GuideView guide={VISA_GUIDE} afterFirst={<VisaCountries />} />
+      <GuideView guide={VISA_GUIDE} after={{ 0: <VisaCountries /> }} />
     </ServicePage>
   );
 }

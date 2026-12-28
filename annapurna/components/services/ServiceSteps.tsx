@@ -24,6 +24,7 @@ import { FlightCard } from "@/components/booking/FlightCard";
 import { DestinationFinder } from "@/components/destinations/DestinationFinder";
 import { EmbassyFinder } from "@/components/embassy/EmbassyFinder";
 import { GuideView } from "@/components/guides/GuideView";
+import { CentreFinder } from "@/components/medical/CentreFinder";
 import { NoticeBody } from "@/components/notice/NoticeBody";
 import { OfficialLinks } from "@/components/official/OfficialLinks";
 import { ReturnPolicy } from "@/components/policy/ReturnPolicy";
@@ -149,7 +150,12 @@ function Answer({ card, id, notices }: { card: HubCard; id: string; notices: Not
         </div>
       );
     case "medical":
-      return <GuideView guide={MEDICAL_GUIDE} only={section} />;
+      return (
+        <div className="space-y-4">
+          {id !== "3" && <CentreFinder kind={id === "1" ? "medical" : "orientation"} />}
+          <GuideView guide={MEDICAL_GUIDE} only={section} />
+        </div>
+      );
     case "gantabya":
       return <DestinationFinder only={id as DestinationRegion["id"]} />;
     case "thagi":

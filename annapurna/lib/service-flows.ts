@@ -5,6 +5,7 @@ import { DOCUMENTS_GUIDE, FRAUD_GUIDE, MEDICAL_GUIDE, NID_GUIDE, type Guide } fr
 import type { Localized } from "./i18n";
 import { OFFICIAL_GROUPS } from "./official-links";
 import { SSF_CONTRIBUTIONS } from "./ssf-contribution";
+import { CENTRE_COUNTS } from "./centres";
 import { SSF_HOSPITALS } from "./ssf-hospitals";
 import { VISA_CHECKS } from "./visa-check";
 import { WELFARE_BENEFITS } from "./welfare";
@@ -75,7 +76,10 @@ export const FLOWS: Record<string, Flow> = {
       { id: "thagi", label: { ne: "Visa ठगीका संकेत", en: "Signs of a visa scam" } },
     ],
   },
-  medical: { ask: { ne: "के को जानकारी चाहियो?", en: "What do you need?" }, columns: 1, options: sections(MEDICAL_GUIDE) },
+  medical: { ask: { ne: "के को जानकारी चाहियो?", en: "What do you need?" }, columns: 1, options: sections(MEDICAL_GUIDE).map((option, i) => {
+    const count = i === 0 ? CENTRE_COUNTS.medical : i === 1 ? CENTRE_COUNTS.orientation : 0;
+    return count ? { ...option, hint: { ne: `${digits(count)} संस्था, प्रदेश र जिल्लाअनुसार`, en: `${count} institutions, by province and district` } } : option;
+  }) },
   gantabya: {
     ask: { ne: "कुन महादेशका देश हेर्ने?", en: "Which part of the world?" },
     columns: 2,

@@ -68,14 +68,14 @@ function GuideLink({ url, label }: { url: string; label: string }) {
   );
 }
 
-/** `afterFirst` is placed right after the first section, for a page-specific part such as a country list. */
+/** `after` holds page-specific parts, such as a list of centres, by the section (from 0) they follow. */
 export function GuideView({
   guide,
-  afterFirst,
+  after,
   only,
 }: {
   guide: Guide;
-  afterFirst?: ReactNode;
+  after?: Record<number, ReactNode>;
   /** In the three-step window: only these sections (from 0), first, without the page margins. */
   only?: number[];
 }) {
@@ -146,7 +146,7 @@ export function GuideView({
               </div>
             )}
           </section>
-          {index === 0 && afterFirst}
+          {!only && after?.[index]}
         </Fragment>
       ))}
 

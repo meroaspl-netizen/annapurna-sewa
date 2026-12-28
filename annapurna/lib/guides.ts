@@ -299,8 +299,8 @@ export const MEDICAL_GUIDE: Guide = {
       title: { ne: "🩺 Medical (स्वास्थ्य परीक्षण)", en: "🩺 Medical check-up" },
       points: [
         { ne: "नयाँ श्रम स्वीकृति र देश परिवर्तनमा Medical Report अनिवार्य हुन्छ।", en: "A medical report is required for a new labour approval and for a change of country." },
-        { ne: "विभागको सूचीमा २२३ स्वास्थ्य संस्था छन् (२०२६-१२-१३ मा हेरिएको)। सूचीमा नाम, ठेगाना र Phone Number हुन्छ।", en: "The department's list has 223 health institutions (seen 2026-12-13), with name, address and phone number." },
-        { ne: "सूची खोलेर संस्थाको नाम टाइप गर्नुहोस् र \"Search\" थिच्नुहोस्।", en: "Open the list, type the institution's name and press Search." },
+        { ne: "विभागको सूचीमा Active रहेका संस्था प्रदेश र जिल्लाअनुसार यहीँ हेर्नुहोस्। नाम, ठेगाना र Phone Number छ।", en: "See the institutions that are Active on the department's list right here, by province and district, with address and phone number." },
+        { ne: "जानुअघि संस्थामा फोन गरेर ठेगाना र शुल्क पक्का गर्नुहोस्।", en: "Call the institution before you go to confirm the address and the fee." },
       ],
       links: [
         { label: { ne: "स्वास्थ्य संस्थाको Official सूची", en: "Official list of health institutions" }, url: "https://foreignjob.dofe.gov.np/Home/MedicalAgency" },
@@ -312,8 +312,10 @@ export const MEDICAL_GUIDE: Guide = {
       title: { ne: "🎓 Orientation (अभिमुखीकरण तालिम)", en: "🎓 Orientation training" },
       points: [
         { ne: "नयाँ श्रम स्वीकृति र देश परिवर्तनमा २ दिने Orientation तालिम लिनुपर्छ।", en: "A 2-day orientation training is needed for a new labour approval and for a change of country." },
-        { ne: "विभागको सूचीमा १४३ Orientation संस्था छन्। हरेक संस्थाले तोकिएका देशका लागि मात्र तालिम दिन्छ: खाडी, मलेसिया, जापान र कोरिया, युरोप आदि।", en: "The department lists 143 orientation institutes. Each trains only for its set of countries: the Gulf, Malaysia, Japan and Korea, Europe and others." },
+        { ne: "हरेक संस्थाले तोकिएका देशका लागि मात्र तालिम दिन्छ: खाडी, मलेसिया, जापान र कोरिया, युरोप आदि।", en: "Each institute trains only for its set of countries: the Gulf, Malaysia, Japan and Korea, Europe and others." },
         { ne: "आफू जाने देशका लागि तालिम दिने संस्था छान्नुहोस्।", en: "Choose an institute that trains for the country you are going to." },
+        { ne: "राष्ट्रिय परिचयपत्र (NID) Verify भएको छैन भने तालिममा भर्ना हुनुभन्दा कम्तीमा १ दिनअघि NID को कागज र Passport को स्पष्ट Photo it@dofe.gov.np मा Email गर्नुहोस्। यसको शुल्क लाग्दैन (विभागको २०८३-०६-२० को सूचना)।", en: "If your National ID (NID) is not verified yet, email your NID paper and a clear passport photo to it@dofe.gov.np at least 1 day before you enrol. It is free (department notice of 2083-06-20)." },
+        { ne: "हाजिरीको समय: बिहान ८ देखि १० बजे र बेलुका ४ देखि ६ बजे। भर्ना बिहान ८ बजेसम्म (सोही सूचना)।", en: "Attendance times: 8 to 10 am and 4 to 6 pm. Enrol by 8 am (same notice)." },
       ],
       links: [
         { label: { ne: "Orientation संस्थाको Official सूची", en: "Official list of orientation institutes" }, url: "https://foreignjob.dofe.gov.np/Home/OrientationCenter" },

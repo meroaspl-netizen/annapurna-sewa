@@ -66,7 +66,7 @@ export const SERVICE_HUB: HubGroup[] = [
         id: "medical",
         icon: "medical",
         title: { ne: "Medical र Orientation", en: "Medical and orientation" },
-        text: { ne: "Official केन्द्रको List", en: "Official centre lists" },
+        text: { ne: "प्रदेशअनुसार केन्द्र खोज्नुहोस्", en: "Find a centre by province" },
         page: "medical",
       },
       {
