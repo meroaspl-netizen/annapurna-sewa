@@ -7,17 +7,17 @@ const SSF_LOGIN_URL = "https://sosys.ssf.gov.np/Modules/REGISTRATION/Contributor
 
 const TEXT = {
   title: {
-    ne: "सामाजिक सुरक्षा कोषको वेबसाइटमा सिधै गएर आफ्नो पैसा जम्मा गर्नुहोस्",
+    ne: "सामाजिक सुरक्षा कोषको Website मा सिधै गएर आफ्नो पैसा जम्मा गर्नुहोस्",
     en: "Pay your contribution directly on the Social Security Fund website",
   },
   need: {
-    ne: "चाहिने कुरा: SSID नम्बर, पासपोर्ट नम्बर र जन्ममिति (वि.सं.)",
+    ne: "चाहिने कुरा: SSID Number, Passport Number र जन्म मिति (B.S.)",
     en: "You need: SSID number, passport number and date of birth (B.S.)",
   },
   pay: { ne: "पैसा जम्मा गर्नुहोस्", en: "Pay contribution" },
   login: { ne: "जम्मा भएको रकम हेर्नुहोस्", en: "See your balance" },
   note: {
-    ne: "यहाँ पैसा जम्मा गर्दा आउने सबमिसन नम्बरले श्रम स्वीकृति लिन वा नवीकरण गर्न मिल्दैन। दुवै लिङ्क सामाजिक सुरक्षा कोषको आधिकारिक वेबसाइटमा खुल्छन्।",
+    ne: "यहाँ पैसा जम्मा गर्दा आउने Submission Number ले श्रम स्वीकृति लिन वा Renew गर्न मिल्दैन। दुवै Link सामाजिक सुरक्षा कोषको Official Website मा खुल्छन्।",
     en: "The submission number you get here cannot be used for a new or renewed labour approval. Both links open the Social Security Fund's official website.",
   },
 } as const;

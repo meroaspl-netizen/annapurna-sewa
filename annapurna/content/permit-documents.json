@@ -1,11 +1,11 @@
 {
   "sameCompany": [
-    { "ne": "पासपोर्टको फोटो", "en": "Photo of your passport" },
-    { "ne": "भिसा वा भिसा कार्डको दुवैतर्फको फोटो", "en": "Photo of both sides of your visa or visa card" }
+    { "ne": "Passport को Photo", "en": "Photo of your passport" },
+    { "ne": "Visa वा Visa Card को दुवैतर्फको Photo", "en": "Photo of both sides of your visa or visa card" }
   ],
   "changedCompany": [
-    { "ne": "पासपोर्टको फोटो", "en": "Photo of your passport" },
-    { "ne": "भिसा वा भिसा कार्डको दुवैतर्फको फोटो", "en": "Photo of both sides of your visa or visa card" },
-    { "ne": "नयाँ कम्पनीको आधिकारिक सम्झौता पत्र (Agreement paper)", "en": "The new company's official agreement paper" }
+    { "ne": "Passport को Photo", "en": "Photo of your passport" },
+    { "ne": "Visa वा Visa Card को दुवैतर्फको Photo", "en": "Photo of both sides of your visa or visa card" },
+    { "ne": "नयाँ Company को Official Agreement Paper", "en": "The new company's official agreement paper" }
   ]
 }

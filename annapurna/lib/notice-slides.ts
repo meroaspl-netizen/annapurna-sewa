@@ -16,7 +16,7 @@ export const NOTICE_SLIDES: NoticeSlide[] = [
     page: "shram",
     image: "/images/notices/shram.webp",
     alt: {
-      ne: "श्रम नवीकरण गर्ने समय भयो? उमेर र कम्पनी छान्नुहोस्, जम्मा शुल्क, लाग्ने समय र कागजात हेर्नुहोस्",
+      ne: "श्रम Renew गर्ने समय भयो? उमेर र Company छान्नुहोस्, जम्मा शुल्क, लाग्ने समय र Document हेर्नुहोस्",
       en: "Time to renew your labour approval? Choose your age and company to see the total fee, time and documents",
     },
   },
@@ -24,7 +24,7 @@ export const NOTICE_SLIDES: NoticeSlide[] = [
     page: "newShram",
     image: "/images/notices/naya-shram.webp",
     alt: {
-      ne: "नयाँ श्रम स्वीकृतिका लागि आवश्यक कागजात के-के छन्? पूरा विवरण यहाँ हेर्नुहोस्",
+      ne: "नयाँ श्रम स्वीकृतिका लागि आवश्यक Document के-के छन्? पूरा विवरण यहाँ हेर्नुहोस्",
       en: "Which documents do you need for a new labour approval? See the full details here",
     },
   },
@@ -40,7 +40,7 @@ export const NOTICE_SLIDES: NoticeSlide[] = [
     page: "passport",
     image: "/images/notices/passport.webp",
     alt: {
-      ne: "पासपोर्ट नयाँ वा नवीकरण: तपाईं आफैँ गर्न सक्नुहुन्छ, सम्पूर्ण जानकारी यहाँ हेर्नुहोस्",
+      ne: "Passport नयाँ वा Renew: तपाईं आफैँ गर्न सक्नुहुन्छ, सम्पूर्ण जानकारी यहाँ हेर्नुहोस्",
       en: "New or renewed passport: you can do it yourself, see all the information here",
     },
   },
@@ -48,7 +48,7 @@ export const NOTICE_SLIDES: NoticeSlide[] = [
     page: "visa",
     image: "/images/notices/visa.webp",
     alt: {
-      ne: "भिसा सक्कली हो कि होइन? पैसा तिर्नुअघि आफैँ जाँच्नुहोस्",
+      ne: "Visa सक्कली हो कि होइन? पैसा तिर्नुअघि आफैँ जाँच्नुहोस्",
       en: "Is the visa real? Check it yourself before you pay",
     },
   },
@@ -56,7 +56,7 @@ export const NOTICE_SLIDES: NoticeSlide[] = [
     page: "embassy",
     image: "/images/notices/dutawas.webp",
     alt: {
-      ne: "आफू काम गरिरहेको देशको नेपाली दूतावासको सम्पर्क नम्बर र जानकारी",
+      ne: "आफू काम गरिरहेको देशको नेपाली दूतावासको सम्पर्क Number र जानकारी",
       en: "Contact numbers and details of the Nepali embassy in the country where you work",
     },
   },
@@ -64,7 +64,7 @@ export const NOTICE_SLIDES: NoticeSlide[] = [
     page: "police",
     image: "/images/notices/police.webp",
     alt: {
-      ne: "नेपाल प्रहरी रिपोर्ट (Police Clearance Certificate) सम्बन्धी पूरा विवरण",
+      ne: "नेपाल Police Report (Police Clearance Certificate) सम्बन्धी पूरा विवरण",
       en: "Everything about the Nepal Police Clearance Certificate",
     },
   },
@@ -72,7 +72,7 @@ export const NOTICE_SLIDES: NoticeSlide[] = [
     page: "ticket",
     image: "/images/notices/ticket.webp",
     alt: {
-      ne: "सस्तो हवाई टिकट चाहिएको छ? टिकट आजै बुक गर्नुहोस्",
+      ne: "सस्तो Flight Ticket चाहिएको छ? Ticket आजै Book गर्नुहोस्",
       en: "Need a cheap flight ticket? Book today",
     },
   },
@@ -80,7 +80,7 @@ export const NOTICE_SLIDES: NoticeSlide[] = [
     page: "ssf",
     image: "/images/notices/ssf-kyc.webp",
     alt: {
-      ne: "SSF KYC अपडेट गर्नुभयो? के-कुन फाइदा? KYC र फाइदा हेर्नुहोस्",
+      ne: "SSF KYC Update गर्नुभयो? के-कुन फाइदा? KYC र फाइदा हेर्नुहोस्",
       en: "Updated your SSF KYC? See the KYC steps and benefits",
     },
   },

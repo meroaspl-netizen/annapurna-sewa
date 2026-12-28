@@ -45,7 +45,7 @@ export function SiteMenu({ lang }: { lang: Lang }) {
         onClick={() => setOpen(true)}
         aria-expanded={open}
         aria-controls="site-menu"
-        className="flex h-10 items-center gap-1.5 rounded-full bg-primary-dark px-3 text-sm font-bold text-white shadow-sm hover:bg-primary"
+        className="flex h-10 items-center gap-1.5 rounded-full bg-primary-dark px-3 text-sm font-bold text-white shadow-sm max-[359px]:gap-1 max-[359px]:px-2 max-[359px]:text-xs hover:bg-primary"
       >
         <Menu className="size-5" aria-hidden="true" />
         <span>{t.menuOpen}</span>

@@ -152,7 +152,7 @@ function CardGrid({ countries, wide = false }: { countries: DestinationCountry[]
 function CountryCard({ country }: { country: DestinationCountry }) {
   const { lang, t } = useLang();
   const main = lang === "ne" ? country.ne : country.en;
-  const other = lang === "ne" ? country.en : country.ne;
+  const other = lang === "ne" ? country.en : null;
   const hasEmbassy = Boolean(EMBASSIES[country.code]);
   // Countries without our own embassy entry link straight to the official website of the Nepali
   // embassy or mission that covers them (lib/mission-websites.ts), opened in a new tab.

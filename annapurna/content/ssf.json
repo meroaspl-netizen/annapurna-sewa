@@ -17,7 +17,7 @@
     {
       "question": { "ne": "मेरो पैसा कहाँ जान्छ?", "en": "Where does my money go?" },
       "answer": {
-        "ne": "योगदान दुई भागमा जान्छ:\n• बीमाको भाग (न्यूनतम आधारभूत पारिश्रमिकको ७.४८%): उपचार, दुर्घटना, अशक्तता र परिवारको सुरक्षामा खर्च हुन्छ। यो फिर्ता हुँदैन।\n• तपाईंको आफ्नै खाता (न्यूनतम १३.८५% र थप जम्मा गरेको रकम): यो तपाईंकै नाममा रहने अवकाश बचत र पेन्सन हो।",
+        "ne": "योगदान दुई भागमा जान्छ:\n• बिमाको भाग (न्यूनतम आधारभूत पारिश्रमिकको ७.४८%): उपचार, दुर्घटना, अशक्तता र परिवारको सुरक्षामा खर्च हुन्छ। यो फिर्ता हुँदैन।\n• तपाईंको आफ्नै खाता (न्यूनतम १३.८५% र थप जम्मा गरेको रकम): यो तपाईंकै नाममा रहने अवकाश बचत र Pension हो।",
         "en": "Your contribution goes into two parts:\n• Insurance (7.48% of the minimum basic wage): pays for treatment, accidents, disability and family protection. It is not refunded.\n• Your own account (at least 13.85%, plus anything extra you pay): your retirement savings and pension, kept in your name."
       }
     },
@@ -31,49 +31,49 @@
     {
       "question": { "ne": "दुर्घटना वा अशक्तता भए के पाइन्छ?", "en": "What if I have an accident or become disabled?" },
       "answer": {
-        "ne": "अशक्त भए न्यूनतम आधारभूत पारिश्रमिकको ६०% मासिक पेन्सन पाइन्छ, जुन महँगीअनुसार बढ्दै जान्छ।\n\nसर्त: पछिल्लो १२ महिनामा कम्तीमा ९ महिनाको योगदान तिरेको हुनुपर्छ।",
+        "ne": "अशक्त भए न्यूनतम आधारभूत पारिश्रमिकको ६०% मासिक Pension पाइन्छ, जुन महँगीअनुसार बढ्दै जान्छ।\n\nसर्त: पछिल्लो १२ महिनामा कम्तीमा ९ महिनाको योगदान तिरेको हुनुपर्छ।",
         "en": "If you become disabled, you get a monthly pension of 60% of the minimum basic wage, adjusted for inflation.\n\nCondition: you must have paid at least 9 of the last 12 months."
       }
     },
     {
       "question": { "ne": "मेरो मृत्यु भए परिवारले के पाउँछ?", "en": "What does my family get if I die?" },
       "answer": {
-        "ne": "• काजक्रिया खर्च रु २५,०००\n• श्रीमान्/श्रीमतीलाई जीवनभर ४०% पेन्सन\n• सन्तानलाई २१ वर्षसम्म ४०% शैक्षिक वृत्ति। फरक क्षमता भएका सन्तानलाई उमेरको सीमा लाग्दैन।\n\nसर्त: पछिल्लो १२ महिनामा कम्तीमा ९ महिनाको योगदान तिरेको हुनुपर्छ।",
+        "ne": "• काजक्रिया खर्च रु २५,०००\n• श्रीमान्/श्रीमतीलाई जीवनभर ४०% Pension\n• सन्तानलाई २१ वर्षसम्म ४०% शैक्षिक वृत्ति। फरक क्षमता भएका सन्तानलाई उमेरको सीमा लाग्दैन।\n\nसर्त: पछिल्लो १२ महिनामा कम्तीमा ९ महिनाको योगदान तिरेको हुनुपर्छ।",
         "en": "• Funeral costs of NPR 25,000\n• A lifelong pension of 40% for your spouse\n• An education allowance of 40% for your children until age 21, with no age limit for children with disabilities\n\nCondition: you must have paid at least 9 of the last 12 months."
       }
     },
     {
-      "question": { "ne": "६० वर्षपछि के हुन्छ? पेन्सन कसरी पाइन्छ?", "en": "What happens at 60? How do I get a pension?" },
+      "question": { "ne": "६० वर्षपछि के हुन्छ? Pension कसरी पाइन्छ?", "en": "What happens at 60? How do I get a pension?" },
       "answer": {
-        "ne": "६० वर्ष पुगेपछि तपाईंको खातामा जम्मा भएको रकम र त्यसको प्रतिफलबाट मासिक पेन्सन वा एकमुष्ट रकम पाइन्छ। जति धेरै र जति नियमित जम्मा गर्नुभयो, पेन्सन त्यति नै बढी हुन्छ।",
+        "ne": "६० वर्ष पुगेपछि तपाईंको खातामा जम्मा भएको रकम र त्यसको प्रतिफलबाट मासिक Pension वा एकमुष्ट रकम पाइन्छ। जति धेरै र जति नियमित जम्मा गर्नुभयो, Pension त्यति नै बढी हुन्छ।",
         "en": "At 60, you get a monthly pension or a lump sum from the money in your account plus its returns. The more and the more regularly you pay, the bigger your pension."
       }
     },
     {
       "question": { "ne": "किन नियमित योगदान गर्ने?", "en": "Why should I pay regularly?" },
       "answer": {
-        "ne": "हालैको सरकारी प्रतिवेदन अनुसार विदेश र नेपालमा गरी ३२ लाखभन्दा बढी श्रमिक कोषमा आबद्ध हुनुहुन्छ। तर नियमित योगदान गर्ने धेरै कम हुनुहुन्छ, त्यसैले धेरैले यी सुविधा गुमाइरहनुभएको छ।\n• नियमित नतिरे उपचार, दुर्घटना र परिवारको सुविधा रोकिन सक्छ।\n• जम्मा रकम बढी भए बुढेसकालको पेन्सन पनि बढी हुन्छ।",
+        "ne": "हालैको सरकारी प्रतिवेदन अनुसार विदेश र नेपालमा गरी ३२ लाखभन्दा बढी श्रमिक कोषमा आबद्ध हुनुहुन्छ। तर नियमित योगदान गर्ने धेरै कम हुनुहुन्छ, त्यसैले धेरैले यी सुविधा गुमाइरहनुभएको छ।\n• नियमित नतिरे उपचार, दुर्घटना र परिवारको सुविधा रोकिन सक्छ।\n• जम्मा रकम बढी भए बुढेसकालको Pension पनि बढी हुन्छ।",
         "en": "A recent government report says more than 3.2 million workers, abroad and in Nepal, are enrolled. But very few pay regularly, so many are losing these benefits.\n• If you do not pay regularly, treatment, accident and family benefits can stop.\n• The more you save, the bigger your old-age pension."
       }
     },
     {
       "question": { "ne": "नेपाल फर्किएपछि पैसा निकाल्न मिल्छ?", "en": "Can I withdraw money when I return to Nepal?" },
       "answer": {
-        "ne": "न्यूनतमभन्दा थप जम्मा गरेको रकम नेपाल फर्किनासाथ निकाल्न मिल्छ। बीमाको भाग भने फिर्ता हुँदैन।",
+        "ne": "न्यूनतमभन्दा थप जम्मा गरेको रकम नेपाल फर्किनासाथ निकाल्न मिल्छ। बिमाको भाग भने फिर्ता हुँदैन।",
         "en": "Anything you paid above the minimum can be withdrawn as soon as you return to Nepal. The insurance part is not refunded."
       }
     },
     {
       "question": { "ne": "योगदानमा छुट पाइन्छ?", "en": "Are there any discounts?" },
       "answer": {
-        "ne": "• ६ महिनाभन्दा बढीको रकम एकैपटक अग्रिम तिरे १०% सम्म छुट पाउन सकिन्छ।\n• वार्षिक आम्दानीको कम्तीमा ७०% बैंकबाट नेपाल पठाएको प्रमाण दिए, पेन्सनबाहेकका योजनामा २०% सम्म छुट पाउन सकिन्छ।\n\nदुवै छुट कोषको सञ्चालक समितिको निर्णयमा भर पर्छ।",
+        "ne": "• ६ महिनाभन्दा बढीको रकम एकैपटक अग्रिम तिरे १०% सम्म छुट पाउन सकिन्छ।\n• वार्षिक आम्दानीको कम्तीमा ७०% Bank बाट नेपाल पठाएको प्रमाण दिए, Pension बाहेकका योजनामा २०% सम्म छुट पाउन सकिन्छ।\n\nदुवै छुट कोषको सञ्चालक समितिको निर्णयमा भर पर्छ।",
         "en": "• Paying more than 6 months in advance can earn a discount of up to 10%.\n• Proof that you sent at least 70% of your yearly income home through a bank can earn up to 20% off the non-pension schemes.\n\nBoth depend on a decision by the Fund's board."
       }
     },
     {
       "question": { "ne": "आफैँ कसरी गर्ने? सहयोग कहाँ पाइन्छ?", "en": "How can I do it myself? Where can I get help?" },
       "answer": {
-        "ne": "• कोषको SSF Nepal मोबाइल एपबाट योगदान तिर्न र KYC गर्न मिल्छ।\n• कोषको टोल फ्री नम्बर: १११६\n• विदेशमा हुनुहुन्छ भने कोषको WhatsApp/Viber: ९८५१३५१७५४\n\nआफैँ गर्न गाह्रो भए हामी सहयोग गर्छौँ।",
+        "ne": "• कोषको SSF Nepal Mobile App बाट योगदान तिर्न र KYC गर्न मिल्छ।\n• कोषको Toll Free Number: १११६\n• विदेशमा हुनुहुन्छ भने कोषको WhatsApp/Viber: ९८५१३५१७५४\n\nआफैँ गर्न गाह्रो भए हामी सहयोग गर्छौँ।",
         "en": "• Use the Fund's SSF Nepal mobile app to pay contributions and do your KYC.\n• The Fund's toll-free number: 1116\n• From abroad, the Fund's WhatsApp/Viber: 9851351754\n\nIf it is hard to do yourself, we can help."
       }
     }
@@ -81,19 +81,19 @@
   "kyc": {
     "common": [
       { "ne": "नागरिकता, दुवैतर्फ (वा राष्ट्रिय परिचयपत्र)", "en": "Citizenship certificate, both sides (or National ID card)" },
-      { "ne": "राहदानी", "en": "Passport" },
-      { "ne": "SSF नम्बर (११ अंकको)", "en": "SSF number (11 digits)" },
-      { "ne": "हालसालैको फोटो र चालू मोबाइल नम्बर", "en": "A recent photo and a working mobile number" },
-      { "ne": "आफ्नै नामको बैंक खाताको विवरण", "en": "Details of a bank account in your own name" }
+      { "ne": "Passport", "en": "Passport" },
+      { "ne": "SSF Number (११ अंकको)", "en": "SSF number (11 digits)" },
+      { "ne": "हालसालैको Photo र चालू Mobile Number", "en": "A recent photo and a working mobile number" },
+      { "ne": "आफ्नै नामको Bank खाताको विवरण", "en": "Details of a bank account in your own name" }
     ],
     "married": [
       { "ne": "श्रीमान्/श्रीमतीको नागरिकता", "en": "Spouse's citizenship certificate" },
-      { "ne": "विवाह दर्ता प्रमाणपत्र", "en": "Marriage registration certificate" },
-      { "ne": "सन्तान भए सबैको जन्मदर्ता प्रमाणपत्र", "en": "Birth registration certificates of all children, if any" }
+      { "ne": "विवाह दर्ता Certificate", "en": "Marriage registration certificate" },
+      { "ne": "सन्तान भए सबैको जन्मदर्ता Certificate", "en": "Birth registration certificates of all children, if any" }
     ],
     "unmarried": [
       { "ne": "इच्छाइएको व्यक्ति (nominee), जस्तै बुबा वा आमाको नागरिकता", "en": "Citizenship certificate of your nominee, such as your father or mother" },
-      { "ne": "उहाँसँगको नाता देखिने कागजात", "en": "A document showing your relationship to them" }
+      { "ne": "उहाँसँगको नाता देखिने Document", "en": "A document showing your relationship to them" }
     ]
   }
 }

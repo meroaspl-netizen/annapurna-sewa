@@ -1,11 +1,11 @@
 [
   {
     "question": {
-      "ne": "आवश्यक कागजात के के हुन्?",
+      "ne": "चाहिने Document के के हुन्?",
       "en": "Which documents do I need?"
     },
     "answer": {
-      "ne": "सरकारी प्रणालीमा यी कागजातको फोटो (स्क्यान) राख्नुपर्छ:\n✅ पासपोर्टको फोटो भएको पेज (कम्तीमा ६ महिना म्याद बाँकी हुनुपर्छ)\n✅ भिसा वा भिसा कार्ड (ID) को दुवैतर्फको फोटो\n✅ पुरानो श्रम स्वीकृति\n✅ आगमन (Arrival) र प्रस्थान (Departure) छाप भएको पासपोर्टको पेज\n✅ पासपोर्ट साइजको फोटो\n\nकम्पनी परिवर्तन भएको भए थप:\n✅ नयाँ कम्पनीसँगको सम्झौता पत्र (Agreement / Contract paper)\n\nहामीलाई WhatsApp मा फोटो पठाए पुग्छ। कुनै कागजात छैन भने पनि पहिले सोध्नुहोस्।",
+      "ne": "सरकारी System मा यी Document को Photo (Scan) राख्नुपर्छ:\n✅ Passport को Photo भएको Page (कम्तीमा ६ महिना म्याद बाँकी हुनुपर्छ)\n✅ Visa वा Visa Card (ID) को दुवैतर्फको Photo\n✅ पुरानो श्रम स्वीकृति\n✅ आगमन (Arrival) र प्रस्थान (Departure) छाप भएको Passport को Page\n✅ Passport साइजको Photo\n\nCompany फरक भएको भए थप:\n✅ नयाँ Company सँगको Agreement / Contract Paper\n\nहामीलाई WhatsApp मा Photo पठाए पुग्छ। कुनै Document छैन भने पनि पहिले सोध्नुहोस्।",
       "en": "These documents are scanned into the government system:\n✅ Passport photo page (at least 6 months of validity left)\n✅ Both sides of your visa or visa card (ID)\n✅ Your old labour approval\n✅ Passport pages with the arrival and departure stamps\n✅ A passport-size photo\n\nIf you changed company, also:\n✅ The agreement or contract paper with the new company\n\nPhotos on WhatsApp are enough. If a document is missing, ask us first."
     }
   },
@@ -15,7 +15,7 @@
       "en": "What are the benefits of going with a labour approval?"
     },
     "answer": {
-      "ne": "श्रम स्वीकृति लिएर गएपछि:\n1. सरकारी अभिलेखमा तपाईं वैध श्रमिक हुनुहुन्छ। समस्या परे दूतावास र वैदेशिक रोजगार विभागमा उजुरी र सहयोग माग्न सकिन्छ।\n2. अनिवार्य बीमा हुन्छ। दुर्घटना, अंगभंग वा मृत्यु भए बीमा रकम पाइन्छ।\n3. वैदेशिक रोजगार कल्याणकारी कोषबाट मृत्यु वा अंगभंग भए परिवारलाई आर्थिक सहायता र शव स्वदेश ल्याउन सहयोग पाइन्छ।\n4. सामाजिक सुरक्षा कोषमा योगदान गर्दा उपचार खर्च, दुर्घटना सुरक्षा र ६० वर्षपछि पेन्सन पाइन्छ। थप विवरण SSF पेजमा छ।\n\nश्रम स्वीकृति नलिई गए विमानस्थलमै रोकिन सक्छ, र माथिका कुनै सुविधा पाइँदैन।",
+      "ne": "श्रम स्वीकृति लिएर गएपछि:\n1. सरकारी अभिलेखमा तपाईं वैध श्रमिक हुनुहुन्छ। समस्या परे दूतावास र वैदेशिक रोजगार विभागमा उजुरी र सहयोग माग्न सकिन्छ।\n2. अनिवार्य बिमा हुन्छ। दुर्घटना, अंगभंग वा मृत्यु भए बिमा रकम पाइन्छ।\n3. वैदेशिक रोजगार कल्याणकारी कोषबाट मृत्यु वा अंगभंग भए परिवारलाई आर्थिक सहायता र शव स्वदेश ल्याउन सहयोग पाइन्छ।\n4. सामाजिक सुरक्षा कोषमा योगदान गर्दा उपचार खर्च, दुर्घटना सुरक्षा र ६० वर्षपछि Pension पाइन्छ। थप विवरण SSF Page मा छ।\n\nश्रम स्वीकृति नलिई गए Airport मै रोकिन सक्छ, र माथिका कुनै सुविधा पाइँदैन।",
       "en": "With a labour approval:\n1. You are on record as a legal worker. If something goes wrong, you can complain and ask for help at the embassy and the Department of Foreign Employment.\n2. You have the mandatory insurance, which pays out after an accident, disability or death.\n3. The Foreign Employment Welfare Fund gives the family financial help after a death or disability, and helps bring the body home.\n4. Paying into the Social Security Fund gives treatment costs, accident cover and a pension after 60. See the SSF page for details.\n\nWithout an approval you can be stopped at the airport, and you get none of the above."
     }
   }

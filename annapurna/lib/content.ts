@@ -32,7 +32,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     name: { ne: "सबिता अधिकारी", en: "Sabita Adhikari" },
-    role: { ne: "ग्राहक सम्बन्ध तथा कागजात प्रशोधन", en: "Client Relations & Document Processing" },
+    role: { ne: "ग्राहक सम्बन्ध तथा Document को काम", en: "Client Relations & Document Processing" },
     initials: "SA",
     photo: "/images/team/sabita.webp",
     accent: "teal",
@@ -50,15 +50,15 @@ export const DOCS_RESPONSIBILITY: { title: Localized; points: Localized[] } = {
   title: { ne: "महत्त्वपूर्ण सूचना", en: "Important notice" },
   points: [
     {
-      ne: "WhatsApp मार्फत पठाइएका भिसा, सम्झौता (एग्रिमेन्ट) र अन्य कागजात सही र वैध हुनुपर्छ।",
+      ne: "WhatsApp बाट पठाइएका Visa, Agreement र अन्य Document सही र वैध हुनुपर्छ।",
       en: "The visa, agreement and other documents you send on WhatsApp must be correct and valid.",
     },
     {
-      ne: "गलत विवरण वा नक्कली कागजात पठाइएमा त्यसको सम्पूर्ण जिम्मेवारी पठाउने व्यक्ति स्वयंको हुनेछ।",
+      ne: "गलत विवरण वा नक्कली Document पठाइएमा त्यसको सम्पूर्ण जिम्मेवारी पठाउने व्यक्ति स्वयंको हुनेछ।",
       en: "If wrong details or fake documents are sent, the person who sent them is fully responsible.",
     },
     {
-      ne: "हामी सहजीकरण गर्ने संस्था मात्र हौँ: तपाईंको कागजात अनलाइन आवेदन गरिदिन्छौँ। स्वीकृति सम्बन्धित सरकारी निकायले दिन्छ।",
+      ne: "हामी सहजीकरण गर्ने संस्था मात्र हौँ: तपाईंको Document राखेर Online Application गरिदिन्छौँ। स्वीकृति सम्बन्धित सरकारी निकायले दिन्छ।",
       en: "We only facilitate: we apply online with your documents. The approval is given by the government office concerned.",
     },
   ],
@@ -143,7 +143,7 @@ export const FACILITATION_NOTICE: {
   title: { ne: "📢 महत्त्वपूर्ण सूचना तथा अग्रिम जानकारी", en: "📢 Important notice" },
   points: [
     {
-      ne: "अन्नपूर्ण सेवाले वैदेशिक रोजगारीका लागि श्रम स्वीकृति सहजीकरण सेवा मात्र प्रदान गर्दछ। सेवाग्राहीका आवश्यक कागजातहरू सम्बन्धित निकायमा सोही दिन पठाइन्छ।",
+      ne: "अन्नपूर्ण सेवाले वैदेशिक रोजगारीका लागि श्रम स्वीकृति सहजीकरण सेवा मात्र प्रदान गर्दछ। सेवाग्राहीका आवश्यक Document सम्बन्धित निकायमा सोही दिन पठाइन्छ।",
       en: "Annapurna Sewa only provides a facilitation service for foreign employment labour approval. Your documents are sent to the relevant office the same day.",
     },
     {
@@ -155,7 +155,7 @@ export const FACILITATION_NOTICE: {
       en: "For more information, problems or complaints, please contact the relevant office.",
     },
   ],
-  contactsTitle: { ne: "सम्पर्क नम्बरहरू:", en: "Contact numbers:" },
+  contactsTitle: { ne: "सम्पर्क Number:", en: "Contact numbers:" },
   contacts: [
     { label: { ne: "वैदेशिक रोजगार विभाग", en: "Department of Foreign Employment" }, value: "01-5907659", tel: "015907659" },
     { label: { ne: "विभाग, श्रम स्वीकृति शाखा", en: "Department, labour approval branch" }, value: "9768998473", tel: "9768998473" },

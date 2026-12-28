@@ -35,7 +35,7 @@ const BENEFITS = [
   },
   {
     icon: Phone,
-    ne: "गुनासो र समस्याका लागि नि:शुल्क फोन ११४१",
+    ne: "गुनासो र समस्याका लागि नि:शुल्क Phone ११४१",
     en: "Free helpline 1141 for complaints and problems",
   },
 ] as const;
@@ -46,7 +46,7 @@ const TEXT = {
     en: "Government support you get with a labour approval",
   },
   why: {
-    ne: "यी सुविधा श्रम स्वीकृतिको म्याद बाँकी रहेसम्म मात्र पाइन्छ। म्याद सकिएपछि केही भयो भने परिवारले सहायता नपाउन सक्छ, त्यसैले म्याद सकिनुअघि नै नवीकरण गर्नुहोस्।",
+    ne: "यी सुविधा श्रम स्वीकृतिको म्याद बाँकी रहेसम्म मात्र पाइन्छ। म्याद सकिएपछि केही भयो भने परिवारले सहायता नपाउन सक्छ, त्यसैले म्याद सकिनुअघि नै Renew गर्नुहोस्।",
     en: "These apply only while your labour approval is valid. If something happens after it ends, your family may not get this help, so renew before it expires.",
   },
   source: {

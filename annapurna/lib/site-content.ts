@@ -52,7 +52,7 @@ function feeLines(lang: Lang): string {
   const t = getDictionary(lang);
   return FEE_GROUPS.map(
     (group) =>
-      `• ${group.label[lang]}: ${t.calcSame} ${formatNpr(group.sameCompany)}, ${t.calcChanged} ${formatNpr(group.changedCompany)}`,
+      `• ${group.label[lang]}: ${t.calcSame} ${formatNpr(group.sameCompany, lang)}, ${t.calcChanged} ${formatNpr(group.changedCompany, lang)}`,
   ).join("\n");
 }
 

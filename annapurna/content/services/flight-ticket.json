@@ -1,5 +1,5 @@
 {
-  "title": { "ne": "हवाई टिकट", "en": "Flight Tickets" },
-  "subtitle": { "ne": "टिकट काट्न गाह्रो? हामी बुझाएर नेपाली रुपैयाँमै काटिदिन्छौँ।", "en": "Finding it hard to book? We explain everything and book it in Nepali rupees." },
+  "title": { "ne": "Flight Ticket", "en": "Flight Tickets" },
+  "subtitle": { "ne": "Ticket काट्न गाह्रो? हामी बुझाएर नेपाली रुपैयाँमै काटिदिन्छौँ।", "en": "Finding it hard to book? We explain everything and book it in Nepali rupees." },
   "button": { "ne": "WhatsApp मा भाडा सोध्नुहोस्", "en": "Ask for the fare on WhatsApp" }
 }

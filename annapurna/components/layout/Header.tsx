@@ -8,8 +8,11 @@ import { SiteMenu } from "./SiteMenu";
 import { DateStrip } from "./DateStrip";
 
 /** The brand block is the same Nepali text on both languages (owner, 2026-12-28). */
-const BRAND_NAME = "अन्नपूर्ण सेवा";
-const TAGLINE = "सही सूचना, सत्य तथ्य र विश्वसनीय सेवाको प्रतिबद्धता।";
+const BRAND_NAME = { ne: "अन्नपूर्ण सेवा", en: "Annapurna Sewa" } as const;
+const TAGLINE = {
+  ne: "सही सूचना, सत्य तथ्य र विश्वसनीय सेवाको प्रतिबद्धता।",
+  en: "Correct information, true facts, reliable service.",
+} as const;
 /** Typed out letter by letter below the name; the CSS in globals.css counts its 17 letters. */
 const DOMAIN = "annapurnasewa.com";
 
@@ -30,10 +33,13 @@ export function Header({ lang, page }: { lang: Lang; page: keyof typeof PATHS })
           <Image src="/logo.jpg" alt="" width={48} height={48} priority fetchPriority="high" className="size-11 rounded-full max-[359px]:size-9 sm:size-12" />
           <div className="min-w-0 leading-none">
             <p
-              lang="ne"
-              className="brand-flip whitespace-nowrap text-xl font-extrabold leading-[1.3] max-[359px]:text-lg sm:text-2xl sm:leading-[1.3]"
+              lang={lang}
+              className={cn(
+                "brand-flip whitespace-nowrap font-extrabold leading-[1.3] sm:text-2xl sm:leading-[1.3]",
+                lang === "ne" ? "text-xl max-[359px]:text-lg" : "text-[17px] tracking-tight max-[389px]:text-[13px] max-[359px]:text-xs",
+              )}
             >
-              {BRAND_NAME}
+              {BRAND_NAME[lang]}
             </p>
             <p
               className="type-domain text-xs font-semibold leading-4 text-primary-dark max-[359px]:text-[9px] sm:text-sm sm:leading-[15px]"
@@ -41,8 +47,8 @@ export function Header({ lang, page }: { lang: Lang; page: keyof typeof PATHS })
             >
               <span>{DOMAIN}</span>
             </p>
-            <p lang="ne" className="mt-0.5 hidden whitespace-nowrap text-[11px] font-medium leading-[1.4] text-slate-600 sm:block">
-              {TAGLINE}
+            <p lang={lang} className="mt-0.5 hidden whitespace-nowrap text-[11px] font-medium leading-[1.4] text-slate-600 sm:block">
+              {TAGLINE[lang]}
             </p>
           </div>
         </Link>
@@ -55,7 +61,7 @@ export function Header({ lang, page }: { lang: Lang; page: keyof typeof PATHS })
             {t.noticesTitle}
           </Link>
           <nav
-            aria-label="Language / भाषा"
+            aria-label={lang === "ne" ? "भाषा (Language)" : "Language"}
             className="flex items-center gap-0.5 rounded-full border border-black/10 p-0.5 text-[11px] font-semibold sm:pl-2"
           >
             <Globe className="hidden size-3.5 text-muted sm:block" aria-hidden="true" />
@@ -80,7 +86,7 @@ export function Header({ lang, page }: { lang: Lang; page: keyof typeof PATHS })
         </div>
       </div>
       {/* On phones the tagline needs the full width, so it sits under the name and the menu button. */}
-      <p lang="ne" className="truncate px-3 text-[10.5px] font-medium leading-[18px] text-slate-600 sm:hidden">{TAGLINE}</p>
+      <p lang={lang} className="truncate px-3 text-[10.5px] font-medium leading-[18px] text-slate-600 sm:hidden">{TAGLINE[lang]}</p>
     </header>
     </>
   );

@@ -103,9 +103,9 @@ export function findFeeGroup(months: number): FeeGroup | undefined {
 /** An amount in rupees, in Nepali digits on the Nepali site. */
 export function formatNprFor(value: number, lang: "ne" | "en"): string {
   const digits = value.toLocaleString("en-IN");
-  return lang === "ne" ? `रु ${digits.replace(/\d/g, (d) => "०१२३४५६७८९".charAt(Number(d)))}` : `Rs ${digits}`;
+  return lang === "ne" ? `रु ${digits.replace(/\d/g, (d) => "०१२३४५६७८९".charAt(Number(d)))}` : `NPR ${digits}`;
 }
 
-export function formatNpr(value: number): string {
-  return `रु ${value.toLocaleString("en-IN")}`;
+export function formatNpr(value: number, lang: "ne" | "en" = "ne"): string {
+  return `${lang === "ne" ? "रु" : "NPR"} ${value.toLocaleString("en-IN")}`;
 }

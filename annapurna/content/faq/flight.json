@@ -1,43 +1,43 @@
 [
   {
-    "question": { "ne": "टिकट बुकिङ कसरी गर्ने?", "en": "How do I book a ticket?" },
+    "question": { "ne": "Ticket Booking कसरी गर्ने?", "en": "How do I book a ticket?" },
     "answer": {
-      "ne": "१. माथिको “हवाई टिकट” कार्डमा कहाँबाट, कहाँसम्म, मिति र यात्रु संख्या भर्नुहोस्।\n२. बटन थिचेपछि WhatsApp खुल्छ। त्यहाँ Send थिचेर अनुरोध पठाउनुहोस्।\n३. हामी उपलब्ध उडान, भाडा र हाम्रो सेवा सहजीकरण शुल्क WhatsApp मा पठाउँछौं।\n४. तपाईंले स्वीकृत गरेपछि मात्र टिकट काटिन्छ।",
+      "ne": "१. माथिको “Flight Ticket” Card मा कहाँबाट, कहाँसम्म, मिति र यात्रु संख्या भर्नुहोस्।\n२. Button थिचेपछि WhatsApp खुल्छ। त्यहाँ Send थिचेर Request पठाउनुहोस्।\n३. हामी मिल्ने Flight, भाडा र हाम्रो सेवा सहजीकरण शुल्क WhatsApp मा पठाउँछौं।\n४. तपाईंले हुन्छ भनेपछि मात्र Ticket काटिन्छ।",
       "en": "1. In the “Flight Tickets” card above, fill in where from, where to, the date and the number of passengers.\n2. WhatsApp opens. Press Send there to send your request.\n3. We send you the available flights, the fare and our service facilitation fee on WhatsApp.\n4. The ticket is issued only after you agree."
     }
   },
   {
-    "question": { "ne": "भुक्तानी कसरी गर्ने?", "en": "How do I pay?" },
+    "question": { "ne": "Payment कसरी गर्ने?", "en": "How do I pay?" },
     "answer": {
-      "ne": "यो वेबसाइटमा भुक्तानी लिइँदैन। टिकटको मूल्य र भुक्तानीको तरिका हामी WhatsApp वा फोनमा पक्का गर्छौं।",
+      "ne": "यो Website मा Payment लिइँदैन। Ticket को भाडा र Payment को तरिका हामी WhatsApp वा Phone मा पक्का गर्छौं।",
       "en": "This website does not take payments. We confirm the ticket price and how to pay over WhatsApp or phone."
     }
   },
   {
-    "question": { "ne": "टिकट क्यान्सल र रिफन्ड कसरी हुन्छ?", "en": "How do cancellations and refunds work?" },
+    "question": { "ne": "Ticket Cancel र Refund कसरी हुन्छ?", "en": "How do cancellations and refunds work?" },
     "answer": {
-      "ne": "यो टिकटको प्रकार र एयरलाइन्सको नियमअनुसार फरक हुन्छ। टिकट काट्नुअघि नै हामीलाई सोध्नुहोस्। क्यान्सल गर्नुपरे तुरुन्त WhatsApp वा फोन गर्नुहोस्।",
+      "ne": "यो Ticket को प्रकार र Airline को नियमअनुसार फरक हुन्छ। Ticket काट्नुअघि नै हामीलाई सोध्नुहोस्। Cancel गर्नुपरे तुरुन्त WhatsApp वा Phone गर्नुहोस्।",
       "en": "It depends on the ticket type and the airline’s rules. Ask us before the ticket is issued. If you need to cancel, contact us by WhatsApp or phone right away."
     }
   },
   {
-    "question": { "ne": "बुकिङ कन्फर्म भएको कसरी थाहा पाउने?", "en": "How do I know my booking is confirmed?" },
+    "question": { "ne": "Booking Confirm भएको कसरी थाहा पाउने?", "en": "How do I know my booking is confirmed?" },
     "answer": {
-      "ne": "वेबसाइटबाट अनुरोध पठाउँदैमा टिकट कन्फर्म हुँदैन। टिकट काटिएपछि हामीसँग टिकटको विवरण (PNR नम्बरसहित) लिनुहोस् र एयरलाइन्सको वेबसाइटमा जाँच्नुहोस्।",
+      "ne": "Website बाट Request पठाउँदैमा Ticket Confirm हुँदैन। Ticket काटिएपछि हामीसँग Ticket को विवरण (PNR Number सहित) लिनुहोस् र Airline को Website मा जाँच्नुहोस्।",
       "en": "Sending a request from this website does not confirm a ticket. Once it is issued, get the ticket details from us, including the PNR number, and check them on the airline’s website."
     }
   },
   {
-    "question": { "ne": "फ्लाइटको समय वा गेट परिवर्तन भए के गर्ने?", "en": "What if the flight time or gate changes?" },
+    "question": { "ne": "Flight को समय वा Gate बदलिए के गर्ने?", "en": "What if the flight time or gate changes?" },
     "answer": {
-      "ne": "यात्राअघि एयरलाइन्सको वेबसाइट वा विमानस्थलको स्क्रिनमा समय र गेट हेर्नुहोस्। सहयोग चाहिए हामीलाई WhatsApp वा फोन गर्नुहोस्।",
+      "ne": "यात्राअघि Airline को Website वा Airport को Screen मा समय र Gate हेर्नुहोस्। सहयोग चाहिए हामीलाई WhatsApp वा Phone गर्नुहोस्।",
       "en": "Check the time and gate on the airline’s website or the airport screens before you travel. Contact us by WhatsApp or phone if you need help."
     }
   },
   {
-    "question": { "ne": "सस्तो टिकट पाउने सुझाव के छन्?", "en": "Any tips for finding a cheaper ticket?" },
+    "question": { "ne": "सस्तो Ticket पाउने सुझाव के छन्?", "en": "Any tips for finding a cheaper ticket?" },
     "answer": {
-      "ne": "अग्रिम बुकिङ गर्नुहोस्, मिति अलि अघि–पछि गर्न मिल्ने राख्नुहोस्, र चलिरहेका अफरबारे हामीलाई सोध्नुहोस्।",
+      "ne": "पहिल्यै Booking गर्नुहोस्, मिति अलि अघि–पछि गर्न मिल्ने राख्नुहोस्, र चलिरहेका Offer बारे हामीलाई सोध्नुहोस्।",
       "en": "Book early, keep your dates flexible, and ask us about current offers."
     }
   }

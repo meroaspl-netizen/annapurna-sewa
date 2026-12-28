@@ -5,15 +5,15 @@ const CARDS = [
   {
     href: (lang: Lang) => `${PATHS.shram[lang]}#shulka`,
     icon: "📄",
-    title: { ne: "श्रम स्वीकृति शुल्क क्याल्कुलेटर", en: "Labour approval fee calculator" },
-    text: { ne: "श्रम स्वीकृति तथा नवीकरणसम्बन्धी शुल्क गणना गर्नुहोस्।", en: "Work out labour approval and renewal fees." },
+    title: { ne: "श्रम स्वीकृति शुल्क Calculator", en: "Labour approval fee calculator" },
+    text: { ne: "श्रम स्वीकृति र Renew को शुल्क कति लाग्छ, हेर्नुहोस्।", en: "Work out labour approval and renewal fees." },
     tone: "border-blue-200 bg-blue-50/80 hover:border-blue-400",
   },
   {
     href: (lang: Lang) => `${PATHS.ssf[lang]}#yogdan`,
     icon: "🛡️",
-    title: { ne: "सामाजिक सुरक्षा कोष क्याल्कुलेटर", en: "Social Security Fund calculator" },
-    text: { ne: "योगदान अवधि, छुट रकम र अन्तिम भुक्तानी रकम गणना गर्नुहोस्।", en: "Work out the period, discount and final amount." },
+    title: { ne: "सामाजिक सुरक्षा कोष Calculator", en: "Social Security Fund calculator" },
+    text: { ne: "कति महिना, कति छुट र जम्मा कति तिर्ने, हेर्नुहोस्।", en: "Work out the period, discount and final amount." },
     tone: "border-emerald-200 bg-emerald-50/80 hover:border-emerald-400",
   },
 ] as const;
@@ -21,7 +21,7 @@ const CARDS = [
 /** Two small cards that open the two separate calculators. */
 export function CalculatorLinks({ lang, className }: { lang: Lang; className?: string }) {
   return (
-    <nav aria-label={lang === "ne" ? "क्याल्कुलेटर" : "Calculators"} className={`mx-auto grid max-w-md grid-cols-2 gap-2 px-3 ${className ?? ""}`}>
+    <nav aria-label={lang === "ne" ? "Calculator" : "Calculators"} className={`mx-auto grid max-w-md grid-cols-2 gap-2 px-3 ${className ?? ""}`}>
       {CARDS.map((card) => (
         <Link
           key={card.icon}

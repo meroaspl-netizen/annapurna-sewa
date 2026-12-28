@@ -8,32 +8,32 @@ import { useLang } from "@/components/ui/LangProvider";
 import { useSendWhatsApp } from "@/components/ui/useSendWhatsApp";
 
 const TEXT = {
-  title: { ne: "सामाजिक सुरक्षा कोष (SSF) योगदान रकम क्याल्कुलेटर", en: "Social Security Fund (SSF) contribution calculator" },
+  title: { ne: "सामाजिक सुरक्षा कोष (SSF) योगदान रकम Calculator", en: "Social Security Fund (SSF) contribution calculator" },
   subtitle: { ne: "वैदेशिक रोजगारीमा रहेका नेपाली श्रमिकका लागि।", en: "For Nepali workers in foreign employment." },
   description: {
     ne: "कति महिनाको योगदान गर्दा कति रकम लाग्छ, कति छुट पाइन्छ र अन्तिममा कति तिर्नुपर्छ, यहीँ हेर्नुहोस्।",
     en: "See how much each period costs, the discount you get and the final amount to pay.",
   },
-  pick: { ne: "योगदान अवधि छान्नुहोस्", en: "Choose the contribution period" },
+  pick: { ne: "कति महिनाको योगदान? छान्नुहोस्", en: "Choose the contribution period" },
   months: { ne: "महिना", en: "months" },
   month: { ne: "महिना", en: "month" },
-  empty: { ne: "👆 अवधि छान्नुहोस्, रकम यहाँ देखिन्छ", en: "👆 Choose a period to see the amounts" },
-  period: { ne: "योगदान अवधि", en: "Contribution period" },
+  empty: { ne: "👆 महिना छान्नुहोस्, रकम यहाँ देखिन्छ", en: "👆 Choose a period to see the amounts" },
+  period: { ne: "कति महिना", en: "Contribution period" },
   total: { ne: "जम्मा योगदान रकम", en: "Total amount" },
-  extra: { ne: "अतिरिक्त रकम", en: "Total extra amount" },
+  extra: { ne: "थप रकम", en: "Total extra amount" },
   discount: { ne: "छुट रकम", en: "Discount amount" },
   dues: { ne: "बाँकी रकम", en: "Dues amount" },
   penalty: { ne: "जरिवाना", en: "Current penalty" },
   net: { ne: "अन्तिम तिर्नुपर्ने रकम", en: "Net pay" },
   reset: { ne: "फेरि गर्नुहोस्", en: "Reset" },
-  whatsapp: { ne: "WhatsApp सहयोग", en: "WhatsApp help" },
-  official: { ne: "SSF आधिकारिक साइट", en: "Official SSF site" },
+  whatsapp: { ne: "WhatsApp Support", en: "WhatsApp help" },
+  official: { ne: "SSF Official Website", en: "Official SSF site" },
   message: {
     ne: "नमस्ते अन्नपूर्ण सेवा, मलाई सामाजिक सुरक्षा कोष (SSF) मा योगदान गर्न सहयोग चाहियो।",
     en: "Hello Annapurna Sewa, I need help paying my Social Security Fund (SSF) contribution.",
   },
   notice: {
-    ne: "महत्त्वपूर्ण जानकारी: सामाजिक सुरक्षा कोषको प्रचलित व्यवस्थाअनुसार ७ महिना वा सोभन्दा बढी अवधिको अग्रिम योगदान गर्दा तोकिएको नियमअनुसार छुट सुविधा उपलब्ध हुन्छ। ६ महिनासम्मको योगदानमा उक्त अग्रिम भुक्तानी छुट लागू हुँदैन। छुट रकम तथा अन्तिम भुक्तानी रकम योगदान अवधि र सरकारी Collection विवरणअनुसार देखाइएको छ।",
+    ne: "ध्यान दिनुहोस्: सामाजिक सुरक्षा कोषको अहिलेको नियमअनुसार ७ महिना वा त्योभन्दा बढीको योगदान पहिल्यै (Advance) तिर्दा छुट पाइन्छ। ६ महिनासम्मको योगदानमा यो छुट पाइँदैन। यहाँको छुट र तिर्नुपर्ने रकम कति महिना तिर्ने भन्ने र सरकारी Collection विवरणअनुसार देखाइएको हो।",
     en: "Important: under the SSF's current rules, paying 7 months or more in advance earns the set discount. Payments of up to 6 months get no advance discount. The discount and final amounts follow the period and the government Collection details.",
   },
 } as const;
@@ -81,7 +81,7 @@ export function SsfContributionCalculator({ className }: { className?: string })
       className={cn("mx-auto w-full max-w-md scroll-mt-32 px-3", className)}
     >
       <div className="@container flex h-full flex-col rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5 lg:p-4">
-        <p className="text-center text-[11px] font-bold tracking-wide text-emerald-700">अन्नपूर्ण सेवा</p>
+        <p className="text-center text-[11px] font-bold tracking-wide text-emerald-700">{lang === "ne" ? "अन्नपूर्ण सेवा" : "Annapurna Sewa"}</p>
         <h2 id="ssf-calc-title" className="text-center text-base font-extrabold leading-snug text-primary-dark sm:text-lg">
           {TEXT.title[lang]}
         </h2>

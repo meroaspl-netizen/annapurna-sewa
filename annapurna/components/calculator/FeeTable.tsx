@@ -33,10 +33,10 @@ export function FeeTable({ lang }: { lang: Lang }) {
                   {group.label[lang]}
                 </th>
                 <td className="px-2 py-3 text-right font-bold whitespace-nowrap text-dark">
-                  {formatNpr(group.sameCompany)}
+                  {formatNpr(group.sameCompany, lang)}
                 </td>
                 <td className="py-3 pl-2 text-right font-bold whitespace-nowrap text-dark">
-                  {formatNpr(group.changedCompany)}
+                  {formatNpr(group.changedCompany, lang)}
                 </td>
               </tr>
             ))}
@@ -71,9 +71,9 @@ export function FeeTable({ lang }: { lang: Lang }) {
                   <th scope="row" className="py-2.5 pr-3 font-medium text-dark">
                     {group.label[lang]}
                   </th>
-                  <td className="px-2 py-2.5 text-right whitespace-nowrap text-dark">{formatNpr(group.insurance)}</td>
+                  <td className="px-2 py-2.5 text-right whitespace-nowrap text-dark">{formatNpr(group.insurance, lang)}</td>
                   <td className="py-2.5 pl-2 text-right font-semibold whitespace-nowrap text-dark">
-                    {formatNpr(governmentTotal(group))}
+                    {formatNpr(governmentTotal(group), lang)}
                   </td>
                 </tr>
               ))}
@@ -92,7 +92,7 @@ export function FeeTable({ lang }: { lang: Lang }) {
               <span className="block text-xs text-dark/65">{fill(t.splitOursParts, OUR_FEE_VALUES)}</span>
             </li>
             <li>
-              <span className="font-semibold text-dark">{t.splitOnline}:</span> {formatNpr(OUR_FEE_VALUES.online)}
+              <span className="font-semibold text-dark">{t.splitOnline}:</span> {formatNpr(OUR_FEE_VALUES.online, lang)}
               <span className="block text-xs text-dark/65">{t.splitOnlineNote}</span>
             </li>
             <li>{t.splitNote}</li>

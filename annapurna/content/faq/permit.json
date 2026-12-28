@@ -1,41 +1,41 @@
 [
   {
     "question": {
-      "ne": "श्रम स्वीकृति नवीकरण कसरी गर्ने?",
+      "ne": "श्रम स्वीकृति Renew कसरी गर्ने?",
       "en": "How do I renew my labour approval (Shram Swikriti)?"
     },
     "answer": {
-      "ne": "आफैँ गर्न सक्नुहुन्छ:\n१. feims.dofe.gov.np मा \"व्यक्तिगत\" (Individual) लगइन गर्नुहोस्, पासपोर्ट नम्बर र पासवर्ड राखेर।\n२. पुनः श्रम स्वीकृति (Re-entry) छानेर कागजात स्क्यान गरी राख्नुहोस्।\n३. रकम ConnectIPS, eSewa वा Khalti बाट तिर्नुहोस्।\n\nदूतावास वा कार्यालय जानु पर्दैन, सबै अनलाइन हुन्छ।\n\nगाह्रो लागे WhatsApp मा कागजातको फोटो पठाउनुहोस्। हामी जाँचेर आवेदन गरिदिन्छौँ र नतिजा आएपछि जानकारी दिन्छौँ।",
+      "ne": "आफैँ गर्न सक्नुहुन्छ:\n१. feims.dofe.gov.np मा \"व्यक्तिगत\" (Individual) Login गर्नुहोस्, Passport Number र Password राखेर।\n२. पुनः श्रम स्वीकृति (Re-entry) छानेर Document Scan गरी राख्नुहोस्।\n३. रकम ConnectIPS, eSewa वा Khalti बाट तिर्नुहोस्।\n\nदूतावास वा कार्यालय जानु पर्दैन, सबै Online हुन्छ।\n\nगाह्रो लागे WhatsApp मा Document को Photo पठाउनुहोस्। हामी जाँचेर Application गरिदिन्छौँ र नतिजा आएपछि जानकारी दिन्छौँ।",
       "en": "You can do it yourself:\n1. Log in at feims.dofe.gov.np with the \"Individual\" login, using your passport number and password.\n2. Choose re-entry and upload scans of your documents.\n3. Pay with ConnectIPS, eSewa or Khalti.\n\nYou don't need to visit the embassy or an office; it is all online.\n\nIf it's hard, send photos of your documents on WhatsApp. We check them, apply for you and tell you when the result comes."
     }
   },
   {
     "question": {
-      "ne": "कति समयमा नवीकरण हुन्छ?",
+      "ne": "कति समयमा Renew हुन्छ?",
       "en": "How long does it take?"
     },
     "answer": {
-      "ne": "• कम्पनी उही भए: सामान्यतया {sameCompany}\n• कम्पनी परिवर्तन वा नयाँ श्रम भए: {changedCompanyOrNew}\n\nयो समय सरकारी अनलाइन प्रणाली नियमित चलेको अवस्थाको हो। नतिजा सरकारी प्रणालीबाट आउने भएकाले प्रणाली डाउन वा ढिलो हुँदा बढी समय लाग्न सक्छ। यो हाम्रो नियन्त्रणमा हुँदैन।",
+      "ne": "• Company उही भए: सामान्यतया {sameCompany}\n• Company फरक वा नयाँ श्रम भए: {changedCompanyOrNew}\n\nयो समय सरकारी Online System नियमित चलेको अवस्थाको हो। नतिजा सरकारी System बाट आउने भएकाले System Down वा ढिलो हुँदा बढी समय लाग्न सक्छ। यो हाम्रो नियन्त्रणमा हुँदैन।",
       "en": "• Same company: usually {sameCompany}\n• Company change or new labour approval: {changedCompanyOrNew}\n\nThese times apply when the government online system is running normally. The result comes from that system, so it can take longer if the system is down or slow. This is outside our control."
     }
   },
   {
     "question": {
-      "ne": "देश परिवर्तन गर्दा नवीकरण हुन्छ?",
+      "ne": "देश परिवर्तन गर्दा Renew हुन्छ?",
       "en": "Can I renew if I change country?"
     },
     "answer": {
-      "ne": "हुँदैन। पुनः श्रम स्वीकृतिमा देश परिवर्तन गर्न पाइँदैन। अर्को देश जाँदै हुनुहुन्छ भने नयाँ श्रम स्वीकृति चाहिन्छ, मेडिकल र ओरिएन्टेसनसहित।\n\nप्रक्रिया र कागजात \"नयाँ श्रम स्वीकृति\" पेजमा छन्।",
+      "ne": "हुँदैन। पुनः श्रम स्वीकृतिमा देश परिवर्तन गर्न पाइँदैन। अर्को देश जाँदै हुनुहुन्छ भने नयाँ श्रम स्वीकृति चाहिन्छ, Medical र Orientation सहित।\n\nप्रक्रिया र Document \"नयाँ श्रम स्वीकृति\" Page मा छन्।",
       "en": "No. A re-entry approval cannot change the country. If you are going to a different country, you need a new labour approval, with the medical and orientation.\n\nThe process and documents are on the \"New labour approval\" page."
     }
   },
   {
     "question": {
-      "ne": "पुलिस रिपोर्टका लागि आवश्यक कागजातहरू के के हुन्?",
+      "ne": "Police Report का लागि चाहिने Document के के हुन्?",
       "en": "Which documents are needed for a police report?"
     },
     "answer": {
-      "ne": "• पासपोर्ट साइज फोटो\n• नागरिकताको अगाडि–पछाडिको फोटो\n• पासपोर्टको फोटो (भएमा)\n• नेपालको सक्रिय मोबाइल नम्बर र इमेल\n• विवाहित भए विवाह दर्ता प्रमाणपत्रको फोटो\n• बुवा–आमाको पूरा नाम\n• स्थायी ठेगाना (गाउँपालिका/नगरपालिका र वडा)\n\nयो काम opcr.nepalpolice.gov.np बाट आफैँ अनलाइन गर्न सकिन्छ। नजाने मात्र \"प्रहरी रिपोर्ट\" पेजबाट हामीलाई कागजात पठाउनुहोस्।",
+      "ne": "• Passport साइज Photo\n• नागरिकताको अगाडि–पछाडिको Photo\n• Passport को Photo (भएमा)\n• नेपालको चालू Mobile Number र Email\n• विवाहित भए विवाह दर्ता Certificate को Photo\n• बुवा–आमाको पूरा नाम\n• स्थायी ठेगाना (गाउँपालिका/नगरपालिका र वडा)\n\nयो काम opcr.nepalpolice.gov.np बाट आफैँ Online गर्न सकिन्छ। नजाने मात्र \"Police Report\" Page बाट हामीलाई Document पठाउनुहोस्।",
       "en": "• Passport-size photo\n• Both sides of your citizenship certificate\n• Photo of your passport (if you have one)\n• An active Nepali mobile number and email\n• If married, the marriage registration certificate\n• Your father's and mother's full names\n• Permanent address (rural or urban municipality and ward)\n\nYou can apply yourself online at opcr.nepalpolice.gov.np. Only if you can't, send us the documents from the \"Police report\" page."
     }
   },
@@ -45,7 +45,7 @@
       "en": "Do I need to visit the office?"
     },
     "answer": {
-      "ne": "पर्दैन। पुनः श्रम स्वीकृति (नवीकरण) अनलाइनबाटै हुन्छ, दूतावास वा कार्यालय जानु पर्दैन।\n\nएउटा अपवाद: पहिलेको श्रम स्वीकृतिमा बायोमेट्रिक (औँठाछाप र आँखा) दर्ता भएको छैन भने अनलाइन नवीकरण हुँदैन। त्यस्तो बेला वैदेशिक रोजगार कार्यालयमा गएर दर्ता गर्नुपर्छ।",
+      "ne": "पर्दैन। पुनः श्रम स्वीकृति (Renew) Online बाटै हुन्छ, दूतावास वा कार्यालय जानु पर्दैन।\n\nएउटा अपवाद: पहिलेको श्रम स्वीकृतिमा बायोमेट्रिक (औँठाछाप र आँखा) दर्ता भएको छैन भने Online Renew हुँदैन। त्यस्तो बेला वैदेशिक रोजगार कार्यालयमा गएर दर्ता गर्नुपर्छ।",
       "en": "No. Re-entry (renewal) is done online, with no need to visit the embassy or an office.\n\nOne exception: if your biometrics (fingerprints and eyes) were not recorded with your earlier labour approval, online renewal is not possible. You then need to register at a Foreign Employment office."
     }
   },
@@ -61,11 +61,11 @@
   },
   {
     "question": {
-      "ne": "नवीकरणको अवस्था कसरी हेर्ने?",
+      "ne": "Renew को Status कसरी हेर्ने?",
       "en": "How do I check the status?"
     },
     "answer": {
-      "ne": "feims.dofe.gov.np मा आफ्नो खाताबाट लगइन गरेर आवेदनको अवस्था हेर्न सकिन्छ।\n\nहामीमार्फत आवेदन गर्नुभएको भए हामी नै WhatsApp मा जानकारी दिन्छौँ। थप जानकारीका लागि श्रम कल सेन्टर ११४१ मा पनि फोन गर्न सकिन्छ।",
+      "ne": "feims.dofe.gov.np मा आफ्नो Account बाट Login गरेर Application Status हेर्न सकिन्छ।\n\nहामीमार्फत Application गर्नुभएको भए हामी नै WhatsApp मा जानकारी दिन्छौँ। थप जानकारीका लागि श्रम Call Center ११४१ मा पनि Phone गर्न सकिन्छ।",
       "en": "Log in to your account at feims.dofe.gov.np to see the status of your application.\n\nIf you applied through us, we tell you on WhatsApp. You can also call the labour call centre on 1141."
     }
   },
@@ -75,7 +75,7 @@
       "en": "How much is refunded if I stop after paying?"
     },
     "answer": {
-      "ne": "रु ४५० काटेर बाँकी रकम फिर्ता हुन्छ। यो परामर्श र सहजीकरणमा दिएको समयको शुल्क हो।\n\nसरकारी प्रणालीमा रकम तिरिसकेको भए त्यो रकम हामीले फिर्ता गर्न सक्दैनौँ। सरकारले फिर्ता दियो भने तपाईंलाई दिन्छौँ।\n\nहाम्रो गल्ती भएमा डकुमेन्टेसन शुल्क पूरै फिर्ता गर्छौँ।",
+      "ne": "रु ४५० काटेर बाँकी रकम फिर्ता हुन्छ। यो परामर्श र सहजीकरणमा दिएको समयको शुल्क हो।\n\nसरकारी System मा रकम तिरिसकेको भए त्यो रकम हामीले फिर्ता गर्न सक्दैनौँ। सरकारले फिर्ता दियो भने तपाईंलाई दिन्छौँ।\n\nहाम्रो गल्ती भएमा Documentation शुल्क पूरै फिर्ता गर्छौँ।",
       "en": "NPR 450 is deducted and the rest is refunded. It covers the time we spend on advice and facilitation.\n\nWe cannot refund money already paid into the government system. If the government returns it, we pass it on to you.\n\nIf the mistake is ours, we refund our full fee."
     }
   }
