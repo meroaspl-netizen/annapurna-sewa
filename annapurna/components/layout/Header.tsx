@@ -7,7 +7,10 @@ import { HEADER_HEIGHT_PX } from "./layoutConstants";
 import { SiteMenu } from "./SiteMenu";
 import { DateStrip } from "./DateStrip";
 
-/** Typed out letter by letter beside the name; the CSS in globals.css counts its 17 letters. */
+/** The brand block is the same Nepali text on both languages (owner, 2026-12-28). */
+const BRAND_NAME = "अन्नपूर्ण सेवा";
+const TAGLINE = "सही सूचना, सत्य तथ्य र विश्वसनीय सेवाको प्रतिबद्धता।";
+/** Typed out letter by letter below the name; the CSS in globals.css counts its 17 letters. */
 const DOMAIN = "annapurnasewa.com";
 
 const LANG_LABELS = { ne: "ने", en: "EN" } as const;
@@ -27,22 +30,19 @@ export function Header({ lang, page }: { lang: Lang; page: keyof typeof PATHS })
           <Image src="/logo.jpg" alt="" width={48} height={48} priority fetchPriority="high" className="size-11 rounded-full max-[359px]:size-9 sm:size-12" />
           <div className="min-w-0 leading-none">
             <p
-              className={cn(
-                "brand-flip whitespace-nowrap font-extrabold leading-[1.3] sm:text-2xl sm:leading-[1.3]",
-                // The English name is longer, so it is set smaller on phones to stay clear of the language switch.
-                lang === "ne" ? "text-xl max-[359px]:text-lg" : "text-[15px] max-[374px]:text-[13px] max-[359px]:text-[10px]",
-              )}
+              lang="ne"
+              className="brand-flip whitespace-nowrap text-xl font-extrabold leading-[1.3] max-[359px]:text-lg sm:text-2xl sm:leading-[1.3]"
             >
-              {t.businessName}
+              {BRAND_NAME}
             </p>
-            <p className="flex flex-col whitespace-nowrap text-[10px] font-semibold leading-[1.2] text-primary-dark max-[359px]:text-[9px] sm:flex-row sm:items-center sm:gap-2 sm:text-xs">
-              <span className="tracking-[0.06em]">{t.headerSubName}</span>
-              <span className="type-domain text-dark/80 sm:text-[13px]" aria-hidden="true">
-                <span>{DOMAIN}</span>
-              </span>
+            <p
+              className="type-domain text-xs my-1 font-semibold leading-4 text-primary-dark max-[359px]:text-[9px] sm:my-0 sm:text-sm sm:leading-[15px]"
+              aria-hidden="true"
+            >
+              <span>{DOMAIN}</span>
             </p>
-            <p className="mt-0.5 hidden whitespace-nowrap text-[11px] font-medium leading-[1.4] text-slate-600 sm:block">
-              {t.headerTagline}
+            <p lang="ne" className="mt-0.5 hidden whitespace-nowrap text-[11px] font-medium leading-[1.4] text-slate-600 sm:block">
+              {TAGLINE}
             </p>
           </div>
         </Link>
@@ -80,7 +80,7 @@ export function Header({ lang, page }: { lang: Lang; page: keyof typeof PATHS })
         </div>
       </div>
       {/* On phones the tagline needs the full width, so it sits under the name and the menu button. */}
-      <p className="truncate px-3 text-[10.5px] font-medium leading-[18px] text-slate-600 sm:hidden">{t.headerTagline}</p>
+      <p lang="ne" className="truncate px-3 text-[10.5px] font-medium leading-[18px] text-slate-600 sm:hidden">{TAGLINE}</p>
     </header>
     </>
   );
