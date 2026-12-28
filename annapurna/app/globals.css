@@ -151,6 +151,9 @@
 }
 .brand-flip {
   width: fit-content;
+  /* The colour is painted only inside the box, so the box must reach above the vowel signs and below the ू. */
+  padding-block: 0.35em 0.15em;
+  margin-block: -0.35em -0.15em;
   color: transparent;
   background: linear-gradient(100deg, var(--color-dark) 0%, #1d4ed8 55%, var(--color-dark) 100%);
   -webkit-background-clip: text;

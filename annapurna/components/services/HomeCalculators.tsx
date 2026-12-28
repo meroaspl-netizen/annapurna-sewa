@@ -18,7 +18,7 @@ export function HomeCalculators({ lang }: { lang: Lang }) {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl pt-4 lg:grid lg:grid-cols-2 lg:gap-5 lg:px-6">
+    <div className="mx-auto max-w-5xl pt-4 min-[1360px]:max-w-6xl lg:grid lg:grid-cols-2 lg:gap-5 lg:px-6">
       <div className="flex flex-col gap-3">
         <QuickFeeBox className="lg:max-w-none lg:px-0" />
         <CalculatorLinks lang={lang} className="lg:hidden" />

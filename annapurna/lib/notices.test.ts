@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getHomeNotice, getNotices, parseNotice, sortImportantFirst, sortNewestFirst, toNoticeView } from "./notices";
+import { getHomeNotice, getNotices, parseNotice, sortNewestFirst, toNoticeView } from "./notices";
 
 const base = {
   date: "2026-01-10",
@@ -31,13 +31,9 @@ describe("notices", () => {
     expect(getHomeNotice(sorted)?.slug).toBe("new");
   });
 
-  it("lists important notices first on the notices page", () => {
-    const sorted = sortImportantFirst([
-      make("new.json", { date: "2026-03-01", showOnHome: false }),
-      make("important.json", { date: "2026-02-01", important: true, showOnHome: false }),
-      make("on-home.json", { important: true }),
-    ]);
-    expect(sorted.map((notice) => notice.slug)).toEqual(["on-home", "important", "new"]);
+  it("gives the notices page the newest notice first, as its intro says", () => {
+    const dates = getNotices().map((notice) => notice.date);
+    expect(dates).toEqual([...dates].sort().reverse());
   });
 
   it("uses the headline and page link when given", () => {

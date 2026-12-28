@@ -259,14 +259,14 @@ const ne = {
   bookOneWay: "एकतर्फी",
   bookRoundTrip: "दुईतर्फी",
   bookNote:
-    "भाडा र सेवा शुल्क टिकट काट्नुअघि नै बताउँछौँ। तपाईंले हुन्छ भनेपछि मात्र टिकट काट्छौँ।",
+    "भाडा र सेवा सहजीकरण शुल्क टिकट काट्नुअघि नै बताउँछौँ। तपाईंले हुन्छ भनेपछि मात्र टिकट काट्छौँ।",
   bookFromError: "कहाँबाट जाने, छान्नुहोस्",
   bookToError: "कहाँसम्म जाने, छान्नुहोस्",
   bookSameError: "जाने र पुग्ने एयरपोर्ट एउटै हुन सक्दैन",
   bookDateError: "आज वा त्यसपछिको मिति छान्नुहोस्",
   bookReturnError: "फर्कने मिति जाने मितिभन्दा अघिको हुन सक्दैन",
   bookMessage: "नमस्कार, मलाई हवाई टिकट काट्नु छ।",
-  bookMessageEnd: "कृपया भाडा र सेवा शुल्क बताइदिनुहोस्।",
+  bookMessageEnd: "कृपया भाडा र सेवा सहजीकरण शुल्क बताइदिनुहोस्।",
   ssfTitle: "सामाजिक सुरक्षा कोष (SSF)",
   ssfAlertTitle: "३२ लाखभन्दा बढी आबद्ध, तर नियमित योगदान गर्ने धेरै कम",
   ssfAlert:
@@ -309,7 +309,7 @@ const ne = {
     "उमेर र कम्पनी छान्नुहोस्। जम्मा शुल्क, लाग्ने समय र चाहिने कागजात तुरुन्तै देखिन्छ।",
   ticketPageTitle: "हवाई टिकट",
   ticketPageIntro:
-    "कहाँबाट कहाँ जाने र कहिले जाने छान्नुहोस्। भाडा र सेवा शुल्क टिकट काट्नुअघि नै बताउँछौँ।",
+    "कहाँबाट कहाँ जाने र कहिले जाने छान्नुहोस्। भाडा र सेवा सहजीकरण शुल्क टिकट काट्नुअघि नै बताउँछौँ।",
   tileNewShramTitle: "पहिलो पटक विदेश जाँदै? नयाँ श्रमको पूरा प्रक्रिया",
   tileNewShramText:
     "देश परिवर्तन गर्ने वा भिजिटबाट फर्केकाका लागि पनि। चाहिने कागजात एकै ठाउँमा।",
@@ -380,8 +380,8 @@ const ne = {
   reminderPrivacy: "तपाईंले राखेको मिति कतै पठाइँदैन, तपाईंकै मोबाइलमा मात्र रहन्छ।",
   tileReminderTitle: "श्रम कहिले सकिन्छ? म्याद सम्झाउने टुल",
   tileReminderText: "मिति राख्नुहोस्, कति दिन बाँकी छ हेर्नुहोस्, मोबाइलमा सम्झना राख्नुहोस्।",
-  shramCheckTitle: "तपाईंको श्रम स्वीकृति भएको छ कि छैन? कति समय म्याद बाँकी छ? तपाईंको सामाजिक सुरक्षा कोष आइडी नम्बर पनि थाहा पाउनुहोस्। यहीँ हेर्नुहोस्",
-  shramCheckIntro: "वैदेशिक रोजगार विभागको आधिकारिक वेबसाइटमा पासपोर्ट नम्बर हालेर आफ्नो पछिल्लो श्रम स्वीकृति आफैँ जाँच्नुहोस्।",
+  shramCheckTitle: "तपाईंको श्रम स्वीकृति भएको छ कि छैन? यहीँ हेर्नुहोस्",
+  shramCheckIntro: "श्रम स्वीकृतिको कति समय म्याद बाँकी छ? तपाईंको सामाजिक सुरक्षा कोष आइडी नम्बर पनि थाहा पाउनुहोस्। वैदेशिक रोजगार विभागको आधिकारिक वेबसाइटमा पासपोर्ट नम्बर हालेर आफ्नो पछिल्लो श्रम स्वीकृति आफैँ जाँच्नुहोस्।",
   shramCheckButton: "सरकारी वेबसाइटमा श्रम जाँच्नुहोस्",
   shramCheckHowTitle: "कसरी जाँच्ने?",
   shramCheckStep1: "माथिको नीलो बटन थिच्नुहोस्। वैदेशिक रोजगार विभागको वेबसाइट खुल्छ।",
@@ -814,14 +814,14 @@ const en: Dictionary = {
   bookOneWay: "One way",
   bookRoundTrip: "Round trip",
   bookNote:
-    "We tell you the fare and our service fee before we issue the ticket. We issue it only after you agree.",
+    "We tell you the fare and our service facilitation fee before we issue the ticket. We issue it only after you agree.",
   bookFromError: "Choose where you fly from",
   bookToError: "Choose where you fly to",
   bookSameError: "The two airports cannot be the same",
   bookDateError: "Choose today or a later date",
   bookReturnError: "The return date cannot be before the departure date",
   bookMessage: "Hello, I want to book a flight ticket.",
-  bookMessageEnd: "Please tell me the fare and your service fee.",
+  bookMessageEnd: "Please tell me the fare and your service facilitation fee.",
   ssfTitle: "Social Security Fund (SSF)",
   ssfAlertTitle: "Over 3.2 million enrolled, but very few pay regularly",
   ssfAlert:
@@ -868,7 +868,7 @@ const en: Dictionary = {
     "Choose your age and company to see the total fee, the time it takes and the documents you need.",
   ticketPageTitle: "Flight tickets",
   ticketPageIntro:
-    "Choose where and when you are flying. We tell you the fare and our service fee before we book.",
+    "Choose where and when you are flying. We tell you the fare and our service facilitation fee before we book.",
   tileNewShramTitle:
     "Going abroad for the first time? The full new labour approval process",
   tileNewShramText:
@@ -941,8 +941,8 @@ const en: Dictionary = {
   reminderPrivacy: "The date you enter is not sent anywhere; it stays on your phone.",
   tileReminderTitle: "When does your permit end? Expiry reminder",
   tileReminderText: "Enter the date, see the days left, save a reminder on your phone.",
-  shramCheckTitle: "Is your labour approval done? How long is left? Find your Social Security Fund ID number too. Check here",
-  shramCheckIntro: "Check your latest labour approval yourself on the Department of Foreign Employment's official website, with your passport number.",
+  shramCheckTitle: "Is your labour approval done? Check here",
+  shramCheckIntro: "How long is left on it? Find your Social Security Fund ID number too. Check your latest labour approval yourself on the Department of Foreign Employment's official website, with your passport number.",
   shramCheckButton: "Check your labour approval on the government website",
   shramCheckHowTitle: "How to check",
   shramCheckStep1: "Tap the blue button above. The Department of Foreign Employment's website opens.",

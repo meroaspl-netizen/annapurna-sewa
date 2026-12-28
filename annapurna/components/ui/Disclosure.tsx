@@ -32,7 +32,7 @@ export function FaqAccordion({ items, groupId, className }: FaqAccordionProps) {
         <AriaDisclosure
           key={`${groupId}-${index}`}
           id={`${groupId}-${index}`}
-          className="overflow-hidden rounded-xl border border-black/10 bg-white/60"
+          className="overflow-hidden rounded-xl border border-black/10 bg-white/95"
         >
           {({ isExpanded }) => (
             <>
@@ -65,8 +65,9 @@ export function FaqAccordion({ items, groupId, className }: FaqAccordionProps) {
                   </svg>
                 </Button>
               </Heading>
-              <DisclosurePanel className="px-4 pb-4 text-sm leading-relaxed whitespace-pre-line text-muted">
-                {item.answer}
+              {/* The padding sits inside the panel, so a closed question has no empty strip below it. */}
+              <DisclosurePanel>
+                <div className="px-4 pb-4 text-sm leading-relaxed whitespace-pre-line text-muted">{item.answer}</div>
               </DisclosurePanel>
             </>
           )}

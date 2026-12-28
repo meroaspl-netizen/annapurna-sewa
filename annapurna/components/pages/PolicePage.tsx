@@ -14,7 +14,7 @@ export function PolicePage({ lang }: { lang: Lang }) {
       intro={t.policePageIntro}
     >
       <ServiceBanner id="police" />
-      <div className="mx-auto max-w-xl px-4 py-8 sm:px-6">
+      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
         <PoliceCard />
       </div>
     </ServicePage>

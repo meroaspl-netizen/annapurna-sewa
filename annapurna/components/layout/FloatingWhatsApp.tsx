@@ -9,15 +9,19 @@ import { useCooldown } from "@/components/ui/useCooldown";
 import { useToast } from "@/components/ui/ToastProvider";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
+/** Information-only pages send people to the government office, not to us, so they have no WhatsApp button. */
+export function isInfoOnlyPage(pathname: string): boolean {
+  const pages = [PATHS.welfare, PATHS.fraud, PATHS.documents, PATHS.nid, PATHS.embassy, PATHS.visa, PATHS.official, PATHS.medical];
+  return pages.some((p) => pathname === p.ne || pathname === p.en);
+}
+
 export function FloatingWhatsApp() {
   const { t } = useLang();
   const attempt = useCooldown();
   const { showToast } = useToast();
   const pathname = usePathname();
 
-  // Information-only pages send people to the government office, not to us.
-  const infoOnly = [PATHS.welfare, PATHS.fraud, PATHS.documents, PATHS.nid, PATHS.embassy, PATHS.visa, PATHS.official, PATHS.medical];
-  if (infoOnly.some((p) => pathname === p.ne || pathname === p.en)) return null;
+  if (isInfoOnlyPage(pathname)) return null;
 
   return (
     <button

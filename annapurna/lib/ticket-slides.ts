@@ -5,7 +5,7 @@ export const TICKET_SLIDES: { src: string; alt: Localized }[] = [
   {
     src: "/images/banners/ticket-1.webp",
     alt: {
-      ne: "हवाई टिकट: कहाँबाट कहाँ जाने र कहिले जाने छान्नुहोस्, भाडा र सेवा शुल्क टिकट काट्नुअघि नै बताउँछौँ",
+      ne: "हवाई टिकट: कहाँबाट कहाँ जाने र कहिले जाने छान्नुहोस्, भाडा र सेवा सहजीकरण शुल्क टिकट काट्नुअघि नै बताउँछौँ",
       en: "Flight tickets: choose where and when you fly; we tell you the fare and fee before the ticket is issued",
     },
   },

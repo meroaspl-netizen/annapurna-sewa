@@ -189,7 +189,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
           </p>
         </section>
       </div>
-      <Team lang={lang} />
+      <Team lang={lang} className="max-w-3xl" />
     </ServicePage>
   );
 }

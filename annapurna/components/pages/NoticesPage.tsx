@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Newspaper } from "lucide-react";
 import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
-import { getNotices, sortImportantFirst, toNoticeView } from "@/lib/notices";
+import { getNotices, toNoticeView } from "@/lib/notices";
 import { WHATSAPP_CHANNEL_URL } from "@/lib/constants";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { Footer } from "@/components/footer/Footer";
@@ -9,17 +9,17 @@ import { Header } from "@/components/layout/Header";
 
 export function NoticesPage({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
-  const notices = sortImportantFirst(getNotices()).map((notice) => toNoticeView(notice, lang));
+  const notices = getNotices().map((notice) => toNoticeView(notice, lang));
 
   return (
     <div className="flex min-h-screen flex-col">
       <Header lang={lang} page="notices" />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:px-6">
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 pt-8 pb-16 sm:px-6">
         <Link
           href={PATHS.home[lang]}
           className="text-sm font-semibold text-primary-dark underline"
         >
-          {t.backHome}
+          ← {t.backHome}
         </Link>
         <h1 className="mt-4 text-2xl font-bold text-dark sm:text-3xl">
           {t.noticesTitle}

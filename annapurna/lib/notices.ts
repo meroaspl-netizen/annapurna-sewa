@@ -83,12 +83,6 @@ export function getNotices(): Notice[] {
   return sortNewestFirst(files.map((name) => parseNotice(name, readFileSync(path.join(NOTICES_DIR, name), "utf8"))));
 }
 
-/** The home page notice first, then other important ones, then the newest. For the notices page. */
-export function sortImportantFirst(notices: Notice[]): Notice[] {
-  const rank = (notice: Notice) => (notice.showOnHome ? 2 : 0) + (notice.important ? 1 : 0);
-  return [...sortNewestFirst(notices)].sort((a, b) => rank(b) - rank(a));
-}
-
 export function getHomeNotice(notices: Notice[]): Notice | undefined {
   return notices.find((notice) => notice.showOnHome);
 }

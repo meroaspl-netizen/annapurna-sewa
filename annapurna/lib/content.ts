@@ -4,11 +4,11 @@ import type { Localized } from "./i18n";
 import { DESTINATIONS } from "./countries";
 
 // Only figures that a visitor can check. Countries: the destinations in the
-// home page slider, so the number follows the list. App downloads: Google Play listing of
-// Baideshik Rojgar. TikTok: followers of TIKTOK_URL. Both seen December 2026.
+// home page slider, so the number follows the list. App downloads: the same
+// figure as the app page (appStat1), from the owner. TikTok: followers of TIKTOK_URL, seen December 2026.
 export const STATS = [
   { icon: "globe-americas", value: DESTINATIONS.length, suffix: "", label: "statCountries" },
-  { icon: "download", value: 1000000, suffix: "+", label: "statAppDownloads" },
+  { icon: "download", value: 1500000, suffix: "+", label: "statAppDownloads" },
   { icon: "award", value: 2, suffix: "+", label: "statYears" },
   { icon: "users", value: 19000, suffix: "+", label: "statTikTok" },
 ] as const;

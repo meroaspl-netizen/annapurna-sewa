@@ -15,7 +15,7 @@ export function NewShramPage({ lang }: { lang: Lang }) {
       title={t.newShramTitle}
       intro={t.newShramPageIntro}
     >
-      <div className="mx-auto max-w-xl px-4 pt-6 sm:px-6">
+      <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-6">
         <Link
           href={PATHS.visa[lang]}
           className="flex items-center gap-3 rounded-2xl border-2 border-emerald-200 bg-emerald-50/90 p-3 font-semibold text-dark shadow-sm hover:border-emerald-400"
@@ -25,7 +25,7 @@ export function NewShramPage({ lang }: { lang: Lang }) {
           <span aria-hidden="true">→</span>
         </Link>
       </div>
-      <div className="mx-auto max-w-xl px-4 py-8 sm:px-6">
+      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
         <NewShramCard />
         <FacilitationNotice lang={lang} className="mt-6" />
       </div>

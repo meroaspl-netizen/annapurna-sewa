@@ -55,7 +55,7 @@ export function PermitReminder() {
   };
 
   return (
-    <div className="mx-auto max-w-xl px-4 py-6 sm:px-6">
+    <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
       <div className="rounded-3xl border border-blue-200 bg-white/90 p-5 shadow-md">
         <div className="flex items-center gap-3">
           <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-700 text-white">

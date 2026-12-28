@@ -1,17 +1,32 @@
 "use client";
 
 import { Button, Dialog, DialogTrigger, Heading, Modal } from "react-aria-components";
+import { usePathname } from "next/navigation";
 import { Calculator, X } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { isInfoOnlyPage } from "@/components/layout/FloatingWhatsApp";
 import { useLang } from "@/components/ui/LangProvider";
 import { QuickFeeBox } from "@/components/services/QuickFeeBox";
 
 export function FeeCalculator() {
   const { t } = useLang();
+  // On phones it shares the bottom bar with WhatsApp, or fills it on pages without that button.
+  const alone = isInfoOnlyPage(usePathname());
   return (
     <DialogTrigger>
-      <Button className="fixed bottom-0 left-0 z-40 flex h-14 w-1/2 items-center justify-center gap-2 bg-primary-dark px-2 text-sm font-semibold text-white outline-none sm:bottom-6 sm:left-6 sm:h-auto sm:w-auto sm:rounded-full sm:px-5 sm:py-3.5 sm:shadow-brand sm:transition-transform sm:hover:scale-105 data-[focus-visible]:ring-2 data-[focus-visible]:ring-primary-dark data-[focus-visible]:ring-offset-2">
-        <Calculator className="size-4" aria-hidden="true" />
-        {t.calcButton}
+      <Button
+        aria-label={t.calcButton}
+        className={cn(
+          "fixed bottom-0 left-0 z-40 flex h-14 items-center justify-center gap-2 bg-primary-dark px-2 text-sm font-semibold text-white outline-none",
+          alone ? "w-full" : "w-1/2",
+          // Tablets: a round button like WhatsApp's. Laptops: a small two-line one that fits beside the page, never over it.
+          "sm:bottom-6 sm:left-4 sm:size-14 sm:rounded-full sm:shadow-brand sm:transition-transform sm:hover:scale-105",
+          "xl:h-auto xl:w-28 xl:flex-col xl:gap-1 xl:rounded-2xl xl:py-2.5 xl:text-xs xl:leading-snug",
+          "data-[focus-visible]:ring-2 data-[focus-visible]:ring-primary-dark data-[focus-visible]:ring-offset-2",
+        )}
+      >
+        <Calculator className="size-4 shrink-0 sm:size-6 xl:size-5" aria-hidden="true" />
+        <span className="sm:hidden xl:inline">{t.calcButton}</span>
       </Button>
       <Modal
         isDismissable

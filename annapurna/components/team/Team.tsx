@@ -1,5 +1,6 @@
 import { TEAM } from "@/lib/content";
 import { getDictionary, type Lang } from "@/lib/i18n";
+import { cn } from "@/lib/cn";
 import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -9,11 +10,11 @@ const ACCENT_CLASSES: Record<string, string> = {
   amber: "bg-accent",
 };
 
-export function Team({ lang }: { lang: Lang }) {
+export function Team({ lang, className }: { lang: Lang; className?: string }) {
   const t = getDictionary(lang);
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+    <section className={cn("mx-auto max-w-5xl px-4 py-16 sm:px-6", className)}>
       <div className="flex items-baseline justify-between border-b border-black/10 pb-4">
         <div>
           <p className="text-xs font-semibold tracking-wide text-muted uppercase">{t.teamLabel}</p>

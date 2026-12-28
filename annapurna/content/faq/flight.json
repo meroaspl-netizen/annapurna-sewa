@@ -2,8 +2,8 @@
   {
     "question": { "ne": "टिकट बुकिङ कसरी गर्ने?", "en": "How do I book a ticket?" },
     "answer": {
-      "ne": "१. माथिको “हवाई टिकट” कार्डमा कहाँबाट, कहाँसम्म, मिति र यात्रु संख्या भर्नुहोस्।\n२. बटन थिचेपछि WhatsApp खुल्छ। त्यहाँ Send थिचेर अनुरोध पठाउनुहोस्।\n३. हामी उपलब्ध उडान, भाडा र हाम्रो सेवा शुल्क WhatsApp मा पठाउँछौं।\n४. तपाईंले स्वीकृत गरेपछि मात्र टिकट काटिन्छ।",
-      "en": "1. In the “Flight Tickets” card above, fill in where from, where to, the date and the number of passengers.\n2. WhatsApp opens. Press Send there to send your request.\n3. We send you the available flights, the fare and our service fee on WhatsApp.\n4. The ticket is issued only after you agree."
+      "ne": "१. माथिको “हवाई टिकट” कार्डमा कहाँबाट, कहाँसम्म, मिति र यात्रु संख्या भर्नुहोस्।\n२. बटन थिचेपछि WhatsApp खुल्छ। त्यहाँ Send थिचेर अनुरोध पठाउनुहोस्।\n३. हामी उपलब्ध उडान, भाडा र हाम्रो सेवा सहजीकरण शुल्क WhatsApp मा पठाउँछौं।\n४. तपाईंले स्वीकृत गरेपछि मात्र टिकट काटिन्छ।",
+      "en": "1. In the “Flight Tickets” card above, fill in where from, where to, the date and the number of passengers.\n2. WhatsApp opens. Press Send there to send your request.\n3. We send you the available flights, the fare and our service facilitation fee on WhatsApp.\n4. The ticket is issued only after you agree."
     }
   },
   {

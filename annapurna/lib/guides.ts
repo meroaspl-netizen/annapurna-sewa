@@ -274,7 +274,7 @@ export const LICENCE_GUIDE: Guide = {
     points: [
       { ne: "अनलाइन फारम भर्न र मिति लिन सहयोग", en: "Filling in the online form and booking a date" },
       { ne: "चाहिने कागजात मिलाउन सहयोग", en: "Getting the documents ready" },
-      { ne: "सेवा शुल्क काम सुरु गर्नुअघि नै बताइन्छ", en: "We tell you the service fee before we start" },
+      { ne: "सेवा सहजीकरण शुल्क काम सुरु गर्नुअघि नै बताइन्छ", en: "We tell you the service facilitation fee before we start" },
     ],
     message: { ne: "नमस्कार, मलाई ड्राइभिङ लाइसेन्स नवीकरण गर्नु छ।", en: "Hello, I want to renew my driving licence." },
   },
