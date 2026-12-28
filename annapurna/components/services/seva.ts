@@ -10,10 +10,10 @@ export function openSeva(cardId: string, optionId?: string) {
   setHash(sevaHash(cardId, optionId), "push", { sevaDepth: sevaDepth() + 1 });
 }
 
-/** One step back: the same as the phone's Back button. A shared link has nothing behind it, so it goes to the question. */
-export function backSeva(cardId: string) {
+/** One step back: the same as the phone's Back button. A shared link has nothing behind it, so it goes to the question, or to `before`. */
+export function backSeva(cardId: string, before?: string) {
   if (sevaDepth() > 0) window.history.back();
-  else setHash(sevaHash(cardId), "replace");
+  else setHash(sevaHash(cardId, before), "replace");
 }
 
 export function closeSeva() {

@@ -24,7 +24,11 @@ function Loading() {
   return <p className="py-10 text-center text-sm text-dark/70">{t.stepLoading}</p>;
 }
 
-const STEP = { ne: ["१", "२", "३"], en: ["1", "2", "3"] } as const;
+const STEP = { ne: ["१", "२", "३", "४", "५"], en: ["1", "2", "3", "4", "5"] } as const;
+
+/** The step before a province (none) or a district (its province), for a link opened straight from a message. */
+const beforePlace = (optionId?: string, place?: string) =>
+  place ? [optionId, ...place.split("-").slice(0, -1)].join("-") : undefined;
 
 /**
  * The one window for every service: step 2 asks, step 3 answers, both in this same place (owner, 2026-12-28).
@@ -37,8 +41,11 @@ export function ServiceWorkspace({ notices }: { notices: NoticeView[] }) {
   const pathname = usePathname();
   const target = parseSevaHash(useHash());
   const body = useRef<HTMLDivElement>(null);
-  const step = target?.optionId ? 3 : 2;
-  const key = target ? `${target.card.id}/${target.optionId ?? ""}` : "";
+  const place = target?.place;
+  // The medical and orientation lists go on: 4 is the district, 5 the institutions (owner, 2026-12-28).
+  const step = place ? (place === "0" || place.includes("-") ? 5 : 4) : target?.optionId ? 3 : 2;
+  const total = target?.card.id === "medical" && target.optionId !== "3" ? 5 : 3;
+  const key = target ? `${target.card.id}/${target.optionId ?? ""}/${place ?? ""}` : "";
 
   useEffect(() => {
     body.current?.scrollTo(0, 0);
@@ -72,10 +79,10 @@ export function ServiceWorkspace({ notices }: { notices: NoticeView[] }) {
           <>
             <div className="flex items-center gap-2 border-b border-black/10 px-3 py-2.5 sm:px-4">
               {/* A saved permit date has no question to go back to. */}
-              {((step === 3 && target.card.id !== "shram-myad") || sevaDepth() > 1) && (
+              {((step >= 3 && target.card.id !== "shram-myad") || sevaDepth() > 1) && (
                 <button
                   type="button"
-                  onClick={() => backSeva(target.card.id)}
+                  onClick={() => backSeva(target.card.id, beforePlace(target.optionId, place))}
                   aria-label={t.stepBack}
                   className="flex size-11 shrink-0 items-center justify-center rounded-full bg-black/5 text-dark hover:bg-black/10"
                 >
@@ -91,11 +98,11 @@ export function ServiceWorkspace({ notices }: { notices: NoticeView[] }) {
                 </Heading>
                 <p className="mt-0.5 flex items-center gap-1.5 text-xs font-semibold text-dark/65" aria-live="polite">
                   <span className="flex gap-1" aria-hidden="true">
-                    {[1, 2, 3].map((n) => (
+                    {Array.from({ length: total }, (_, i) => i + 1).map((n) => (
                       <span key={n} className={cn("h-1.5 w-5 rounded-full", n <= step ? toneOf(target.card.id).bar : "bg-black/10")} />
                     ))}
                   </span>
-                  {fill(t.stepOf, { n: STEP[lang][step - 1]! })}
+                  {fill(t.stepOf, { n: STEP[lang][step - 1]!, total: STEP[lang][total - 1]! })}
                 </p>
               </div>
               <button
@@ -108,7 +115,7 @@ export function ServiceWorkspace({ notices }: { notices: NoticeView[] }) {
               </button>
             </div>
             <div ref={body} onClickCapture={onLink} className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6">
-              <ServiceSteps key={target.card.id} card={target.card} optionId={target.optionId} notices={notices} />
+              <ServiceSteps key={target.card.id} card={target.card} optionId={target.optionId} place={place} notices={notices} />
             </div>
           </>
         )}

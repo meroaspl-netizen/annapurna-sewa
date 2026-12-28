@@ -53,7 +53,7 @@ const reminderStep = (step: "ask" | "result") =>
   setHash(sevaHash("shram-myad", step === "result" ? FORM_RESULT : undefined), "replace", window.history.state as object | null);
 
 /** Step 2 (one question) and step 3 (its answer) of a service. Every answer is a part the site already had. */
-export function ServiceSteps({ card, optionId, notices }: { card: HubCard; optionId?: string; notices: NoticeView[] }) {
+export function ServiceSteps({ card, optionId, place, notices }: { card: HubCard; optionId?: string; place?: string; notices: NoticeView[] }) {
   const { lang, t } = useLang();
   const flow = FLOWS[card.id]!;
   const ask = <h3 className="mb-3 text-lg font-extrabold leading-snug text-dark">{flow.ask[lang]}</h3>;
@@ -84,15 +84,17 @@ export function ServiceSteps({ card, optionId, notices }: { card: HubCard; optio
   if (chosen) {
     return (
       <>
-        <p className="mb-4 flex items-center justify-between gap-3 rounded-xl bg-slate-100 px-3 py-1 text-sm text-dark">
-          <span className="min-w-0">
-            {t.stepChosen}: <b>{chosen.label[lang]}</b>
-          </span>
-          <button type="button" onClick={() => backSeva(card.id)} className="min-h-10 shrink-0 font-semibold text-primary-dark underline">
-            {t.stepChange}
-          </button>
-        </p>
-        <Answer card={card} id={chosen.id} notices={notices} />
+        {!place && (
+          <p className="mb-4 flex items-center justify-between gap-3 rounded-xl bg-slate-100 px-3 py-1 text-sm text-dark">
+            <span className="min-w-0">
+              {t.stepChosen}: <b>{chosen.label[lang]}</b>
+            </span>
+            <button type="button" onClick={() => backSeva(card.id)} className="min-h-10 shrink-0 font-semibold text-primary-dark underline">
+              {t.stepChange}
+            </button>
+          </p>
+        )}
+        <Answer card={card} id={chosen.id} place={place} notices={notices} />
         <FullPage card={card} optionId={chosen.id} />
       </>
     );
@@ -131,7 +133,7 @@ export function ServiceSteps({ card, optionId, notices }: { card: HubCard; optio
   );
 }
 
-function Answer({ card, id, notices }: { card: HubCard; id: string; notices: NoticeView[] }): ReactNode {
+function Answer({ card, id, place, notices }: { card: HubCard; id: string; place?: string; notices: NoticeView[] }): ReactNode {
   const { lang, t } = useLang();
   const section = [Number(id) - 1];
 
@@ -152,8 +154,16 @@ function Answer({ card, id, notices }: { card: HubCard; id: string; notices: Not
     case "medical":
       return (
         <div className="space-y-4">
-          {id !== "3" && <CentreFinder kind={id === "1" ? "medical" : "orientation"} />}
-          <GuideView guide={MEDICAL_GUIDE} only={section} />
+          {id !== "3" && (
+            <CentreFinder
+              key={id}
+              kind={id === "1" ? "medical" : "orientation"}
+              place={place ?? ""}
+              onPlace={(next) => openSeva(card.id, `${id}-${next}`)}
+              onBack={(before) => backSeva(card.id, before ? `${id}-${before}` : id)}
+            />
+          )}
+          {!place && <GuideView guide={MEDICAL_GUIDE} only={section} />}
         </div>
       );
     case "gantabya":

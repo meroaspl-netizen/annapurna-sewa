@@ -225,11 +225,17 @@ export const HUB_CARDS = SERVICE_HUB.flatMap((group) => group.cards);
 /** The part of the address that opens a service at its question, or at one answer: #seva-police, #seva-police-married. */
 export const sevaHash = (cardId: string, optionId?: string) => `#seva-${cardId}${optionId ? `-${optionId}` : ""}`;
 
-export function parseSevaHash(hash: string): { card: HubCard; optionId?: string } | null {
+/** "1-3-Kathmandu": the medical and orientation lists go on to a province (0 = no address listed) and a district. */
+const PLACED = /^([12])-(0|[1-7](?:-[A-Za-z]+)?)$/;
+
+export function parseSevaHash(hash: string): { card: HubCard; optionId?: string; place?: string } | null {
   if (!hash.startsWith("seva-")) return null;
   const rest = hash.slice(5);
   const card = HUB_CARDS.find((c) => rest === c.id || rest.startsWith(`${c.id}-`));
-  return card ? { card, optionId: rest.slice(card.id.length + 1) || undefined } : null;
+  if (!card) return null;
+  const optionId = rest.slice(card.id.length + 1) || undefined;
+  const placed = card.id === "medical" ? optionId?.match(PLACED) : null;
+  return placed ? { card, optionId: placed[1], place: placed[2] } : { card, optionId };
 }
 
 /** The one service whose full page is at this path, so links inside the window stay in the window. */

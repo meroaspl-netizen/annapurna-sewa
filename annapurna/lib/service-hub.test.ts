@@ -33,6 +33,10 @@ describe("the service cards and menu", () => {
       for (const o of FLOWS[card.id]!.options ?? [])
         expect(parseSevaHash(sevaHash(card.id, o.id).slice(1))).toEqual({ card, optionId: o.id });
     }
+    const medical = HUB_CARDS.find((c) => c.id === "medical")!;
+    expect(parseSevaHash("seva-medical-1-3")).toEqual({ card: medical, optionId: "1", place: "3" });
+    expect(parseSevaHash("seva-medical-2-3-Kathmandu")).toEqual({ card: medical, optionId: "2", place: "3-Kathmandu" });
+    expect(parseSevaHash("seva-medical-1-0")).toEqual({ card: medical, optionId: "1", place: "0" });
     expect(parseSevaHash("married")).toBeNull();
     expect(cardForPath("/en/police")?.id).toBe("police");
     expect(cardForPath("/ssf")).toBeUndefined();
