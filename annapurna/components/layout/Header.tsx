@@ -36,7 +36,7 @@ export function Header({ lang, page }: { lang: Lang; page: keyof typeof PATHS })
               {BRAND_NAME}
             </p>
             <p
-              className="type-domain text-xs my-1 font-semibold leading-4 text-primary-dark max-[359px]:text-[9px] sm:my-0 sm:text-sm sm:leading-[15px]"
+              className="type-domain text-xs font-semibold leading-4 text-primary-dark max-[359px]:text-[9px] sm:text-sm sm:leading-[15px]"
               aria-hidden="true"
             >
               <span>{DOMAIN}</span>
