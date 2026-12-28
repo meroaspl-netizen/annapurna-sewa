@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Check } from "lucide-react";
 import { fill } from "@/lib/i18n";
 import { formatNprFor, GOVERNMENT } from "@/lib/fees";
 import { PERMIT_DOCUMENTS, PROCESSING_TIME } from "@/lib/site-content";
@@ -103,27 +104,39 @@ export function QuickFeeBox({ className, detailed = false }: { className?: strin
             {t.quickCompanyLabel}
           </p>
           <div
-            className="mt-1.5 grid grid-cols-2 gap-2"
+            className="mt-1.5 grid gap-2 sm:grid-cols-2"
             role="radiogroup"
             aria-labelledby={detailed ? "quick-company-d" : "quick-company"}
           >
             {(["sameCompany", "changedCompany"] as const).map((option) => (
-              <button
+              <label
                 key={option}
-                type="button"
-                role="radio"
-                aria-checked={company === option}
-                onClick={() => setCompany(option)}
                 className={cn(
-                  "rounded-xl border-2 px-3 py-2.5 text-base font-bold transition-colors",
+                  "flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-base font-bold leading-snug transition-colors",
+                  "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-dark has-[:focus-visible]:ring-offset-2",
                   company === option
-                    ? "border-primary-dark bg-primary-dark text-white"
+                    ? "border-primary-dark bg-blue-50 text-primary-dark"
                     : "border-slate-300 bg-white text-dark/75 hover:bg-black/5",
                 )}
               >
-                {company === option ? "✓ " : ""}
-                {option === "sameCompany" ? t.quickSame : t.quickChanged}
-              </button>
+                <input
+                  type="radio"
+                  name={detailed ? "quick-company-option-d" : "quick-company-option"}
+                  checked={company === option}
+                  onChange={() => setCompany(option)}
+                  className="sr-only"
+                />
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "flex size-6 shrink-0 items-center justify-center rounded-md border-2",
+                    company === option ? "border-primary-dark bg-primary-dark text-white" : "border-slate-400 bg-white",
+                  )}
+                >
+                  {company === option && <Check className="size-4" strokeWidth={3.5} />}
+                </span>
+                {option === "sameCompany" ? t.quickSameOption : t.quickChangedOption}
+              </label>
             ))}
           </div>
         </div>

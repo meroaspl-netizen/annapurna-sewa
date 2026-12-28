@@ -1,15 +1,9 @@
 import Link from "next/link";
 import { CalendarClock, FileSearch } from "lucide-react";
 import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
-import { QuickFeeBox } from "./QuickFeeBox";
-import { CalculatorLinks } from "./CalculatorLinks";
-import { SsfContributionCalculator } from "@/components/ssf/SsfContributionCalculator";
+import { CalculatorCards } from "./CalculatorCards";
 
-/**
- * The home page's calculators.
- * Phone: the labour fee box, then two small cards that open each calculator (as before).
- * Laptop: the labour fee box on the left with two quick links under it, the SSF calculator on the right.
- */
+/** The home page's calculators: two cards that open on a tap. Laptops also get two quick links under them. */
 export function HomeCalculators({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
   const links = [
@@ -18,11 +12,10 @@ export function HomeCalculators({ lang }: { lang: Lang }) {
   ];
 
   return (
-    <div className="mx-auto max-w-5xl pt-4 min-[1360px]:max-w-6xl lg:grid lg:grid-cols-2 lg:gap-5 lg:px-6">
-      <div className="flex flex-col gap-3">
-        <QuickFeeBox className="lg:max-w-none lg:px-0" />
-        <CalculatorLinks lang={lang} className="lg:hidden" />
-        <div className="hidden flex-1 grid-rows-2 gap-3 lg:grid">
+    <div className="pt-4">
+      <CalculatorCards />
+      <div className="hidden px-6 pt-4 lg:block">
+        <div className="mx-auto grid max-w-3xl grid-cols-2 gap-4">
           {links.map(({ href, icon: Icon, title, text }) => (
             <Link
               key={href}
@@ -41,7 +34,6 @@ export function HomeCalculators({ lang }: { lang: Lang }) {
           ))}
         </div>
       </div>
-      <SsfContributionCalculator className="hidden lg:block lg:max-w-none lg:px-0" />
     </div>
   );
 }

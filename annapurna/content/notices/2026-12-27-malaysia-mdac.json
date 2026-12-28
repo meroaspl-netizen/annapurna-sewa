@@ -13,7 +13,7 @@
   "items": {
     "ne": [
       "नयाँ श्रमिक (VDR वा e-Visa मात्र भएको, PLKS जारी नभएको): MDAC पूरै भर्नुपर्छ।",
-      "वैध PLKS भएको, पुरानै Company मा फर्किने श्रमिक: सन् २०२६ डिसेम्बर ३१ सम्म MDAC भर्नु पर्दैन। सन् २०२७ जनवरी १ देखि स्वास्थ्य विवरण (Health Declaration) मात्र भर्नुपर्छ, यात्रा विवरण भर्नु पर्दैन।",
+      "वैध PLKS भएको, पुरानै कम्पनीमा फर्किने श्रमिक: सन् २०२६ डिसेम्बर ३१ सम्म MDAC भर्नु पर्दैन। सन् २०२७ जनवरी १ देखि स्वास्थ्य विवरण (Health Declaration) मात्र भर्नुपर्छ, यात्रा विवरण भर्नु पर्दैन।",
       "मलेसिया पुग्नुअघिको ३ दिनभित्र भर्नुहोस्।",
       "जनवरी १ देखि MyNIISe App (चिप भएको Passport) वा मलेसियाको Immigration विभागको Website मा रहेको NIISe Portal बाट भर्ने व्यवस्था चरण-चरण गरी सुरु हुँदै छ।",
       "यात्रा गर्नुअघि आफ्नो Visa र Work Permit को म्याद अनिवार्य जाँच्नुहोस्।",
@@ -43,7 +43,7 @@
         "value": { "ne": "MDAC पूरै भर्नुपर्छ", "en": "Complete the full MDAC" }
       },
       {
-        "label": { "ne": "वैध PLKS भएको, पुरानै Company मा फर्किने", "en": "Valid PLKS, returning to the same company" },
+        "label": { "ne": "वैध PLKS भएको, पुरानै कम्पनीमा फर्किने", "en": "Valid PLKS, returning to the same company" },
         "value": {
           "ne": "२०२७ जनवरी १ देखि स्वास्थ्य विवरण (Health Declaration) मात्र भर्नुपर्छ (त्यसअघि पुग्नेलाई पर्दैन)",
           "en": "From 1 January 2027, only the Health Declaration (not needed if you arrive earlier)"

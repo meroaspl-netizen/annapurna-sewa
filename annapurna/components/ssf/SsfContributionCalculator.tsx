@@ -14,7 +14,7 @@ const TEXT = {
     ne: "कति महिनाको योगदान गर्दा कति रकम लाग्छ, कति छुट पाइन्छ र अन्तिममा कति तिर्नुपर्छ, यहीँ हेर्नुहोस्।",
     en: "See how much each period costs, the discount you get and the final amount to pay.",
   },
-  pick: { ne: "कति महिनाको योगदान? छान्नुहोस्", en: "Choose the contribution period" },
+  pick: { ne: "कति महिनाको योगदान गर्ने?", en: "Choose the contribution period" },
   months: { ne: "महिना", en: "months" },
   month: { ne: "महिना", en: "month" },
   empty: { ne: "👆 महिना छान्नुहोस्, रकम यहाँ देखिन्छ", en: "👆 Choose a period to see the amounts" },
@@ -88,7 +88,8 @@ export function SsfContributionCalculator({ className }: { className?: string })
         <p className="text-center text-[11px] font-semibold text-dark/70">{TEXT.subtitle[lang]}</p>
         <p className="mt-1 text-center text-[11px] leading-snug text-dark/60">{TEXT.description[lang]}</p>
 
-        <div className="mt-2.5 grid flex-1 gap-2 @md:grid-cols-2 @md:gap-3">
+        <p className="mt-3 text-sm font-bold text-dark">{TEXT.pick[lang]}</p>
+        <div className="mt-1.5 grid flex-1 gap-2 @md:grid-cols-2 @md:gap-3">
         <div role="radiogroup" aria-label={TEXT.pick[lang]} className="grid grid-cols-3 content-start gap-1.5">
           {SSF_CONTRIBUTIONS.map((option) => {
             const active = option.months === months;

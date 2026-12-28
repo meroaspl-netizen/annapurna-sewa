@@ -16,7 +16,7 @@ export const NOTICE_SLIDES: NoticeSlide[] = [
     page: "shram",
     image: "/images/notices/shram.webp",
     alt: {
-      ne: "श्रम Renew गर्ने समय भयो? उमेर र Company छान्नुहोस्, जम्मा शुल्क, लाग्ने समय र Document हेर्नुहोस्",
+      ne: "श्रम Renew गर्ने समय भयो? उमेर र कम्पनी छान्नुहोस्, जम्मा शुल्क, लाग्ने समय र Document हेर्नुहोस्",
       en: "Time to renew your labour approval? Choose your age and company to see the total fee, time and documents",
     },
   },

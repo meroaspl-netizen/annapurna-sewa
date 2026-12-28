@@ -49,7 +49,7 @@ export const BANNERS = {
       { ne: "Document जाँच र कसरी गर्ने भन्ने जानकारी", en: "Document check and step-by-step guidance" },
       { ne: "Online Application (वैदेशिक रोजगार System)", en: "Online application (Foreign Employment system)" },
       { ne: "Reject भएको Application मिलाउन सहयोग", en: "Help when an application is rejected" },
-      { ne: "उही वा नयाँ Company, दुवैका लागि सहयोग", en: "Same company or a new one" },
+      { ne: "उही वा नयाँ कम्पनी, दुवैका लागि सहयोग", en: "Same company or a new one" },
     ],
     button: { ne: "आजै WhatsApp गर्नुहोस्", en: "Message us on WhatsApp" },
     message: { ne: "नमस्कार, मलाई श्रम Renew गर्नु छ।", en: "Hello, I want to renew my labour permit." },

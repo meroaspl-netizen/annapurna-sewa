@@ -15,7 +15,7 @@
       "en": "How long does it take?"
     },
     "answer": {
-      "ne": "• Company उही भए: सामान्यतया {sameCompany}\n• Company फरक वा नयाँ श्रम भए: {changedCompanyOrNew}\n\nयो समय सरकारी Online System नियमित चलेको अवस्थाको हो। नतिजा सरकारी System बाट आउने भएकाले System Down वा ढिलो हुँदा बढी समय लाग्न सक्छ। यो हाम्रो नियन्त्रणमा हुँदैन।",
+      "ne": "• कम्पनी उही भए: सामान्यतया {sameCompany}\n• कम्पनी फरक वा नयाँ श्रम भए: {changedCompanyOrNew}\n\nयो समय सरकारी Online System नियमित चलेको अवस्थाको हो। नतिजा सरकारी System बाट आउने भएकाले System Down वा ढिलो हुँदा बढी समय लाग्न सक्छ। यो हाम्रो नियन्त्रणमा हुँदैन।",
       "en": "• Same company: usually {sameCompany}\n• Company change or new labour approval: {changedCompanyOrNew}\n\nThese times apply when the government online system is running normally. The result comes from that system, so it can take longer if the system is down or slow. This is outside our control."
     }
   },

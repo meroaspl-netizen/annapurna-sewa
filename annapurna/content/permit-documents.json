@@ -6,6 +6,6 @@
   "changedCompany": [
     { "ne": "Passport को Photo", "en": "Photo of your passport" },
     { "ne": "Visa वा Visa Card को दुवैतर्फको Photo", "en": "Photo of both sides of your visa or visa card" },
-    { "ne": "नयाँ Company को Official Agreement Paper", "en": "The new company's official agreement paper" }
+    { "ne": "नयाँ कम्पनीको Official Agreement Paper", "en": "The new company's official agreement paper" }
   ]
 }
