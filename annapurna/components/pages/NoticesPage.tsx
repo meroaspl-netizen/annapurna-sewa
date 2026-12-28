@@ -3,6 +3,7 @@ import { Newspaper } from "lucide-react";
 import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { getNotices, toNoticeView } from "@/lib/notices";
 import { WHATSAPP_CHANNEL_URL } from "@/lib/constants";
+import { NoticeBody } from "@/components/notice/NoticeBody";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/layout/Header";
@@ -71,31 +72,7 @@ export function NoticesPage({ lang }: { lang: Lang }) {
               <h2 className="mt-2 text-lg font-bold text-dark">
                 {notice.title}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-dark/80">
-                {notice.body}
-              </p>
-              {notice.items.length > 0 && (
-                <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-dark/80">
-                  {notice.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              )}
-              {notice.external && (
-                <a
-                  href={notice.external.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-block text-sm font-semibold text-primary-dark underline"
-                >
-                  🌐 {notice.external.label} →
-                </a>
-              )}
-              {notice.href && (
-                <Link href={notice.href} className="mt-3 inline-block text-sm font-semibold text-primary-dark underline">
-                  {t.noticeDetails} →
-                </Link>
-              )}
+              <NoticeBody notice={notice} details={t.noticeDetails} />
             </article>
           ))}
         </div>

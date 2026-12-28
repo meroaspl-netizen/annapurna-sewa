@@ -7,14 +7,14 @@
     "en": "Notice for country change or first-time labour approval"
   },
   "body": {
-    "ne": "देश परिवर्तन वा पहिलो पटक श्रमका लागि पुन: मेडिकल र ओरिएन्टेशन आवश्यक हुन्छ। यी प्रक्रिया पूरा भएपछि डकुमेन्ट अपडेटको काम अघि बढ्छ।",
+    "ne": "देश परिवर्तन वा पहिलो पटक श्रमका लागि पुन: Medical र Orientation आवश्यक हुन्छ। यी प्रक्रिया पूरा भएपछि Document Update को काम अघि बढ्छ।",
     "en": "If you are changing country or applying for labour approval for the first time, you need to complete the medical and orientation again. The document update moves forward after these are done."
   },
   "items": {
     "ne": [
       "थप जानकारी: श्रम कल सेन्टर ११४१ (NTC)",
       "सम्बन्धित घोषणापत्र (Declaration Form) अनिवार्य",
-      "युरोप व्यक्तिगत नयाँ श्रम: कम्पनीको आधिकारिक इमेल आवश्यक",
+      "युरोप व्यक्तिगत नयाँ श्रम: कम्पनीको Official Email आवश्यक",
       "गल्फ देश व्यक्तिगत नयाँ श्रम: Embassy letter आवश्यक"
     ],
     "en": [
@@ -25,7 +25,7 @@
     ]
   },
   "headline": {
-    "ne": "नयाँ श्रम वा देश परिवर्तन: मेडिकल र ओरिएन्टेसन अनिवार्य",
+    "ne": "नयाँ श्रम वा देश परिवर्तन: Medical र Orientation अनिवार्य",
     "en": "New labour approval or change of country: medical and orientation required"
   },
   "link": "newShram"

@@ -6,6 +6,7 @@ import { SERVICES } from "@/lib/site-content";
 import { ServiceCardShell, SEND_BUTTON_CLASS } from "@/components/services/ServiceCardShell";
 import { ChoiceButton } from "@/components/ui/ChoiceButton";
 import { useLang } from "@/components/ui/LangProvider";
+import { useHash } from "@/components/ui/useHash";
 import { useSendWhatsApp } from "@/components/ui/useSendWhatsApp";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { AirportSelect, FIELD_CLASS, placeText, type Place } from "./AirportSelect";
@@ -22,12 +23,15 @@ function today(): string {
 
 type Errors = Partial<Record<"from" | "to" | "travelDate" | "returnDate", string>>;
 
-export function FlightCard() {
+export function FlightCard({ only }: { only?: "one-way" | "return" }) {
   const { lang, t } = useLang();
   const send = useSendWhatsApp();
   const [from, setFrom] = useState<Place>({ id: "KTM", other: "" });
   const [to, setTo] = useState<Place>({ id: "", other: "" });
-  const [isRoundTrip, setIsRoundTrip] = useState(false);
+  const [pickedRoundTrip, setIsRoundTrip] = useState<boolean | null>(null);
+  // The home page card can arrive with the choice already made: /ticket#return.
+  const hash = useHash();
+  const isRoundTrip = only ? only === "return" : (pickedRoundTrip ?? hash === "return");
   const [travelDate, setTravelDate] = useState("");
   const [returnDate, setReturnDate] = useState("");
   const [passengers, setPassengers] = useState("1");
@@ -66,7 +70,12 @@ export function FlightCard() {
   }
 
   return (
-    <ServiceCardShell Icon={Plane} title={service.title[lang]} subtitle={service.subtitle[lang]}>
+    <ServiceCardShell Icon={Plane} title={service.title[lang]} subtitle={service.subtitle[lang]} bare={Boolean(only)}>
+      <span className="relative" aria-hidden="true">
+        {["one-way", "return"].map((id) => (
+          <span key={id} id={id} className="absolute -top-24 scroll-mt-28" />
+        ))}
+      </span>
       <form onSubmit={handleSubmit} onChange={() => setErrors({})} noValidate className="mt-4 flex flex-1 flex-col gap-4">
         <div className="flex items-center gap-2">
           <div className="flex min-w-0 flex-1 flex-col gap-3">
@@ -84,7 +93,7 @@ export function FlightCard() {
           </button>
         </div>
 
-        <fieldset>
+        {!only && <fieldset>
           <legend className="sr-only">{t.bookTrip}</legend>
           <div className="grid grid-cols-2 gap-2">
             <ChoiceButton
@@ -100,7 +109,7 @@ export function FlightCard() {
               onSelect={() => setIsRoundTrip(true)}
             />
           </div>
-        </fieldset>
+        </fieldset>}
 
         <div className="grid grid-cols-2 gap-3">
           <label className="min-w-0 text-sm font-medium text-dark">

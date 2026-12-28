@@ -72,15 +72,20 @@ function GuideLink({ url, label }: { url: string; label: string }) {
 export function GuideView({
   guide,
   afterFirst,
+  only,
 }: {
   guide: Guide;
   afterFirst?: ReactNode;
+  /** In the three-step window: only these sections (from 0), first, without the page margins. */
+  only?: number[];
 }) {
   const { lang, t } = useLang();
   const send = useSendWhatsApp();
 
+  const sections = only ? guide.sections.filter((_, index) => only.includes(index)) : guide.sections;
+
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6">
+    <div className={only ? "flex flex-col gap-4" : "mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6"}>
       <div className="flex gap-3 rounded-2xl border-2 border-red-300 bg-red-50 p-4 text-dark">
         <AlertTriangle
           className="mt-0.5 size-6 shrink-0 text-red-600"
@@ -92,7 +97,7 @@ export function GuideView({
         </div>
       </div>
 
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4">
+      <div className={`rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 ${only ? "order-2" : ""}`}>
         <p className="font-bold text-dark">{guide.contactsTitle[lang]}</p>
         {!guide.help && (
           <p className="mt-1 flex gap-2 text-sm text-dark/80">
@@ -112,7 +117,7 @@ export function GuideView({
         </ul>
       </div>
 
-      {guide.sections.map((section, index) => (
+      {sections.map((section, index) => (
         <Fragment key={section.title.en}>
           <section className="rounded-2xl border border-blue-200 bg-white/90 p-4 shadow-sm">
             <h2 className="font-bold leading-snug text-dark">
@@ -146,7 +151,7 @@ export function GuideView({
       ))}
 
       {guide.help && (
-        <div className="rounded-2xl border-2 border-green-300 bg-green-50 p-4">
+        <div className={`rounded-2xl border-2 border-green-300 bg-green-50 p-4 ${only ? "order-1" : ""}`}>
           <p className="font-bold text-dark">{guide.help.title[lang]}</p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-dark/85">
             {guide.help.points.map((p) => (
@@ -164,7 +169,7 @@ export function GuideView({
         </div>
       )}
 
-      <div className="rounded-xl bg-amber-50 px-4 py-3 text-xs text-amber-900">
+      <div className={`rounded-xl bg-amber-50 px-4 py-3 text-xs text-amber-900 ${only ? "order-3" : ""}`}>
         <p>{fill(t.guideSources, { date: guide.checked })}</p>
         <ul className="mt-1 space-y-0.5">
           {guide.sources.map((url) => (

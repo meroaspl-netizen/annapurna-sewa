@@ -40,7 +40,7 @@ export const BANNERS = {
         },
       },
     ],
-    kicker: { ne: "श्रम नवीकरण (Labour Permit Renewal)", en: "Labour permit renewal" },
+    kicker: { ne: "श्रम Renew (Labour Permit Renewal)", en: "Labour permit renewal" },
     title: { ne: "श्रम Renew गर्ने समय भयो?", en: "Time to renew your labour permit?" },
     subtitle: { ne: "सहजीकरण सेवा, शुल्क पहिल्यै प्रस्ट", en: "Help with the process, fees made clear first" },
     pointsTitle: { ne: "हामीले गर्ने सेवाहरू", en: "What we do" },
@@ -57,9 +57,9 @@ export const BANNERS = {
   police: {
     image: "/images/banners/police.webp",
     kicker: { ne: "MOFA प्रमाणीकरणसहित", en: "With MOFA attestation" },
-    title: { ne: "नेपाल प्रहरी क्लियरेन्स रिपोर्ट", en: "Nepal Police Clearance Report" },
+    title: { ne: "नेपाल प्रहरी क्लियरेन्स Report", en: "Nepal Police Clearance Report" },
     subtitle: {
-      ne: "नेपाल प्रहरीबाट जारी हुने प्रमाणपत्र, जसले तपाईंको आपराधिक अभिलेख नभएको पुष्टि गर्छ।",
+      ne: "नेपाल प्रहरीबाट जारी हुने Certificate, जसले तपाईंको आपराधिक अभिलेख नभएको पुष्टि गर्छ।",
       en: "A certificate from Nepal Police confirming you have no criminal record.",
     },
     pointsTitle: { ne: "कहाँ-कहाँ चाहिन्छ?", en: "Where is it needed?" },
@@ -69,8 +69,8 @@ export const BANNERS = {
       { ne: "स्थायी बसोबास (Permanent Residence)", en: "Permanent residence" },
       { ne: "अन्य कानुनी तथा सरकारी प्रयोजन", en: "Other legal and official purposes" },
     ],
-    button: { ne: "आजै आवेदन गर्न WhatsApp गर्नुहोस्", en: "Apply today on WhatsApp" },
-    message: { ne: "नमस्कार, मलाई प्रहरी रिपोर्ट (MOFA सहित) बनाउनु छ।", en: "Hello, I need a police report with MOFA attestation." },
+    button: { ne: "आजै Application गर्न WhatsApp गर्नुहोस्", en: "Apply today on WhatsApp" },
+    message: { ne: "नमस्कार, मलाई Police Report (MOFA सहित) बनाउनु छ।", en: "Hello, I need a police report with MOFA attestation." },
   },
   ssf: {
     image: "/images/banners/ssf.webp",

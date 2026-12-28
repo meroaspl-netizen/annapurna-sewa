@@ -6,6 +6,8 @@ interface ServiceCardShellProps {
   title: string;
   subtitle: string;
   children: ReactNode;
+  /** Inside the three-step window, which already shows the service name. */
+  bare?: boolean;
 }
 
 export function ServiceCardShell({
@@ -13,7 +15,9 @@ export function ServiceCardShell({
   title,
   subtitle,
   children,
+  bare = false,
 }: ServiceCardShellProps) {
+  if (bare) return <div className="flex flex-col">{children}</div>;
   return (
     <div className="flex h-full flex-col rounded-2xl border border-black/8 bg-white p-5 sm:p-6">
       <h3 className="flex items-center gap-3 text-xl font-bold text-dark">

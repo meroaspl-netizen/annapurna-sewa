@@ -13,7 +13,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "कतार", en: "Qatar" },
     code: "qa",
     card: {
-      ne: "QID (कतार आइडी कार्ड) को दुवैतर्फको फोटो",
+      ne: "QID (कतार ID Card) को दुवैतर्फको Photo",
       en: "Both sides of your QID (Qatar ID card)",
     },
   },
@@ -21,7 +21,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "साउदी अरब", en: "Saudi Arabia" },
     code: "sa",
     card: {
-      ne: "इकामा (Iqama) को दुवैतर्फको फोटो",
+      ne: "इकामा (Iqama) को दुवैतर्फको Photo",
       en: "Both sides of your Iqama",
     },
   },
@@ -29,7 +29,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "यूएई (UAE)", en: "United Arab Emirates (UAE)" },
     code: "ae",
     card: {
-      ne: "भिसा वा Emirates ID को दुवैतर्फको फोटो",
+      ne: "Visa वा Emirates ID को दुवैतर्फको Photo",
       en: "Your visa, or both sides of your Emirates ID",
     },
   },
@@ -37,7 +37,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "कुवेत", en: "Kuwait" },
     code: "kw",
     card: {
-      ne: "Civil ID कार्डको दुवैतर्फको फोटो",
+      ne: "Civil ID Card को दुवैतर्फको Photo",
       en: "Both sides of your Civil ID card",
     },
   },
@@ -45,7 +45,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "बहराइन", en: "Bahrain" },
     code: "bh",
     card: {
-      ne: "भिसा र CPR कार्डको दुवैतर्फको फोटो",
+      ne: "Visa र CPR Card को दुवैतर्फको Photo",
       en: "Your visa, and both sides of your CPR card",
     },
   },
@@ -53,7 +53,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "ओमान", en: "Oman" },
     code: "om",
     card: {
-      ne: "भिसा वा रेसिडेन्ट कार्ड (Resident Card) को दुवैतर्फको फोटो",
+      ne: "Visa वा Resident Card को दुवैतर्फको Photo",
       en: "Your visa, or both sides of your Resident Card",
     },
   },
@@ -61,7 +61,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "मलेसिया", en: "Malaysia" },
     code: "my",
     card: {
-      ne: "पासपोर्टमा टाँसिएको भिसा स्टिकर (PLKS) को फोटो",
+      ne: "Passport मा टाँसिएको Visa Sticker (PLKS) को Photo",
       en: "The visa sticker (PLKS) in your passport",
     },
   },
@@ -69,7 +69,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "जापान", en: "Japan" },
     code: "jp",
     card: {
-      ne: "रेसिडेन्स कार्ड (Zairyu Card) को दुवैतर्फको फोटो",
+      ne: "Residence Card (Zairyu Card) को दुवैतर्फको Photo",
       en: "Both sides of your Residence Card (Zairyu card)",
     },
   },
@@ -77,7 +77,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "दक्षिण कोरिया", en: "South Korea" },
     code: "kr",
     card: {
-      ne: "ARC (Alien Registration Card) को दुवैतर्फको फोटो",
+      ne: "ARC (Alien Registration Card) को दुवैतर्फको Photo",
       en: "Both sides of your ARC (Alien Registration Card)",
     },
   },
@@ -85,7 +85,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "इजरायल", en: "Israel" },
     code: "il",
     card: {
-      ne: "पासपोर्टमा भएको वर्क भिसा (B/1) को फोटो",
+      ne: "Passport मा भएको Work Visa (B/1) को Photo",
       en: "The work visa (B/1) in your passport",
     },
   },
@@ -93,7 +93,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "माल्दिभ्स", en: "Maldives" },
     code: "mv",
     card: {
-      ne: "वर्क भिसा वा वर्क परमिट कार्डको फोटो",
+      ne: "Work Visa वा Work Permit Card को Photo",
       en: "Your work visa or work permit card",
     },
   },
@@ -101,7 +101,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "रोमानिया", en: "Romania" },
     code: "ro",
     card: {
-      ne: "रेसिडेन्स परमिट कार्डको दुवैतर्फको फोटो",
+      ne: "Residence Permit Card को दुवैतर्फको Photo",
       en: "Both sides of your residence permit card",
     },
   },
@@ -109,7 +109,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "साइप्रस", en: "Cyprus" },
     code: "cy",
     card: {
-      ne: "रेसिडेन्स परमिट कार्डको दुवैतर्फको फोटो",
+      ne: "Residence Permit Card को दुवैतर्फको Photo",
       en: "Both sides of your residence permit card",
     },
   },
@@ -117,7 +117,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "पोल्यान्ड", en: "Poland" },
     code: "pl",
     card: {
-      ne: "रेसिडेन्स कार्ड (Karta Pobytu) वा भिसाको फोटो",
+      ne: "Residence Card (Karta Pobytu) वा Visa को Photo",
       en: "Your residence card (Karta Pobytu) or visa",
     },
   },
@@ -125,7 +125,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "पोर्चुगल", en: "Portugal" },
     code: "pt",
     card: {
-      ne: "रेसिडेन्स कार्ड (Título de Residência) को दुवैतर्फको फोटो",
+      ne: "Residence Card (Título de Residência) को दुवैतर्फको Photo",
       en: "Both sides of your residence card (Título de Residência)",
     },
   },
@@ -133,7 +133,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "मरिसस", en: "Mauritius" },
     code: "mu",
     card: {
-      ne: "वर्क परमिट वा अकुपेसन परमिटको फोटो",
+      ne: "Work Permit वा Occupation Permit को Photo",
       en: "Your work permit or occupation permit",
     },
   },
@@ -141,7 +141,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "सेसेल्स", en: "Seychelles" },
     code: "sc",
     card: {
-      ne: "GOP (Gainful Occupation Permit) को फोटो",
+      ne: "GOP (Gainful Occupation Permit) को Photo",
       en: "Your GOP (Gainful Occupation Permit)",
     },
   },
@@ -149,7 +149,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "सर्बिया", en: "Serbia" },
     code: "rs",
     card: {
-      ne: "रेसिडेन्स परमिट (बायोमेट्रिक कार्ड) को दुवैतर्फको फोटो",
+      ne: "Residence Permit (Biometric Card) को दुवैतर्फको Photo",
       en: "Both sides of your residence permit (biometric card)",
     },
   },
@@ -157,7 +157,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "माल्टा", en: "Malta" },
     code: "mt",
     card: {
-      ne: "Single Permit / रेसिडेन्स कार्डको दुवैतर्फको फोटो",
+      ne: "Single Permit / Residence Card को दुवैतर्फको Photo",
       en: "Both sides of your Single Permit / residence card",
     },
   },
@@ -165,7 +165,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "मोल्डोभा", en: "Moldova" },
     code: "md",
     card: {
-      ne: "रेसिडेन्स परमिट कार्डको दुवैतर्फको फोटो",
+      ne: "Residence Permit Card को दुवैतर्फको Photo",
       en: "Both sides of your residence permit card",
     },
   },
@@ -173,7 +173,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "टर्की", en: "Türkiye (Turkey)" },
     code: "tr",
     card: {
-      ne: "वर्क परमिट कार्डको दुवैतर्फको फोटो",
+      ne: "Work Permit Card को दुवैतर्फको Photo",
       en: "Both sides of your work permit card",
     },
   },
@@ -181,7 +181,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "न्यूजिल्याण्ड", en: "New Zealand" },
     code: "nz",
     card: {
-      ne: "eVisa (भिसा पत्र) को फोटो वा PDF",
+      ne: "eVisa (Visa पत्र) को Photo वा PDF",
       en: "Your eVisa letter (photo or PDF)",
     },
   },
@@ -189,7 +189,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "मकाउ (चीन)", en: "Macau (China)" },
     code: "mo",
     card: {
-      ne: "ब्लु कार्ड (Non-resident Worker ID Card) को दुवैतर्फको फोटो",
+      ne: "Blue Card (Non-resident Worker ID Card) को दुवैतर्फको Photo",
       en: "Both sides of your Blue Card (Non-resident Worker ID Card)",
     },
   },
@@ -197,7 +197,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "बुल्गेरिया", en: "Bulgaria" },
     code: "bg",
     card: {
-      ne: "रेसिडेन्स परमिट कार्डको दुवैतर्फको फोटो",
+      ne: "Residence Permit Card को दुवैतर्फको Photo",
       en: "Both sides of your residence permit card",
     },
   },
@@ -205,7 +205,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "रुस", en: "Russia" },
     code: "ru",
     card: {
-      ne: "वर्क भिसा र वर्क परमिट कार्डको फोटो",
+      ne: "Work Visa र Work Permit Card को Photo",
       en: "Your work visa and work permit card",
     },
   },
@@ -213,7 +213,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "क्यानडा", en: "Canada" },
     code: "ca",
     card: {
-      ne: "वर्क परमिट (Work Permit) पत्रको फोटो",
+      ne: "Work Permit पत्रको Photo",
       en: "Your Work Permit document",
     },
   },
@@ -221,7 +221,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "स्लोभाकिया", en: "Slovakia" },
     code: "sk",
     card: {
-      ne: "रेसिडेन्स परमिट कार्डको दुवैतर्फको फोटो",
+      ne: "Residence Permit Card को दुवैतर्फको Photo",
       en: "Both sides of your residence permit card",
     },
   },
@@ -229,7 +229,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "ब्रुनाई दारुस्सलाम", en: "Brunei Darussalam" },
     code: "bn",
     card: {
-      ne: "वर्क भिसा वा रेसिडेन्ट आइडी कार्डको दुवैतर्फको फोटो",
+      ne: "Work Visa वा Resident ID Card को दुवैतर्फको Photo",
       en: "Your work visa, or both sides of your resident ID card",
     },
   },
@@ -237,7 +237,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "जोर्डन", en: "Jordan" },
     code: "jo",
     card: {
-      ne: "वर्क परमिट र रेसिडेन्स कार्ड (Iqama) को फोटो",
+      ne: "Work Permit र Residence Card (Iqama) को Photo",
       en: "Your work permit and residence card (Iqama)",
     },
   },
@@ -245,7 +245,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "स्लोभेनिया", en: "Slovenia" },
     code: "si",
     card: {
-      ne: "रेसिडेन्स परमिट कार्डको दुवैतर्फको फोटो",
+      ne: "Residence Permit Card को दुवैतर्फको Photo",
       en: "Both sides of your residence permit card",
     },
   },
@@ -253,7 +253,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "ग्रीस", en: "Greece" },
     code: "gr",
     card: {
-      ne: "रेसिडेन्स परमिट कार्डको दुवैतर्फको फोटो",
+      ne: "Residence Permit Card को दुवैतर्फको Photo",
       en: "Both sides of your residence permit card",
     },
   },
@@ -261,7 +261,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "बोस्निया र हर्जगोभिना", en: "Bosnia and Herzegovina" },
     code: "ba",
     card: {
-      ne: "रेसिडेन्स परमिट वा वर्क परमिटको फोटो",
+      ne: "Residence Permit वा Work Permit को Photo",
       en: "Your residence permit or work permit",
     },
   },
@@ -269,7 +269,7 @@ export const DESTINATIONS: Destination[] = [
     name: { ne: "पपुवा न्यू गिनी", en: "Papua New Guinea" },
     code: "pg",
     card: {
-      ne: "वर्क परमिट र वर्क भिसाको फोटो",
+      ne: "Work Permit र Work Visa को Photo",
       en: "Your work permit and work visa",
     },
   },

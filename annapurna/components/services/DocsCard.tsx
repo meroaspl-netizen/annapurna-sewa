@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { CheckCircle2, ShieldCheck, type LucideIcon } from "lucide-react";
 import { ChoiceButton } from "@/components/ui/ChoiceButton";
 import { useLang } from "@/components/ui/LangProvider";
+import { useHash } from "@/components/ui/useHash";
 import { useSendWhatsApp } from "@/components/ui/useSendWhatsApp";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { documentLines } from "@/lib/whatsapp";
@@ -27,13 +28,18 @@ interface DocsCardProps<T extends string> {
   button: string;
   /** Small text at the bottom, such as how to do it yourself. */
   footer?: ReactNode;
+  /** The choice was already made in the three-step window: show only its answer. */
+  only?: T;
 }
 
 /** Choose one option, see the documents needed, then send the request on WhatsApp. */
 export function DocsCard<T extends string>(props: DocsCardProps<T>) {
   const { t } = useLang();
   const send = useSendWhatsApp();
-  const [choice, setChoice] = useState<T | null>(null);
+  const [picked, setChoice] = useState<T | null>(null);
+  // A home page card can arrive with the choice already made, e.g. /police#married.
+  const hash = useHash();
+  const choice = props.only ?? picked ?? props.options.find((option) => option.id === hash)?.id ?? null;
   const [showError, setShowError] = useState(false);
   const chosen = props.options.find((option) => option.id === choice);
 
@@ -57,8 +63,12 @@ export function DocsCard<T extends string>(props: DocsCardProps<T>) {
       Icon={props.Icon}
       title={props.title}
       subtitle={props.subtitle}
+      bare={Boolean(props.only)}
     >
-      <fieldset className="mt-4">
+      {!props.only && <fieldset className="relative mt-4">
+        {props.options.map((option) => (
+          <span key={option.id} id={option.id} className="absolute -top-28 scroll-mt-28" aria-hidden="true" />
+        ))}
         <legend className="mb-1.5 text-sm font-medium text-dark">
           {props.legend}
         </legend>
@@ -76,7 +86,7 @@ export function DocsCard<T extends string>(props: DocsCardProps<T>) {
             />
           ))}
         </div>
-      </fieldset>
+      </fieldset>}
 
       <div aria-live="polite" className="my-4 rounded-xl bg-primary/5 p-4">
         {choice ? (

@@ -9,22 +9,24 @@ import { fill } from "@/lib/i18n";
 import { useLang } from "@/components/ui/LangProvider";
 import { ContactCard } from "@/components/guides/GuideView";
 
-export function EmbassyFinder() {
+/** `only`: the country already chosen in the three-step window. */
+export function EmbassyFinder({ only }: { only?: string }) {
   const { lang, t } = useLang();
 
   // A link such as /dutawas#qa opens that country straight away.
   useEffect(() => {
+    if (only) return;
     const code = window.location.hash.slice(1);
     const el = code ? document.getElementById(code) : null;
     if (el instanceof HTMLDetailsElement) {
       el.open = true;
       el.scrollIntoView({ block: "start" });
     }
-  }, []);
+  }, [only]);
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6">
-      <div className="flex gap-3 rounded-2xl border-2 border-red-300 bg-red-50 p-4 text-dark">
+    <div className={only ? "flex flex-col gap-4" : "mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6"}>
+      <div className={`flex gap-3 rounded-2xl border-2 border-red-300 bg-red-50 p-4 text-dark ${only ? "order-1" : ""}`}>
         <AlertTriangle className="mt-0.5 size-6 shrink-0 text-red-600" aria-hidden="true" />
         <div>
           <p className="font-bold text-red-800">{t.embassyAlertTitle}</p>
@@ -33,12 +35,12 @@ export function EmbassyFinder() {
       </div>
 
       <div className="space-y-2">
-        {DESTINATIONS.map((country) => {
+        {DESTINATIONS.filter((country) => !only || country.code === only).map((country) => {
           const entry = EMBASSIES[country.code];
           if (!entry) return null;
           const mission = entry.mission;
           return (
-            <details key={country.code} id={country.code} className="group overflow-hidden rounded-2xl border border-blue-200 bg-white/90 shadow-sm">
+            <details key={country.code} id={only ? undefined : country.code} open={only ? true : undefined} className="group overflow-hidden rounded-2xl border border-blue-200 bg-white/90 shadow-sm">
               <summary className="flex cursor-pointer list-none items-center gap-3 p-3 [&::-webkit-details-marker]:hidden">
                 <Image src={`/flags/${country.code}.svg`} alt="" width={36} height={36} unoptimized className="size-9 shrink-0 rounded-full border border-black/10" />
                 <span className="flex-1 font-bold text-dark">{country.name[lang]}</span>
@@ -80,7 +82,7 @@ export function EmbassyFinder() {
         })}
       </div>
 
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4">
+      <div className={`rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 ${only ? "order-2" : ""}`}>
         <p className="font-bold text-dark">{t.embassyMofaTitle}</p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {MOFA_LINES.map((l) => (
@@ -91,13 +93,13 @@ export function EmbassyFinder() {
         </ul>
       </div>
 
-      <div className="rounded-xl bg-amber-50 px-4 py-3 text-xs text-amber-900">
+      <div className={`rounded-xl bg-amber-50 px-4 py-3 text-xs text-amber-900 ${only ? "order-3" : ""}`}>
         <p>{fill(t.guideSources, { date: EMBASSIES_CHECKED })}</p>
         <p className="mt-1">
           <a href={MOFA_ACCREDITATION} target="_blank" rel="noopener noreferrer" className="break-all font-semibold underline">
             mofa.gov.np
           </a>{" "}
-          · {lang === "ne" ? "हरेक दूतावासको आफ्नै वेबसाइट (माथि)" : "each embassy's own website (above)"}
+          · {lang === "ne" ? "हरेक दूतावासको आफ्नै Website (माथि)" : "each embassy's own website (above)"}
         </p>
       </div>
     </div>

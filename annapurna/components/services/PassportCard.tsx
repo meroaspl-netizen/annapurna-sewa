@@ -10,7 +10,7 @@ import { DocsCard, SelfHelpNote } from "./DocsCard";
 
 export const PASSPORT_SITE = "https://emrtds.nepalpassport.gov.np/";
 
-export function PassportCard() {
+export function PassportCard({ only }: { only?: PassportChoice }) {
   const { lang, t } = useLang();
   const options: { id: PassportChoice; label: string }[] = [
     { id: "new", label: t.passportNew },
@@ -19,6 +19,7 @@ export function PassportCard() {
 
   return (
     <DocsCard
+      only={only}
       name="passportKind"
       Icon={BookUser}
       title={t.passportTitle}

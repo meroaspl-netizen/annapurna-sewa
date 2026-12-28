@@ -7,7 +7,7 @@ import { DocsCard, SelfHelpNote } from "./DocsCard";
 
 export const POLICE_SITE = "https://opcr.nepalpolice.gov.np/";
 
-export function PoliceCard() {
+export function PoliceCard({ only }: { only?: PoliceChoice }) {
   const { lang, t } = useLang();
   const options: { id: PoliceChoice; label: string }[] = [
     { id: "married", label: t.kycMarried },
@@ -16,6 +16,7 @@ export function PoliceCard() {
 
   return (
     <DocsCard
+      only={only}
       name="policeStatus"
       Icon={BadgeCheck}
       title={t.policeTitle}

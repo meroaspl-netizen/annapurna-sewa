@@ -18,15 +18,21 @@ const toLangDigits = (value: number, lang: "ne" | "en") =>
 
 /**
  * A short fee box: type the age, pick the company, see the total at once. Same fees and month rules as before.
- * `detailed` (the calculator pop-up) also lists insurance, welfare fund and SSF, and sends the documents list.
+ * With `step` (the three-step window) the age and company come first and the answer is a step of its own; it also
+ * lists insurance, welfare fund, SSF and the documents, and sends them.
  */
-export function QuickFeeBox({ className, detailed = false }: { className?: string; detailed?: boolean }) {
+export function QuickFeeBox({ className, step, onNext }: { className?: string; step?: "ask" | "result"; onNext?: () => void }) {
+  const detailed = step !== undefined;
   const { lang, t } = useLang();
   const send = useSendWhatsApp();
   const [years, setYears] = useState("");
   const [months, setMonths] = useState("");
   const [company, setCompany] = useState<Company>("sameCompany");
   const age = quickAgeGroup(years, months);
+  // An answer opened without an age (a shared link) asks first.
+  const asking = step !== "result" || age.kind !== "group";
+  const answering = step !== "ask";
+  const [tried, setTried] = useState(false);
 
   const ageText =
     age.kind === "group"
@@ -65,12 +71,13 @@ export function QuickFeeBox({ className, detailed = false }: { className?: strin
       className={cn("mx-auto w-full max-w-lg scroll-mt-32", !detailed && "px-3", className)}
       aria-label={t.quickTitle}
     >
-      <div className={cn(!detailed && "rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5 sm:p-5")}>
+      <div className={cn(step === "result" && !asking && "flex flex-col", !detailed && "rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5 sm:p-5")}>
         {!detailed && (
           <h2 className="text-center text-lg font-extrabold text-primary-dark sm:text-xl">{t.quickTitle}</h2>
         )}
 
-        <div className="mt-3">
+        {asking && <>
+        <div className={cn(!detailed && "mt-3")}>
           <label htmlFor={detailed ? "quick-age-d" : "quick-age"} className={label}>
             {t.quickAgeLabel}
           </label>
@@ -135,14 +142,41 @@ export function QuickFeeBox({ className, detailed = false }: { className?: strin
                 >
                   {company === option && <Check className="size-4" strokeWidth={3.5} />}
                 </span>
-                {option === "sameCompany" ? t.quickSameOption : t.quickChangedOption}
+                <span>
+                  {option === "sameCompany" ? t.quickSameOption : t.quickChangedOption}
+                  {option === "changedCompany" && <span className="block text-xs font-semibold">({t.quickChangedNote})</span>}
+                </span>
               </label>
             ))}
           </div>
         </div>
+        </>}
 
+        {step === "ask" && (
+          <>
+            {tried && age.kind !== "group" && (
+              <p role="alert" className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900">
+                {age.kind === "outside" ? t.quickOutside : t.quickEmpty}
+              </p>
+            )}
+            <button
+              type="button"
+              onClick={() => (age.kind === "group" ? onNext?.() : setTried(true))}
+              className="mt-4 min-h-12 w-full rounded-xl bg-primary-dark px-4 py-3 font-bold text-white"
+            >
+              {t.stepNext}
+            </button>
+          </>
+        )}
+
+        {step === "result" && !asking && (
+          <p className="-order-2 rounded-lg bg-slate-100 px-3 py-2 text-sm font-semibold text-dark">
+            {ageText} · {company === "sameCompany" ? t.quickSameOption : t.quickChangedOption}
+          </p>
+        )}
+        {answering && <>
         {/* How long it takes (owner, 2026-12-26): the chosen company's line stands out. */}
-        <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5">
+        <div className={cn("mt-3 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5")}>
           <p className="text-sm font-bold text-dark">⏱️ {t.quickTimeTitle}</p>
           <ul className="mt-1.5 space-y-1">
             {(
@@ -166,7 +200,7 @@ export function QuickFeeBox({ className, detailed = false }: { className?: strin
           <p className="mt-1.5 text-xs leading-snug text-dark/75">{t.quickTimeNote}</p>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl bg-blue-50 px-2 py-3 sm:px-4" aria-live="polite">
+        <div className={cn("mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-blue-50 px-2 py-3 sm:px-4", step === "result" && !asking && "-order-1 px-4")} aria-live="polite">
           <div className="min-w-0 basis-full">
             {age.kind === "empty" && <p className="text-sm text-dark/70">👆 {t.quickEmpty}</p>}
             {age.kind === "outside" && <p className="text-sm text-dark/80">{t.quickOutside}</p>}
@@ -196,9 +230,22 @@ export function QuickFeeBox({ className, detailed = false }: { className?: strin
           )}
         </div>
         {age.kind === "group" && age.nearBoundary && (
-          <p className="mt-2 rounded-md bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800">
+          <p className="-order-1 mt-2 rounded-md bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800">
             {fill(t.quickBoundary, { years: toLangDigits(age.years, lang) })}
           </p>
+        )}
+        {step === "result" && !asking && (
+          <div className="mt-3 rounded-xl border border-black/10 bg-white p-3">
+            <p className="text-sm font-bold text-dark">{t.permitDocs}</p>
+            <ul className="mt-1.5 space-y-1 text-sm text-dark/85">
+              {PERMIT_DOCUMENTS[company].map((item) => (
+                <li key={item.en} className="flex gap-2">
+                  <Check className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                  {item[lang]}
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
         {detailed && (
           <button
@@ -209,6 +256,7 @@ export function QuickFeeBox({ className, detailed = false }: { className?: strin
             💬 {t.quickSendDocs}
           </button>
         )}
+        </>}
       </div>
     </section>
   );

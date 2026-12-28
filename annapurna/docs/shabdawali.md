@@ -27,6 +27,9 @@
 | रिफन्ड नीति, गोपनीयता नीति | Refund Policy, Privacy Policy |
 | क्याल्कुलेटर, मेनु, च्यानल | Calculator, Menu, Channel |
 | लगइन, पासवर्ड | Login, Password |
+| लाइसेन्स, पोर्टल, हटलाइन | License, Portal, Hotline |
+| बैंक, क्यालेन्डर, फाइल, म्यासेज | Bank, Calendar, File, Message |
+| भिजिट | Visit |
 | सम्झौता पत्र | Agreement Paper |
 | कार्यालय (हाम्रो) | Office |
 

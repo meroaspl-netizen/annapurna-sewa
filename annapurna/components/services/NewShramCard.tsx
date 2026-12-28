@@ -8,7 +8,7 @@ import {
 import { useLang } from "@/components/ui/LangProvider";
 import { DocsCard } from "./DocsCard";
 
-export function NewShramCard() {
+export function NewShramCard({ only }: { only?: NewShramChoice }) {
   const { lang, t } = useLang();
   const options: { id: NewShramChoice; label: string }[] = [
     { id: "firstTime", label: t.newShramFirst },
@@ -17,6 +17,7 @@ export function NewShramCard() {
 
   return (
     <DocsCard
+      only={only}
       name="newShramCase"
       Icon={Briefcase}
       title={t.newShramTitle}

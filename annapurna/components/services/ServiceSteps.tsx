@@ -1,0 +1,233 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { ChevronRight } from "lucide-react";
+import { cn } from "@/lib/cn";
+import type { NewShramChoice, PassportChoice, PoliceChoice } from "@/lib/document-services";
+import type { DestinationRegion } from "@/lib/destinations";
+import { DOCUMENTS_GUIDE, FRAUD_GUIDE, LICENCE_GUIDE, MEDICAL_GUIDE, NID_GUIDE } from "@/lib/guides";
+import { PATHS } from "@/lib/i18n";
+import type { NoticeView } from "@/lib/notices";
+import { getSearchEntries } from "@/lib/search-index";
+import { FLOWS, FORM_RESULT, type FlowOption } from "@/lib/service-flows";
+import { sevaHash, type HubCard } from "@/lib/service-hub";
+import { getFaq } from "@/lib/site-content";
+import { getSsfFaq, type MaritalStatus } from "@/lib/ssf";
+import { getHospitals, getProvinces, SSF_HOSPITALS } from "@/lib/ssf-hospitals";
+import { VISA_GUIDE } from "@/lib/visa-check";
+import { AboutCard } from "@/components/about/AboutCard";
+import { AppDownload, AppFeatures } from "@/components/app/AppParts";
+import { RadioStrip } from "@/components/app/RadioStrip";
+import { FlightCard } from "@/components/booking/FlightCard";
+import { DestinationFinder } from "@/components/destinations/DestinationFinder";
+import { EmbassyFinder } from "@/components/embassy/EmbassyFinder";
+import { GuideView } from "@/components/guides/GuideView";
+import { NoticeBody } from "@/components/notice/NoticeBody";
+import { OfficialLinks } from "@/components/official/OfficialLinks";
+import { ReturnPolicy } from "@/components/policy/ReturnPolicy";
+import { PermitReminder } from "@/components/reminder/PermitReminder";
+import { AskSearch } from "@/components/search/AskSearch";
+import { ShramCheckSteps } from "@/components/shram/ShramCheckSteps";
+import { HospitalFinder } from "@/components/ssf/HospitalFinder";
+import { KycCard } from "@/components/ssf/KycCard";
+import { SsfContributionCalculator } from "@/components/ssf/SsfContributionCalculator";
+import { SsfPayCard } from "@/components/ssf/SsfPayCard";
+import { FaqAccordion } from "@/components/ui/Disclosure";
+import { FeedbackCard } from "@/components/ui/FeedbackCard";
+import { useLang } from "@/components/ui/LangProvider";
+import { setHash } from "@/components/ui/useHash";
+import { VisaCountries } from "@/components/visa/VisaCountries";
+import { WelfareGuide } from "@/components/welfare/WelfareGuide";
+import { NewShramCard } from "./NewShramCard";
+import { PassportCard } from "./PassportCard";
+import { PoliceCard } from "./PoliceCard";
+import { QuickFeeBox } from "./QuickFeeBox";
+import { backSeva, openSeva } from "./seva";
+import { toneOf } from "./serviceLook";
+
+/** The saved date decides the step, so this replaces the step instead of adding one to go back through. */
+const reminderStep = (step: "ask" | "result") =>
+  setHash(sevaHash("shram-myad", step === "result" ? FORM_RESULT : undefined), "replace", window.history.state as object | null);
+
+/** Step 2 (one question) and step 3 (its answer) of a service. Every answer is a part the site already had. */
+export function ServiceSteps({ card, optionId, notices }: { card: HubCard; optionId?: string; notices: NoticeView[] }) {
+  const { lang, t } = useLang();
+  const flow = FLOWS[card.id]!;
+  const ask = <h3 className="mb-3 text-lg font-extrabold leading-snug text-dark">{flow.ask[lang]}</h3>;
+
+  if (flow.form) {
+    const step = optionId === FORM_RESULT ? "result" : "ask";
+    const next = () => openSeva(card.id, FORM_RESULT);
+    return (
+      <>
+        {step === "ask" && ask}
+        {/* One component for both steps, so Back still has what was typed. */}
+        {flow.form === "fee" ? (
+          <QuickFeeBox step={step} onNext={next} className="max-w-none" />
+        ) : (
+          <PermitReminder step={step} onStep={reminderStep} />
+        )}
+        {step === "result" && <FullPage card={card} />}
+      </>
+    );
+  }
+
+  const options: FlowOption[] =
+    card.id === "suchana"
+      ? notices.map((n) => ({ id: n.slug, label: { ne: n.title, en: n.title }, hint: { ne: n.dateLabel, en: n.dateLabel } }))
+      : flow.options!;
+  const chosen = options.find((o) => o.id === optionId && !o.go);
+
+  if (chosen) {
+    return (
+      <>
+        <p className="mb-4 flex items-center justify-between gap-3 rounded-xl bg-slate-100 px-3 py-1 text-sm text-dark">
+          <span className="min-w-0">
+            {t.stepChosen}: <b>{chosen.label[lang]}</b>
+          </span>
+          <button type="button" onClick={() => backSeva(card.id)} className="min-h-10 shrink-0 font-semibold text-primary-dark underline">
+            {t.stepChange}
+          </button>
+        </p>
+        <Answer card={card} id={chosen.id} notices={notices} />
+        <FullPage card={card} optionId={chosen.id} />
+      </>
+    );
+  }
+
+  const tone = toneOf(card.id);
+  return (
+    <>
+      {ask}
+      <ul className={cn("grid gap-2", flow.columns === 3 ? "grid-cols-3" : flow.columns === 2 ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-1", flow.columns === 2 && options.length < 3 && "sm:grid-cols-2")}>
+        {options.map((option) => (
+          <li key={option.id}>
+            <button
+              type="button"
+              onClick={() => (option.go ? openSeva(option.go) : openSeva(card.id, option.id))}
+              className={cn(
+                "flex h-full min-h-14 w-full items-center gap-2 rounded-xl border-2 px-3 py-2 text-left font-bold leading-snug text-dark transition-colors",
+                "outline-none focus-visible:ring-2 focus-visible:ring-primary-dark focus-visible:ring-offset-2",
+                flow.columns === 3 && "justify-center px-1 text-center",
+                tone.option,
+              )}
+            >
+              {option.flag && (
+                <Image src={`/flags/${option.flag}.svg`} alt="" width={28} height={28} unoptimized className="size-7 shrink-0 rounded-full border border-black/10 object-cover" />
+              )}
+              <span className={cn("min-w-0 text-[15px]", flow.columns !== 3 && "flex-1", flow.columns === 2 && "text-sm sm:text-[15px]")}>
+                {option.label[lang]}
+                {option.hint && <span className="block text-xs font-semibold text-emerald-800">{option.hint[lang]}</span>}
+              </span>
+              {flow.columns !== 3 && <ChevronRight className="size-4 shrink-0 text-dark/50" aria-hidden="true" />}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function Answer({ card, id, notices }: { card: HubCard; id: string; notices: NoticeView[] }): ReactNode {
+  const { lang, t } = useLang();
+  const section = [Number(id) - 1];
+
+  switch (card.id) {
+    case "naya-shram":
+      return <NewShramCard only={id as NewShramChoice} />;
+    case "shram-janch":
+      return <ShramCheckSteps lang={lang} />;
+    case "visa":
+      return id === "thagi" ? (
+        <GuideView guide={VISA_GUIDE} only={[1]} />
+      ) : (
+        <div className="space-y-4">
+          <VisaCountries only={id} />
+          <GuideView guide={VISA_GUIDE} only={[0]} />
+        </div>
+      );
+    case "medical":
+      return <GuideView guide={MEDICAL_GUIDE} only={section} />;
+    case "gantabya":
+      return <DestinationFinder only={id as DestinationRegion["id"]} />;
+    case "thagi":
+      return <GuideView guide={FRAUD_GUIDE} only={section} />;
+    case "ssf-kyc":
+      return <KycCard only={id as MaritalStatus} />;
+    case "ssf-calculator":
+      return <SsfContributionCalculator only={Number(id)} className="max-w-none px-0" />;
+    case "ssf-jamma":
+      return <SsfPayCard lang={lang} />;
+    case "ssf-aspatal":
+      return (
+        <HospitalFinder
+          hospitals={getHospitals()}
+          provinces={getProvinces(lang)}
+          source={SSF_HOSPITALS.source}
+          fetched={SSF_HOSPITALS.fetched}
+          only={Number(id)}
+        />
+      );
+    case "police":
+      return <PoliceCard only={id as PoliceChoice} />;
+    case "passport":
+      return <PassportCard only={id as PassportChoice} />;
+    case "nid":
+      return <GuideView guide={NID_GUIDE} only={section} />;
+    case "license":
+      return <GuideView guide={id === "renew" ? LICENCE_GUIDE : { ...LICENCE_GUIDE, help: undefined }} only={id === "renew" ? [0, 1] : [2]} />;
+    case "kagajat":
+      return <GuideView guide={DOCUMENTS_GUIDE} only={section} />;
+    case "sarkari-suchana":
+      return <OfficialLinks lang={lang} only={section[0]} />;
+    case "ticket":
+      return <FlightCard only={id as "one-way" | "return"} />;
+    case "dutawas":
+      return <EmbassyFinder only={id} />;
+    case "bima":
+      return <WelfareGuide only={id} />;
+    case "app":
+      return id === "download" ? <AppDownload lang={lang} /> : id === "features" ? <AppFeatures lang={lang} /> : <RadioStrip />;
+    case "suchana":
+      return <NoticeBody notice={notices.find((n) => n.slug === id)!} details={t.noticeDetails} />;
+    case "support":
+      switch (id) {
+        case "search":
+          return <AskSearch entries={getSearchEntries(lang)} />;
+        case "gunaso":
+          return <FeedbackCard lang={lang} />;
+        case "refund":
+          return <ReturnPolicy lang={lang} />;
+        case "about":
+          return <AboutCard lang={lang} />;
+        default:
+          return (
+            <FaqAccordion
+              groupId={`step-${id}`}
+              items={
+                id === "faq-ssf"
+                  ? getSsfFaq(lang)
+                  : id === "faq-flight"
+                    ? getFaq("flight", lang)
+                    : [...getFaq("documents", lang), ...getFaq("permit", lang)]
+              }
+            />
+          );
+      }
+  }
+  return null;
+}
+
+/** The service's own page keeps everything: pictures, tables and all questions. */
+function FullPage({ card, optionId }: { card: HubCard; optionId?: string }) {
+  const { lang, t } = useLang();
+  const page =
+    card.id !== "support" ? card.page : optionId === "search" ? "ask" : optionId === "refund" ? "refund" : optionId?.startsWith("faq") ? "faq" : "about";
+  return (
+    <Link href={PATHS[page][lang]} data-full="" prefetch={false} className="mt-5 block py-2 text-center text-sm font-semibold text-primary-dark underline">
+      {t.stepFullPage} →
+    </Link>
+  );
+}

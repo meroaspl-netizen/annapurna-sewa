@@ -18,21 +18,21 @@ export const PAGE_SLIDES = {
     {
       src: "/images/banners/shram-janch-1.webp",
       alt: {
-        ne: "वैदेशिक रोजगारीसम्बन्धी आवश्यक जानकारी: मुख्य सरकारी वेबसाइट foreignjob.dofe.gov.np मा आफैँले सहजै हेर्न सक्नुहुन्छ",
+        ne: "वैदेशिक रोजगारीसम्बन्धी आवश्यक जानकारी: मुख्य सरकारी Website foreignjob.dofe.gov.np मा आफैँले सहजै हेर्न सक्नुहुन्छ",
         en: "Foreign employment information: you can check it yourself on the official website foreignjob.dofe.gov.np",
       },
     },
     {
       src: "/images/banners/shram-janch-2-v2.webp",
       alt: {
-        ne: "वैदेशिक रोजगारीमा जानुअघि तपाईंको श्रम स्वीकृति र नवीकरण भएको छ कि छैन foreignjob.dofe.gov.np मा पासपोर्ट नम्बर राखेर जाँच्नुहोस्। ठगीबाट बच्न आधिकारिक वेबसाइट मात्र प्रयोग गर्नुहोस्",
+        ne: "वैदेशिक रोजगारीमा जानुअघि तपाईंको श्रम स्वीकृति र Renew भएको छ कि छैन foreignjob.dofe.gov.np मा Passport Number राखेर जाँच्नुहोस्। ठगीबाट बच्न Official Website मात्र प्रयोग गर्नुहोस्",
         en: "Before going abroad, check on foreignjob.dofe.gov.np with your passport number whether your labour approval and renewal are done. Use only the official website to stay safe from fraud",
       },
     },
     {
       src: "/images/banners/shram-janch-3-v2.webp",
       alt: {
-        ne: "वैदेशिक रोजगारीमा जानुअघि श्रम स्वीकृति भएको छ कि छैन वैदेशिक रोजगार विभागको वेबसाइट foreignjob.dofe.gov.np मा आफैं जाँच्नुहोस्",
+        ne: "वैदेशिक रोजगारीमा जानुअघि श्रम स्वीकृति भएको छ कि छैन वैदेशिक रोजगार विभागको Website foreignjob.dofe.gov.np मा आफैं जाँच्नुहोस्",
         en: "Before going abroad, check yourself on the Department of Foreign Employment website foreignjob.dofe.gov.np whether your labour approval is done",
       },
     },
@@ -43,21 +43,21 @@ export const PAGE_SLIDES = {
     {
       src: "/images/banners/rojgar-app-1.webp",
       alt: {
-        ne: "विदेश जाने सोचमा हुनुहुन्छ? वैदेशिक रोजगार एप: म्यानपावर कम्पनी खोजी, श्रम स्वीकृति, श्रम नवीकरण, हवाई टिकट, तालिम र CV सहयोग एउटै एपमा",
+        ne: "विदेश जाने सोचमा हुनुहुन्छ? वैदेशिक रोजगार App: म्यानपावर कम्पनी खोजी, श्रम स्वीकृति, श्रम Renew, Flight Ticket, तालिम र CV सहयोग एउटै App मा",
         en: "Thinking of going abroad? The Baideshik Rojgar app: recruiting agency search, labour approval, renewal, air tickets, training and CV help in one app",
       },
     },
     {
       src: "/images/banners/rojgar-app-2.webp",
       alt: {
-        ne: "वैदेशिक रोजगार एप: सम्पूर्ण सेवा एउटै एपमा। CV, म्यानपावर, श्रम स्वीकृति, नवीकरण, हवाई टिकट र सीप तालिम",
+        ne: "वैदेशिक रोजगार App: सम्पूर्ण सेवा एउटै App मा। CV, म्यानपावर, श्रम स्वीकृति, Renew, Flight Ticket र सीप तालिम",
         en: "Baideshik Rojgar app: every service in one app. CV, recruiting agencies, labour approval, renewal, air tickets and skills training",
       },
     },
     {
       src: "/images/banners/rojgar-app-3.webp",
       alt: {
-        ne: "वैदेशिक रोजगारीमा जान परे सही सूचना र जानकारी लिएर मात्रै जानुहोला। आधिकारिक र भरपर्दो सूचनाका लागि वैदेशिक रोजगार एप प्रयोग गर्नुहोस्",
+        ne: "वैदेशिक रोजगारीमा जान परे सही सूचना र जानकारी लिएर मात्रै जानुहोला। Official र भरपर्दो सूचनाका लागि वैदेशिक रोजगार App प्रयोग गर्नुहोस्",
         en: "If you go abroad for work, go only with correct information. Use the Baideshik Rojgar app for official, reliable information",
       },
     },

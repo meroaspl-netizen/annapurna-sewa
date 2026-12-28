@@ -2,19 +2,19 @@
   "police": {
     "common": [
       {
-        "ne": "पासपोर्ट साइजको फोटो",
+        "ne": "Passport Size Photo",
         "en": "Passport-size photo"
       },
       {
-        "ne": "नागरिकताको अगाडि र पछाडिको स्पष्ट फोटो",
+        "ne": "नागरिकताको अगाडि र पछाडिको स्पष्ट Photo",
         "en": "Clear photo of both sides of your citizenship certificate"
       },
       {
-        "ne": "पासपोर्टको फोटो (भएमा)",
+        "ne": "Passport को Photo (भएमा)",
         "en": "Photo of your passport (if you have one)"
       },
       {
-        "ne": "नेपालको चालू मोबाइल नम्बर र इमेल",
+        "ne": "नेपालको चालू Mobile Number र Email",
         "en": "A working Nepali mobile number and email address"
       },
       {
@@ -28,7 +28,7 @@
     ],
     "married": [
       {
-        "ne": "विवाह दर्ता प्रमाणपत्रको फोटो",
+        "ne": "विवाह दर्ता Certificate को Photo",
         "en": "Photo of your marriage registration certificate"
       }
     ],
@@ -37,7 +37,7 @@
   "passport": {
     "common": [
       {
-        "ne": "नागरिकताको अगाडि र पछाडिको फोटो",
+        "ne": "नागरिकताको अगाडि र पछाडिको Photo",
         "en": "Photo of both sides of your citizenship certificate"
       },
       {
@@ -45,7 +45,7 @@
         "en": "National ID card"
       },
       {
-        "ne": "नेपालको चालू मोबाइल नम्बर र इमेल",
+        "ne": "नेपालको चालू Mobile Number र Email",
         "en": "A working Nepali mobile number and email address"
       },
       {
@@ -53,14 +53,14 @@
         "en": "Full names of your mother and father"
       },
       {
-        "ne": "विवाहित भएमा विवाह दर्ताको फोटो",
+        "ne": "विवाहित भएमा विवाह दर्ताको Photo",
         "en": "If married, a photo of your marriage registration"
       }
     ],
     "new": [],
     "renewal": [
       {
-        "ne": "पुरानो पासपोर्टको फोटो",
+        "ne": "पुरानो Passport को Photo",
         "en": "Photo of your old passport"
       }
     ]
@@ -68,11 +68,11 @@
   "newShram": {
     "firstTime": [
       {
-        "ne": "२ दिनको ओरिएन्टेसन कक्षा लिएको प्रमाणपत्र",
+        "ne": "२ दिनको Orientation कक्षा लिएको Certificate",
         "en": "Certificate of the 2-day orientation class"
       },
       {
-        "ne": "मेडिकल रिपोर्ट (Medical Pass)",
+        "ne": "Medical Report (Medical Pass)",
         "en": "Medical report (medical pass)"
       },
       {
@@ -84,29 +84,29 @@
         "en": "Self-declaration form"
       },
       {
-        "ne": "कम्पनीले Contract Paper सहित श्रम विभागको आधिकारिक इमेल newleg@feo.gov.np मा पठाएको प्रमाण (Screenshot)",
+        "ne": "कम्पनीले Contract Paper सहित श्रम विभागको Official Email newleg@feo.gov.np मा पठाएको प्रमाण (Screenshot)",
         "en": "Proof (a screenshot) that the company emailed the contract paper to the department's official address newleg@feo.gov.np"
       }
     ],
     "changedCountry": [
       {
-        "ne": "सम्बन्धित देशको भिसा वा भिसा कार्डको दुवैतर्फको फोटो",
+        "ne": "सम्बन्धित देशको Visa वा Visa Card को दुवैतर्फको Photo",
         "en": "Photo of both sides of the visa or visa card for that country"
       },
       {
-        "ne": "पासपोर्टको फोटो",
+        "ne": "Passport को Photo",
         "en": "Photo of your passport"
       },
       {
-        "ne": "कम्पनीको आधिकारिक सम्झौता पत्र (Agreement / Contract paper)",
+        "ne": "कम्पनीको Official सम्झौता पत्र (Agreement / Contract paper)",
         "en": "The company's official agreement or contract paper"
       },
       {
-        "ne": "मेडिकल रिपोर्ट (Medical Pass)",
+        "ne": "Medical Report (Medical Pass)",
         "en": "Medical report (medical pass)"
       },
       {
-        "ne": "ओरिएन्टेसन कक्षा लिएको प्रमाणपत्र",
+        "ne": "Orientation कक्षा लिएको Certificate",
         "en": "Orientation class certificate"
       }
     ]

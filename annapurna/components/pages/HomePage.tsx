@@ -5,12 +5,12 @@ import { RadioStrip } from "@/components/app/RadioStrip";
 import { getNotices, getPopupNotice } from "@/lib/notices";
 import { NoticePopup } from "@/components/notice/NoticePopup";
 import { NoticeSlider } from "@/components/notice/NoticeSlider";
-import { HomeCalculators } from "@/components/services/HomeCalculators";
+import { ServiceHub } from "@/components/services/ServiceHub";
 import { WelcomeOverlay } from "@/components/welcome/WelcomeOverlay";
 import { FlagsMarquee } from "@/components/marquee/FlagsMarquee";
 import { PromiseBand } from "@/components/hero/PromiseBand";
 import { Hero } from "@/components/hero/Hero";
-import { ServiceTiles } from "@/components/services/ServiceTiles";
+import { TrustChips } from "@/components/services/TrustChips";
 import { Stats } from "@/components/stats/Stats";
 import { Team } from "@/components/team/Team";
 import { DirectorNote } from "@/components/team/DirectorNote";
@@ -31,14 +31,14 @@ export function HomePage({ lang }: { lang: Lang }) {
       <main>
         <FlagsMarquee />
         <NoticeSlider lang={lang} />
-        <HomeCalculators lang={lang} />
+        <ServiceHub />
         {/* Computers have the radio on the app badge at the right edge. */}
         <div className="mx-auto max-w-3xl px-3 pt-3 sm:px-6 lg:hidden">
           <RadioStrip />
         </div>
         <Hero lang={lang} />
         <PromiseBand lang={lang} />
-        <ServiceTiles lang={lang} />
+        <TrustChips lang={lang} />
         <DirectorNote lang={lang} />
         <Stats />
         <Team lang={lang} />

@@ -42,3 +42,30 @@ export function buildIcs(id: string, events: { date: string; title: string }[], 
   lines.push("END:VCALENDAR");
   return lines.join("\r\n") + "\r\n";
 }
+
+/** The date a customer saved on their own phone. Nothing is sent to us. */
+export type SavedExpiry = { expiry: string; savedAt: number };
+/** Owner, 2026-12-28: the countdown stays for a month; the date can be changed after 7 days. */
+export const KEEP_DAYS = 30;
+export const LOCK_DAYS = 7;
+
+/** A real date within ten years of today, so a half-typed year is not accepted. */
+export function isPermitDate(iso: string, today = new Date()): boolean {
+  return /^\d{4}-\d{2}-\d{2}$/.test(iso) && Math.abs(daysUntil(iso, today)) <= 3650;
+}
+
+/** Reads the saved text; null when there is none, it is damaged, or its month is over. */
+export function parseSaved(raw: string, now = Date.now()): SavedExpiry | null {
+  try {
+    const { expiry, savedAt } = JSON.parse(raw) as SavedExpiry;
+    if (typeof expiry !== "string" || typeof savedAt !== "number" || !isPermitDate(expiry, new Date(now))) return null;
+    return now - savedAt < KEEP_DAYS * DAY ? { expiry, savedAt } : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Days until the date can be changed; 0 when it can be changed now. */
+export function lockedDays(savedAt: number, now = Date.now()): number {
+  return Math.max(0, Math.ceil((savedAt + LOCK_DAYS * DAY - now) / DAY));
+}

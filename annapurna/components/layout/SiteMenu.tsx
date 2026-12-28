@@ -1,30 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { MapPin, Menu, Phone, X } from "lucide-react";
 import { WHATSAPP_CHANNEL_URL, ADDRESS_DISPLAY, LANDLINE_DISPLAY, LANDLINE_E164, MAPS_URL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_MESSAGES } from "@/lib/constants";
 import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
-import { MENU_GROUPS } from "@/lib/menu";
+import { SERVICE_HUB } from "@/lib/service-hub";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/cn";
+import { onSevaLink } from "@/components/services/seva";
+import { SERVICE_ICONS, SERVICE_TONES } from "@/components/services/serviceLook";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
-/** The ☰ button in the header and the panel of every page it opens. */
-const NEPALI_DIGITS = "०१२३४५६७८९";
-
-/** Menu items are numbered within each group, in Nepali digits on the Nepali site. */
-function menuNumber(n: number, lang: Lang): string {
-  const digits = String(n);
-  return lang === "ne" ? digits.replace(/\d/g, (d) => NEPALI_DIGITS.charAt(Number(d))) : digits;
-}
-
+/** The ☰ button in the header: the same services, groups and three-step window as the home page cards. */
 export function SiteMenu({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
 
   useEffect(() => {
     if (!open) return;
@@ -60,7 +52,7 @@ export function SiteMenu({ lang }: { lang: Lang }) {
             onClick={() => setOpen(false)}
             className="absolute inset-0 bg-black/40"
           />
-          <nav className="absolute inset-y-0 right-0 flex w-[22rem] max-w-[88vw] flex-col bg-white shadow-2xl">
+          <nav className="absolute inset-y-0 right-0 flex w-[24rem] max-w-[92vw] flex-col bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-black/10 px-4 py-3">
               <p className="text-lg font-bold text-dark">{t.menuOpen}</p>
               <button
@@ -91,36 +83,42 @@ export function SiteMenu({ lang }: { lang: Lang }) {
                   ({t.channelJoin})
                 </a>
               </div>
-              {MENU_GROUPS.map((group) => (
-                <div key={group.title.en} className="mt-3">
-                  <p className="px-3 text-xs font-bold uppercase tracking-wide text-muted">{group.title[lang]}</p>
-                  <ul className="mt-1">
-                    {group.items.map((item, index) => {
-                      const href = PATHS[item.page][lang] + (item.hash ?? "");
-                      const current = !item.hash && pathname === href;
-                      return (
-                        <li key={item.page + (item.hash ?? "")}>
-                          <Link
-                            href={href}
-                            onClick={() => setOpen(false)}
-                            aria-current={current ? "page" : undefined}
-                            className={cn(
-                              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-dark hover:bg-blue-50",
-                              current && "bg-blue-100 font-bold text-primary-dark",
-                            )}
-                          >
-                            <span className="w-6 shrink-0 text-right text-xs font-semibold text-muted tabular-nums">
-                              {menuNumber(index + 1, lang)}.
-                            </span>
-                            <span aria-hidden="true" className="w-6 text-center">{item.icon}</span>
-                            <span>{item.label[lang]}</span>
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
+              {SERVICE_HUB.map((group) => {
+                const tone = SERVICE_TONES[group.tone];
+                return (
+                  <div key={group.id} className="mt-3">
+                    <p className="flex items-center gap-2 px-1 text-sm font-bold text-dark">
+                      <span className={cn("h-4 w-1.5 rounded-full", tone.bar)} aria-hidden="true" />
+                      {group.title[lang]}
+                    </p>
+                    <ul className="mt-1.5 grid grid-cols-2 gap-1.5">
+                      {group.cards.map((card) => {
+                        const Icon = SERVICE_ICONS[card.icon]!;
+                        return (
+                          <li key={card.id}>
+                            <Link
+                              href={PATHS[card.page][lang]}
+                              prefetch={false}
+                              aria-haspopup="dialog"
+                              data-menu-seva={card.id}
+                              onClick={(event) => {
+                                onSevaLink(event, card.id);
+                                setOpen(false);
+                              }}
+                              className={cn("flex h-full min-h-14 items-center gap-2 rounded-xl border px-2 py-1.5 text-dark", tone.card)}
+                            >
+                              <span className={cn("flex size-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br text-white", tone.badge)}>
+                                <Icon className="size-4" aria-hidden="true" />
+                              </span>
+                              <span className="min-w-0 text-[12.5px] font-semibold leading-tight">{card.title[lang]}</span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                );
+              })}
 
               <div className="mt-4 rounded-2xl border border-green-200 bg-green-50 p-3">
                 <p className="px-1 text-xs font-bold uppercase tracking-wide text-green-800">📞 {t.menuContact}</p>

@@ -54,12 +54,6 @@ export function Header({ lang, page }: { lang: Lang; page: keyof typeof PATHS })
         </Link>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-          <Link
-            href={PATHS.notices[lang]}
-            className="hidden text-sm font-semibold text-dark hover:text-primary-dark md:inline"
-          >
-            {t.noticesTitle}
-          </Link>
           <nav
             aria-label={lang === "ne" ? "भाषा (Language)" : "Language"}
             className="flex items-center gap-0.5 rounded-full border border-black/10 p-0.5 text-[11px] font-semibold sm:pl-2"

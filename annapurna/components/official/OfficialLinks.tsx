@@ -3,17 +3,17 @@ import { OFFICIAL_GROUPS, OFFICIAL_LINKS_CHECKED } from "@/lib/official-links";
 import { fill, getDictionary, type Lang } from "@/lib/i18n";
 
 /** Links to each government office's own notice page, so the news is always their latest, never our copy. */
-export function OfficialLinks({ lang }: { lang: Lang }) {
+export function OfficialLinks({ lang, only }: { lang: Lang; only?: number }) {
   const t = getDictionary(lang);
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6">
+    <div className={only === undefined ? "mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6" : "space-y-4"}>
       <p className="flex gap-2 rounded-2xl border border-blue-200 bg-blue-50/90 p-4 text-sm text-dark">
         <Info className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
         {t.officialHowTo}
       </p>
 
-      {OFFICIAL_GROUPS.map((group) => (
+      {OFFICIAL_GROUPS.filter((_, index) => only === undefined || index === only).map((group) => (
         <section key={group.title.en} className="rounded-2xl border border-black/10 bg-white/90 p-4 shadow-sm">
           <h2 className="text-lg font-bold text-dark">
             <span aria-hidden="true">{group.icon}</span> {group.title[lang]}

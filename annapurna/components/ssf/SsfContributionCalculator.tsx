@@ -42,10 +42,12 @@ const digits = (value: number, lang: "ne" | "en") =>
   lang === "ne" ? String(value).replace(/\d/g, (d) => "०१२३४५६७८९".charAt(Number(d))) : String(value);
 
 /** A small SSF contribution calculator: pick a period, see the Collection screen's amounts. Separate from the labour fees. */
-export function SsfContributionCalculator({ className }: { className?: string }) {
+export function SsfContributionCalculator({ className, only }: { className?: string; only?: number }) {
   const { lang } = useLang();
   const send = useSendWhatsApp();
-  const [months, setMonths] = useState<number | null>(null);
+  const [picked, setMonths] = useState<number | null>(null);
+  // `only`: the period was already chosen in the three-step window.
+  const months = only ?? picked;
   const chosen = months === null ? undefined : findSsfContribution(months);
   const periodText = (m: number) => `${digits(m, lang)} ${m === 1 ? TEXT.month[lang] : TEXT.months[lang]}`;
 
@@ -76,21 +78,23 @@ export function SsfContributionCalculator({ className }: { className?: string })
 
   return (
     <section
-      id="yogdan"
-      aria-labelledby="ssf-calc-title"
+      id={only ? undefined : "yogdan"}
+      aria-label={TEXT.title[lang]}
       className={cn("mx-auto w-full max-w-md scroll-mt-32 px-3", className)}
     >
-      <div className="@container flex h-full flex-col rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5 lg:p-4">
+      <div className={cn("flex h-full flex-col", !only && "@container rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5 lg:p-4")}>
+        {!only && <>
         <p className="text-center text-[11px] font-bold tracking-wide text-emerald-700">{lang === "ne" ? "अन्नपूर्ण सेवा" : "Annapurna Sewa"}</p>
-        <h2 id="ssf-calc-title" className="text-center text-base font-extrabold leading-snug text-primary-dark sm:text-lg">
+        <h2 className="text-center text-base font-extrabold leading-snug text-primary-dark sm:text-lg">
           {TEXT.title[lang]}
         </h2>
         <p className="text-center text-[11px] font-semibold text-dark/70">{TEXT.subtitle[lang]}</p>
         <p className="mt-1 text-center text-[11px] leading-snug text-dark/60">{TEXT.description[lang]}</p>
 
         <p className="mt-3 text-sm font-bold text-dark">{TEXT.pick[lang]}</p>
+        </>}
         <div className="mt-1.5 grid flex-1 gap-2 @md:grid-cols-2 @md:gap-3">
-        <div role="radiogroup" aria-label={TEXT.pick[lang]} className="grid grid-cols-3 content-start gap-1.5">
+        {!only && <div role="radiogroup" aria-label={TEXT.pick[lang]} className="grid grid-cols-3 content-start gap-1.5">
           {SSF_CONTRIBUTIONS.map((option) => {
             const active = option.months === months;
             return (
@@ -116,13 +120,13 @@ export function SsfContributionCalculator({ className }: { className?: string })
               </button>
             );
           })}
-        </div>
+        </div>}
 
         <div className="rounded-xl bg-blue-50 px-3 py-2 @md:flex @md:flex-col @md:justify-center" aria-live="polite">
           {!chosen && <p className="text-xs text-dark/60 @md:text-center">{TEXT.empty[lang]}</p>}
           {chosen && (
             <>
-              <dl className="grid grid-cols-[1fr_auto] gap-x-2 gap-y-0.5 text-xs">
+              <dl className={cn("grid grid-cols-[1fr_auto] gap-x-2 gap-y-0.5 text-xs", only && "gap-y-1.5 text-sm")}>
                 {rows.map(([key, value]) => (
                   <div key={key} className="contents">
                     <dt className={cn("text-dark/65", key === "discount" && "font-semibold text-emerald-700")}>{TEXT[key][lang]}</dt>
@@ -146,15 +150,15 @@ export function SsfContributionCalculator({ className }: { className?: string })
         </div>
         </div>
 
-        <div className="mt-2 grid grid-cols-3 gap-1.5 text-xs font-bold">
-          <button
+        <div className={cn("mt-2 grid gap-1.5 text-xs font-bold", only ? "grid-cols-2" : "grid-cols-3")}>
+          {!only && <button
             type="button"
             onClick={() => setMonths(null)}
             className="flex items-center justify-center gap-1 rounded-lg border-2 border-slate-200 px-1 py-2 text-dark/75 hover:bg-black/5"
           >
             <RotateCcw className="size-3.5" aria-hidden="true" />
             {TEXT.reset[lang]}
-          </button>
+          </button>}
           <button type="button" onClick={handleSend} className="rounded-lg bg-[#25D366] px-1 py-2 text-white shadow-sm">
             💬 {TEXT.whatsapp[lang]}
           </button>

@@ -27,9 +27,11 @@ type Tab = "all" | DestinationRegion["id"];
  * looks through every region at once. A card opens a detail page only where the site has real
  * information for that country (today: the embassy contacts); others are plain cards.
  */
-export function DestinationFinder() {
+export function DestinationFinder({ only }: { only?: DestinationRegion["id"] }) {
   const { lang, t } = useLang();
-  const [tab, setTab] = useState<Tab>("asia");
+  // Stored as "Nepali / English"; each language shows its own half.
+  const inLang = (text?: string | null) => text?.split(" / ")[lang === "ne" ? 0 : 1] ?? text;
+  const [tab, setTab] = useState<Tab>(only ?? "asia");
   const [query, setQuery] = useState("");
   const num = (n: number) => (lang === "ne" ? toNepaliDigits(n) : String(n));
   const searching = query.trim() !== "";
@@ -48,10 +50,10 @@ export function DestinationFinder() {
   ];
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-5 sm:px-6">
+    <div className={only ? undefined : "mx-auto max-w-5xl px-4 py-5 sm:px-6"}>
       <p className="text-sm font-semibold text-primary-dark">{fill(t.destTotal, { n: num(DESTINATION_TOTAL) })}</p>
 
-      <div className="no-scrollbar -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="tablist">
+      {!only && <div className="no-scrollbar -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="tablist">
         {tabs.map((item) => {
           const active = !searching && tab === item.id;
           return (
@@ -76,7 +78,7 @@ export function DestinationFinder() {
             </button>
           );
         })}
-      </div>
+      </div>}
 
       <label className="relative mt-3 block">
         <span className="sr-only">{t.destSearch}</span>
@@ -125,8 +127,8 @@ export function DestinationFinder() {
           {t.destSourceTitle}
         </p>
         <p>{fill(t.destSource, { source: DESTINATION_SOURCE[lang] })}</p>
-        <p>{fill(t.destPeriod, { period: DESTINATION_SOURCE.period ?? t.destPending })}</p>
-        <p>{fill(t.destPublished, { date: DESTINATION_SOURCE.published ?? t.destPending })}</p>
+        <p>{fill(t.destPeriod, { period: inLang(DESTINATION_SOURCE.period) ?? t.destPending })}</p>
+        <p>{fill(t.destPublished, { date: inLang(DESTINATION_SOURCE.published) ?? t.destPending })}</p>
         <ul className="mt-2 list-disc space-y-1 pl-4">
           <li>{t.destNoteList}</li>
           <li>{t.destNoteGroups}</li>

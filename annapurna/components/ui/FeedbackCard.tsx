@@ -12,7 +12,7 @@ const TEXT = {
       en: "If our staff or our company made a mistake, fell short or caused you trouble, please tell us freely.",
     },
     {
-      ne: "तपाईंका प्रत्येक गुनासो र सुझावलाई हाम्रो टिमले गम्भीरतापूर्वक पुनरावलोकन गरी यथाशीघ्र समाधान गर्ने प्रतिबद्धता व्यक्त गर्दछ।",
+      ne: "तपाईंका प्रत्येक गुनासो र सुझावलाई हाम्रो Team ले गम्भीरतापूर्वक पुनरावलोकन गरी यथाशीघ्र समाधान गर्ने प्रतिबद्धता व्यक्त गर्दछ।",
       en: "Our team is committed to reviewing every complaint and suggestion seriously and resolving it as soon as possible.",
     },
     {
@@ -22,7 +22,7 @@ const TEXT = {
   ],
   complaint: { ne: "गुनासो पठाउनुहोस्", en: "Send a complaint" },
   suggestion: { ne: "सुझाव दिनुहोस्", en: "Give a suggestion" },
-  note: { ne: "थिच्दा तपाईंको Gmail वा इमेल खुल्छ। नखुले यो ठेगानामा पठाउनुहोस्:", en: "Each button opens your Gmail or email. If it does not, write to:" },
+  note: { ne: "थिच्दा तपाईंको Gmail वा Email खुल्छ। नखुले यो ठेगानामा पठाउनुहोस्:", en: "Each button opens your Gmail or email. If it does not, write to:" },
   tagline: { ne: "अन्नपूर्ण सेवा: तपाईंको विश्वास, हाम्रो जिम्मेवारी!", en: "Annapurna Sewa: your trust, our responsibility!" },
   complaintMail: {
     ne: { subject: "गुनासो: अन्नपूर्ण सेवा", body: "मेरो नाम: \r\nफोन वा WhatsApp नम्बर: \r\nकुन सेवा: \r\nके समस्या भयो: " },

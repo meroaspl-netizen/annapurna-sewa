@@ -5,15 +5,19 @@ import { CheckCircle2, IdCard, ShieldCheck } from "lucide-react";
 import { getKycDocuments, type MaritalStatus } from "@/lib/ssf";
 import { ChoiceButton } from "@/components/ui/ChoiceButton";
 import { useLang } from "@/components/ui/LangProvider";
+import { useHash } from "@/components/ui/useHash";
 import { useSendWhatsApp } from "@/components/ui/useSendWhatsApp";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { documentLines } from "@/lib/whatsapp";
 import { SEND_BUTTON_CLASS, ServiceCardShell } from "@/components/services/ServiceCardShell";
 
-export function KycCard() {
+export function KycCard({ only }: { only?: MaritalStatus }) {
   const { lang, t } = useLang();
   const send = useSendWhatsApp();
-  const [status, setStatus] = useState<MaritalStatus | null>(null);
+  const [picked, setStatus] = useState<MaritalStatus | null>(null);
+  // The home page card can arrive with the choice already made: /ssf#married.
+  const hash = useHash();
+  const status = only ?? picked ?? (hash === "married" || hash === "unmarried" ? hash : null);
   const [showError, setShowError] = useState(false);
 
   const options: { id: MaritalStatus; label: string }[] = [
@@ -38,8 +42,11 @@ export function KycCard() {
   }
 
   return (
-    <ServiceCardShell Icon={IdCard} title={t.kycTitle} subtitle={t.kycSubtitle}>
-      <fieldset className="mt-4">
+    <ServiceCardShell Icon={IdCard} title={t.kycTitle} subtitle={t.kycSubtitle} bare={Boolean(only)}>
+      {!only && <fieldset className="relative mt-4">
+        {options.map((option) => (
+          <span key={option.id} id={option.id} className="absolute -top-28 scroll-mt-28" aria-hidden="true" />
+        ))}
         <legend className="mb-1.5 text-sm font-medium text-dark">{t.kycStatus}</legend>
         <div className="grid grid-cols-2 gap-2">
           {options.map((option) => (
@@ -55,7 +62,7 @@ export function KycCard() {
             />
           ))}
         </div>
-      </fieldset>
+      </fieldset>}
 
       <div aria-live="polite" className="my-4 rounded-xl bg-primary/5 p-4">
         {documents ? (

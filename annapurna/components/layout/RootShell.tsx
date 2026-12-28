@@ -2,6 +2,8 @@ import { Poppins, Noto_Sans_Devanagari } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import type { Lang } from "@/lib/i18n";
 import { FeeCalculator } from "@/components/calculator/FeeCalculator";
+import { ServiceWorkspace } from "@/components/services/ServiceWorkspace";
+import { getNotices, toNoticeView } from "@/lib/notices";
 import { BackgroundLayer } from "@/components/layout/BackgroundLayer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { AppSideBadge } from "@/components/app/AppSideBadge";
@@ -39,6 +41,7 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
               <BackgroundLayer />
               {children}
               <FeeCalculator />
+              <ServiceWorkspace notices={getNotices().map((notice) => toNoticeView(notice, lang))} />
               <FloatingWhatsApp />
               <AppSideBadge />
               <BackToTop lang={lang} />

@@ -19,6 +19,8 @@ interface HospitalFinderProps {
   provinces: Province[];
   source: string;
   fetched: string;
+  /** The province already chosen in the three-step window. */
+  only?: number;
 }
 
 /** Common spelling swaps (व/ब, long and short vowels) should not hide a hospital. */
@@ -32,10 +34,10 @@ function loose(text: string) {
 }
 
 /** The SSF hospital list, narrowed by province, district and a name search. */
-export function HospitalFinder({ hospitals, provinces, source, fetched }: HospitalFinderProps) {
+export function HospitalFinder({ hospitals, provinces, source, fetched, only }: HospitalFinderProps) {
   const { t } = useLang();
   const send = useSendWhatsApp();
-  const [province, setProvince] = useState<number | null>(null);
+  const [province, setProvince] = useState<number | null>(only ?? null);
   const [district, setDistrict] = useState("");
   const [query, setQuery] = useState("");
 
@@ -67,7 +69,8 @@ export function HospitalFinder({ hospitals, provinces, source, fetched }: Hospit
     );
 
   return (
-    <section className="mx-auto max-w-4xl px-4 pt-6 sm:px-6">
+    <section className={only ? undefined : "mx-auto max-w-4xl px-4 pt-6 sm:px-6"}>
+      {!only && <>
       <p className="text-xs font-semibold text-dark/60">{t.hospitalsProvince}</p>
       <div className="mt-1.5 flex flex-wrap gap-2" role="group" aria-label={t.hospitalsProvince}>
         <button
@@ -96,6 +99,7 @@ export function HospitalFinder({ hospitals, provinces, source, fetched }: Hospit
           </button>
         ))}
       </div>
+      </>}
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <label className="block">

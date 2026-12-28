@@ -1,25 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CalendarClock, CalendarPlus, Download, MessageCircle } from "lucide-react";
 import { fill } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
-import { addDays, buildIcs, compactDate, daysUntil } from "@/lib/permit-reminder";
+import { bsDateText } from "@/lib/nepali-date";
+import { addDays, buildIcs, compactDate, daysUntil, isPermitDate, lockedDays } from "@/lib/permit-reminder";
 import { useLang } from "@/components/ui/LangProvider";
 import { useSendWhatsApp } from "@/components/ui/useSendWhatsApp";
+import { saveExpiry, useSavedExpiry } from "./useSavedExpiry";
 
 /**
- * The customer types the expiry date printed on their labour permit and sees
- * how long is left. Nothing is sent anywhere: the date stays in the browser,
- * and the reminders go into the customer's own calendar.
+ * The customer types the expiry date printed on their labour permit and sees how long is left.
+ * The date is kept in their own browser for a month, so the countdown is there on the next visit,
+ * and can be changed after 7 days (owner, 2026-12-28). Nothing is sent anywhere.
+ *
+ * `step`: in the three-step window the date and the answer are two steps; `onStep` moves the
+ * window to the step that fits what is saved. The page shows one or the other in the same place.
  */
-export function PermitReminder() {
-  const { t } = useLang();
+export function PermitReminder({ step, onStep }: { step?: "ask" | "result"; onStep?: (step: "ask" | "result") => void }) {
+  const { lang, t } = useLang();
   const send = useSendWhatsApp();
-  const [expiry, setExpiry] = useState("");
+  const [typed, setTyped] = useState("");
+  const saved = useSavedExpiry();
 
-  const valid = /^\d{4}-\d{2}-\d{2}$/.test(expiry);
+  const right = saved ? "result" : "ask";
+  useEffect(() => {
+    if (step && step !== right) onStep?.(right);
+  }, [step, right, onStep]);
+
+  const valid = saved !== null;
+  const expiry = saved?.expiry ?? "";
   const days = valid ? daysUntil(expiry) : null;
+  const typedOk = isPermitDate(typed);
+  const locked = saved ? lockedDays(saved.savedAt) : 0;
+
   const startDate = valid ? addDays(expiry, -90) : "";
   const urgentDate = valid ? addDays(expiry, -30) : "";
 
@@ -55,28 +70,75 @@ export function PermitReminder() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
-      <div className="rounded-3xl border border-blue-200 bg-white/90 p-5 shadow-md">
-        <div className="flex items-center gap-3">
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-700 text-white">
-            <CalendarClock className="size-6" aria-hidden="true" />
-          </span>
-          <label htmlFor="permit-expiry" className="font-bold leading-snug text-dark">
-            {t.reminderLabel}
-          </label>
-        </div>
-        <input
-          id="permit-expiry"
-          type="date"
-          value={expiry}
-          onChange={(e) => setExpiry(e.target.value)}
-          className="mt-4 w-full rounded-xl border-2 border-blue-200 bg-white px-4 py-3 text-lg text-dark outline-none focus:border-primary"
-        />
-        <p className="mt-2 text-xs text-muted">{t.reminderHint}</p>
+    <div className={step ? undefined : "mx-auto max-w-3xl px-4 py-6 sm:px-6"}>
+      <div className={step ? undefined : "rounded-3xl border border-blue-200 bg-white/90 p-5 shadow-md"}>
+        {!saved && (
+          <>
+            <div className={step ? "sr-only" : "mb-4 flex items-center gap-3"}>
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-700 text-white">
+                <CalendarClock className="size-6" aria-hidden="true" />
+              </span>
+              <label htmlFor="permit-expiry" className="font-bold leading-snug text-dark">
+                {t.reminderLabel}
+              </label>
+            </div>
+            <input
+              id="permit-expiry"
+              type="date"
+              value={typed}
+              onChange={(e) => setTyped(e.target.value)}
+              className="w-full rounded-xl border-2 border-blue-200 bg-white px-4 py-3 text-lg text-dark outline-none focus:border-primary"
+            />
+            <p className="mt-2 text-xs text-muted">{t.reminderHint}</p>
+            {typedOk && (
+              <p aria-live="polite" className="mt-3 rounded-xl bg-blue-50 px-3 py-2 text-sm text-dark">
+                {t.reminderBsDate}: <b>{bsDateText(typed, lang) ?? typed}</b>
+                <span className="mt-0.5 block text-xs text-dark/70">{t.reminderCheckDate}</span>
+              </p>
+            )}
+            <button
+              type="button"
+              disabled={!typedOk}
+              onClick={() => saveExpiry(typed)}
+              className="mt-4 min-h-12 w-full rounded-xl bg-primary-dark px-4 py-3 font-bold text-white disabled:opacity-50"
+            >
+              {t.stepNext}
+            </button>
+          </>
+        )}
 
-        {status && (
-          <div aria-live="polite" className="mt-5 space-y-4">
-            <p className={cn("rounded-2xl border-2 p-4 font-semibold", status.tone)}>{status.text}</p>
+        {saved && status && days !== null && (
+          <div aria-live="polite" className="space-y-4">
+            <div>
+              <div className={cn("rounded-2xl border-2 p-4", status.tone)}>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <p className="flex items-baseline gap-2 font-extrabold">
+                    <span className="text-5xl leading-none">{Math.abs(days)}</span>
+                    <span className="text-lg">{days < 0 ? t.reminderDaysOver : t.reminderDaysLeft}</span>
+                  </p>
+                  <p className="text-sm leading-snug">
+                    {t.reminderBsDate}
+                    <b className="block text-base">{bsDateText(expiry, lang) ?? expiry}</b>
+                    <span className="text-xs">({expiry})</span>
+                  </p>
+                </div>
+                <p className="mt-3 text-sm font-semibold">{status.text}</p>
+              </div>
+              <p className="mt-1.5 px-1 text-xs text-dark/70">
+                {t.reminderKept} {locked > 0 ? fill(t.reminderLocked, { days: locked }) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTyped(expiry);
+                      saveExpiry(null);
+                    }}
+                    className="min-h-8 font-semibold text-primary-dark underline"
+                  >
+                    {t.reminderChange}
+                  </button>
+                )}
+              </p>
+            </div>
 
             {events.length > 0 && (
               <div className="rounded-2xl border border-black/10 bg-sky-50/70 p-4">

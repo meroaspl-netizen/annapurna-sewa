@@ -5,11 +5,12 @@ import { WELFARE_BENEFITS, WELFARE_CONTACTS, WELFARE_OTHER, WELFARE_SOURCE } fro
 import { fill } from "@/lib/i18n";
 import { useLang } from "@/components/ui/LangProvider";
 
-export function WelfareGuide() {
+/** `only`: one benefit (or "other") already chosen in the three-step window. */
+export function WelfareGuide({ only }: { only?: string }) {
   const { lang, t } = useLang();
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6">
+    <div className={only ? "flex flex-col gap-4" : "mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6"}>
       <div className="flex gap-3 rounded-2xl border-2 border-red-300 bg-red-50 p-4 text-dark">
         <AlertTriangle className="mt-0.5 size-6 shrink-0 text-red-600" aria-hidden="true" />
         <div>
@@ -18,7 +19,7 @@ export function WelfareGuide() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4">
+      <div className={`rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 ${only ? "order-1" : ""}`}>
         <p className="font-bold text-dark">{t.welfareContactsTitle}</p>
         <p className="mt-1 flex gap-2 text-sm text-dark/80">
           <Info className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
@@ -39,9 +40,9 @@ export function WelfareGuide() {
         </ul>
       </div>
 
-      <div className="space-y-3">
-        {WELFARE_BENEFITS.map((benefit) => (
-          <details key={benefit.id} className="group overflow-hidden rounded-2xl border border-blue-200 bg-white/90 shadow-sm">
+      <div className="space-y-3 empty:hidden">
+        {WELFARE_BENEFITS.filter((benefit) => !only || benefit.id === only).map((benefit) => (
+          <details key={benefit.id} open={only ? true : undefined} className="group overflow-hidden rounded-2xl border border-blue-200 bg-white/90 shadow-sm">
             <summary className="flex cursor-pointer list-none items-center gap-3 p-4 [&::-webkit-details-marker]:hidden">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white">
                 <FileCheck2 className="size-5" aria-hidden="true" />
@@ -69,16 +70,16 @@ export function WelfareGuide() {
         ))}
       </div>
 
-      <div className="rounded-2xl border border-black/10 bg-white/80 p-4">
+      {(!only || only === "other") && <div className="rounded-2xl border border-black/10 bg-white/80 p-4">
         <p className="font-bold text-dark">{t.welfareOtherTitle}</p>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-dark/85">
           {WELFARE_OTHER.map((item) => (
             <li key={item.en}>{item[lang]}</li>
           ))}
         </ul>
-      </div>
+      </div>}
 
-      <p className="rounded-xl bg-amber-50 px-4 py-3 text-xs text-amber-900">
+      <p className={`rounded-xl bg-amber-50 px-4 py-3 text-xs text-amber-900 ${only ? "order-2" : ""}`}>
         {fill(t.welfareSource, { date: WELFARE_SOURCE.checked })}{" "}
         <a href={WELFARE_SOURCE.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold underline">
           feb.gov.np <ExternalLink className="size-3" aria-hidden="true" />

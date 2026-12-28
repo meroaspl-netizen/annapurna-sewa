@@ -18,7 +18,8 @@ import Link from "next/link";
 import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
-const FOOTER_LINKS = ["about", "notices", "faq", "refund", "privacy", "official"] as const;
+/** The company only; every service is in the ☰ menu (owner, 2026-12-28: nothing twice). */
+const FOOTER_LINKS = ["about", "refund", "privacy"] as const;
 
 const SOCIAL_LINKS = [
   { name: "Facebook", url: FACEBOOK_URL },

@@ -72,12 +72,12 @@ export const RETURN_POLICY: {
   afterGovernmentPayment: { title: Localized; text: Localized };
   note: Localized;
 } = {
-  title: { ne: "रिफन्ड नीति — अन्नपूर्ण सेवा प्रा. लि.", en: "Refund Policy — Annapurna Sewa Pvt. Ltd." },
-  subtitle: { ne: "पारदर्शी र निष्पक्ष रिफन्ड नीति", en: "Transparent and fair refund policy" },
+  title: { ne: "Refund Policy — अन्नपूर्ण सेवा प्रा. लि.", en: "Refund Policy — Annapurna Sewa Pvt. Ltd." },
+  subtitle: { ne: "पारदर्शी र निष्पक्ष Refund Policy", en: "Transparent and fair refund policy" },
   before: {
     title: { ne: "पैसा पठाउनुअघि", en: "Before you pay" },
     text: {
-      ne: "हामी प्रक्रिया, समय र शुल्क पहिल्यै बुझाउँछौँ। तपाईंको काम नवीकरण हो कि नयाँ श्रम, हामीसँग पक्का गर्नुहोस्। सबै बुझेर सहमत भएपछि मात्र पैसा पठाउनुहोस्।",
+      ne: "हामी प्रक्रिया, समय र शुल्क पहिल्यै बुझाउँछौँ। तपाईंको काम Renew हो कि नयाँ श्रम, हामीसँग पक्का गर्नुहोस्। सबै बुझेर सहमत भएपछि मात्र पैसा पठाउनुहोस्।",
       en: "We explain the process, the time and the fees first. Check with us whether you need a renewal or a new labour approval. Pay only after you understand and agree.",
     },
   },
@@ -86,7 +86,7 @@ export const RETURN_POLICY: {
       tone: "success",
       badge: { ne: "हाम्रो गल्ती भएमा", en: "Our mistake" },
       text: {
-        ne: "सेवा दिँदा हाम्रो टिमबाट कुनै गल्ती भएमा डकुमेन्टेसन शुल्क (सहजीकरण र परामर्शसहित) पूरै फिर्ता गर्छौं।",
+        ne: "सेवा दिँदा हाम्रो Team बाट कुनै गल्ती भएमा Documentation शुल्क (सहजीकरण र परामर्शसहित) पूरै फिर्ता गर्छौं।",
         en: "If our team makes an error while providing a service, we refund our full fee (facilitation, documentation and counselling).",
       },
     },
@@ -100,9 +100,9 @@ export const RETURN_POLICY: {
     },
     {
       tone: "warning",
-      badge: { ne: "नवीकरण होइन, नयाँ श्रम रहेछ भने", en: "It is a new approval, not a renewal" },
+      badge: { ne: "Renew होइन, नयाँ श्रम रहेछ भने", en: "It is a new approval, not a renewal" },
       text: {
-        ne: "नयाँ श्रममा सरकारी नियमअनुसार मेडिकल र ओरिएन्टेशन चाहिन्छ, र २ देखि ३ दिन लाग्न सक्छ। यो प्रक्रिया नगर्ने भए, वा गलत जानकारीका कारण काम नभए, रु ४५० काटेर बाँकी रकम फिर्ता हुन्छ।",
+        ne: "नयाँ श्रममा सरकारी नियमअनुसार Medical र Orientation चाहिन्छ, र २ देखि ३ दिन लाग्न सक्छ। यो प्रक्रिया नगर्ने भए, वा गलत जानकारीका कारण काम नभए, रु ४५० काटेर बाँकी रकम फिर्ता हुन्छ।",
         en: "Government rules require a medical and orientation for a new approval, and it can take 2 to 3 days. If you choose not to go through this, or the work fails because of incorrect information, NPR 450 is deducted and the rest is refunded.",
       },
     },
@@ -110,20 +110,20 @@ export const RETURN_POLICY: {
       tone: "info",
       badge: { ne: "फिर्ता गर्ने तरिका", en: "Refund method" },
       text: {
-        ne: "रकम जुन खाताबाट भुक्तानी भएको हो, त्यही खातामा मात्र फिर्ता हुन्छ।",
+        ne: "रकम जुन खाताबाट Payment भएको हो, त्यही खातामा मात्र फिर्ता हुन्छ।",
         en: "The refund is only sent to the same account the payment came from.",
       },
     },
   ],
   afterGovernmentPayment: {
-    title: { ne: "सरकारी प्रणालीमा रकम तिरिसकेपछि काम रोकेमा", en: "If you stop after the government payment is made" },
+    title: { ne: "सरकारी System मा रकम तिरिसकेपछि काम रोकेमा", en: "If you stop after the government payment is made" },
     text: {
-      ne: "तपाईंका लागि सरकारी प्रणालीमा तिरिसकेको रकम हामीले फिर्ता गर्न सक्दैनौँ। त्यो रकम र रु ४५० काटेर बाँकी रहे मात्र फिर्ता हुन्छ। सरकारले त्यो रकम फिर्ता दियो भने हामी तपाईंलाई दिन्छौँ। त्यसैले काम रोक्ने भए सकेसम्म चाँडो WhatsApp मा भन्नुहोस्।",
+      ne: "तपाईंका लागि सरकारी System मा तिरिसकेको रकम हामीले फिर्ता गर्न सक्दैनौँ। त्यो रकम र रु ४५० काटेर बाँकी रहे मात्र फिर्ता हुन्छ। सरकारले त्यो रकम फिर्ता दियो भने हामी तपाईंलाई दिन्छौँ। त्यसैले काम रोक्ने भए सकेसम्म चाँडो WhatsApp मा भन्नुहोस्।",
       en: "We cannot refund money already paid into the government system for you. That amount and NPR 450 are deducted, and only what is left is refunded. If the government returns the money, we pass it on to you. So if you want to stop, tell us on WhatsApp as early as you can.",
     },
   },
   note: {
-    ne: "रु ४५० परामर्श र सहजीकरणमा दिएको समयको शुल्क हो। हवाई टिकटको रिफन्ड एयरलाइन्सको नियमअनुसार हुन्छ।",
+    ne: "रु ४५० परामर्श र सहजीकरणमा दिएको समयको शुल्क हो। Flight Ticket को Refund Airline को नियमअनुसार हुन्छ।",
     en: "The NPR 450 covers the time we spend on advice and facilitation. Flight ticket refunds follow the airline’s rules.",
   },
 };
