@@ -38,8 +38,8 @@ export const PATHS = {
 const ne = {
   businessName: "अन्नपूर्ण सेवा",
   tagline: "व्यावसायिक सेवाका लागि तपाईंको भरपर्दो साथी",
-  headerTagline: "Annapurna Sewa · व्यावसायिक सेवा",
   headerSubName: "Annapurna Sewa",
+  headerTagline: "सही सूचना, सत्य तथ्य र विश्वसनीय सेवाको प्रतिबद्धता।",
   switchLanguage: "View this page in English",
   welcome: "अन्नपूर्ण सेवामा स्वागत छ",
 
@@ -588,8 +588,8 @@ export type Dictionary = typeof ne;
 const en: Dictionary = {
   businessName: "Annapurna Sewa",
   tagline: "Your Trusted Partner for Professional Services",
-  headerTagline: "अन्नपूर्ण सेवा · Professional Business Services",
   headerSubName: "अन्नपूर्ण सेवा",
+  headerTagline: "Correct information, true facts, reliable service.",
   switchLanguage: "यो पेज नेपालीमा हेर्नुहोस्",
   welcome: "Welcome to Annapurna Sewa",
 
