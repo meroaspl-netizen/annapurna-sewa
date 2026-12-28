@@ -17,7 +17,7 @@ const SLIDE_MS = 700;
  * and every few seconds the row of pictures slides smoothly to the next one, always forwards: after
  * the last notice a copy of the first slides in, then the row quietly jumps back to the real first.
  * It stops while the visitor's finger or mouse is on it, can be swiped on a phone, and stays still
- * for people who ask their device for less motion.
+ * for people who ask their device for less motion. Pictures only: tapping one opens nothing (owner, 2026-12-28).
  */
 export function NoticeSlider({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
@@ -63,9 +63,10 @@ export function NoticeSlider({ lang }: { lang: Lang }) {
       aria-label={t.noticeStripLabel}
       aria-roledescription="carousel"
       className="mx-auto max-w-3xl px-3 pt-3 sm:px-6"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
+      // A tap on a phone also counts as "mouse enter" and as focus, which would stop the slides for good.
+      onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
+      onFocus={(e) => e.target.matches(":focus-visible") && setPaused(true)}
       onBlur={() => setPaused(false)}
     >
       <div className="mb-1 flex items-center justify-between gap-3 text-[11px] font-semibold text-dark/70 sm:text-xs">
@@ -122,14 +123,10 @@ export function NoticeSlider({ lang }: { lang: Lang }) {
             const current = i === pos;
             const copy = i === count;
             return (
-              <Link
+              <div
                 key={copy ? "copy" : slide.page}
-                href={PATHS[slide.page][lang]}
                 aria-hidden={!current || copy}
-                tabIndex={current && !copy ? 0 : -1}
-                aria-roledescription="slide"
-                aria-label={slide.alt[lang]}
-                className="block aspect-[3/1] w-full shrink-0"
+                className="aspect-[3/1] w-full shrink-0"
               >
                 <Image
                   src={slide.image}
@@ -139,9 +136,10 @@ export function NoticeSlider({ lang }: { lang: Lang }) {
                   sizes="(min-width: 768px) 720px, 100vw"
                   priority={i === 0}
                   loading={i === 0 ? undefined : "eager"}
-                  className="h-full w-full object-contain"
+                  draggable={false}
+                  className="pointer-events-none h-full w-full select-none object-contain"
                 />
-              </Link>
+              </div>
             );
           })}
         </div>
