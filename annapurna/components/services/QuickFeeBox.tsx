@@ -1,35 +1,37 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
 import { Check } from "lucide-react";
 import { fill } from "@/lib/i18n";
 import { formatNprFor, GOVERNMENT } from "@/lib/fees";
 import { PERMIT_DOCUMENTS, PROCESSING_TIME } from "@/lib/site-content";
 import { documentLines } from "@/lib/whatsapp";
-import { quickAgeGroup } from "@/lib/quick-fee";
+import { birthFee } from "@/lib/quick-fee";
 import { cn } from "@/lib/cn";
 import { useLang } from "@/components/ui/LangProvider";
 import { useSendWhatsApp } from "@/components/ui/useSendWhatsApp";
 
 type Company = "sameCompany" | "changedCompany";
 
+/** As printed in the passport. */
+const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
 const toLangDigits = (value: number, lang: "ne" | "en") =>
   lang === "ne" ? String(value).replace(/\d/g, (d) => "०१२३४५६७८९".charAt(Number(d))) : String(value);
 
 /**
- * A short fee box: type the age, pick the company, see the total at once. Same fees and month rules as before.
- * With `step` (the three-step window) the age and company come first and the answer is a step of its own; it also
+ * A short fee box: type the passport's date of birth, pick the company, see the total at once. Same fees and month rules as before.
+ * With `step` (the three-step window) the birth date and company come first and the answer is a step of its own; it also
  * lists insurance, welfare fund, SSF and the documents, and sends them.
  */
 export function QuickFeeBox({ className, step, onNext }: { className?: string; step?: "ask" | "result"; onNext?: () => void }) {
   const detailed = step !== undefined;
   const { lang, t } = useLang();
   const send = useSendWhatsApp();
-  const [years, setYears] = useState("");
-  const [months, setMonths] = useState("");
+  const [birth, setBirth] = useState({ day: "", month: "", year: "" });
   const [company, setCompany] = useState<Company>("sameCompany");
-  const age = quickAgeGroup(years, months);
-  // An answer opened without an age (a shared link) asks first.
+  const age = birthFee(birth.year, birth.month, birth.day);
+  // An answer opened without a birth date (a shared link) asks first.
   const asking = step !== "result" || age.kind !== "group";
   const answering = step !== "ask";
   const [tried, setTried] = useState(false);
@@ -40,6 +42,12 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
         ? fill(t.quickAgeYearsMonths, { years: toLangDigits(age.years, lang), months: toLangDigits(age.months, lang) })
         : fill(t.quickAgeYears, { years: toLangDigits(age.years, lang) })
       : "";
+
+  const problem = { empty: t.quickEmpty, invalid: t.quickBirthInvalid, bs: t.quickBirthBs, outside: t.quickOutside, group: "" }[age.kind];
+  const part = (name: "day" | "month" | "year") => ({
+    value: birth[name],
+    onChange: (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setBirth({ ...birth, [name]: event.target.value }),
+  });
 
   function handleSend() {
     if (age.kind !== "group") {
@@ -62,7 +70,7 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
   }
 
   const field =
-    "w-full min-w-0 rounded-xl border-2 border-slate-300 bg-white px-3 py-2.5 text-center text-lg font-bold text-dark outline-none placeholder:text-base placeholder:font-normal placeholder:text-dark/40 focus:border-primary";
+    "w-full min-w-0 rounded-xl border-2 border-slate-300 bg-white px-2 py-2.5 text-center text-lg font-bold text-dark outline-none placeholder:text-base placeholder:font-normal placeholder:text-dark/40 focus:border-primary";
   const label = "block text-sm font-bold text-dark sm:text-base";
 
   return (
@@ -78,32 +86,47 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
 
         {asking && <>
         <div className={cn(!detailed && "mt-3")}>
-          <label htmlFor={detailed ? "quick-age-d" : "quick-age"} className={label}>
-            {t.quickAgeLabel}
+          <label htmlFor={detailed ? "quick-birth-d" : "quick-birth"} className={label}>
+            {t.quickBirthLabel}
           </label>
-          <div className="mt-1.5 grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-2">
+          {/* In the passport's own order, so it is copied as it stands (owner, 2026-12-28). */}
+          <div className="mt-1.5 grid grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,4fr)] gap-2">
             <input
-              id={detailed ? "quick-age-d" : "quick-age"}
+              id={detailed ? "quick-birth-d" : "quick-birth"}
+              aria-label={t.quickDay}
               inputMode="numeric"
-              autoComplete="off"
-              maxLength={3}
-              value={years}
-              onChange={(event) => setYears(event.target.value)}
-              placeholder={t.quickAgePlaceholder}
-              className={field}
-            />
-            <input
-              aria-label={t.quickMonths}
-              inputMode="numeric"
-              autoComplete="off"
+              autoComplete="bday-day"
               maxLength={2}
-              value={months}
-              onChange={(event) => setMonths(event.target.value)}
-              placeholder={t.quickMonths}
-              className={cn(field, age.kind === "group" && age.nearBoundary && "border-amber-400")}
+              placeholder={t.quickDay}
+              className={field}
+              {...part("day")}
+            />
+            <select
+              aria-label={t.quickMonth}
+              autoComplete="bday-month"
+              className={cn(field, "h-full", !birth.month && "text-base font-normal text-dark/40")}
+              {...part("month")}
+            >
+              <option value="">{t.quickMonth}</option>
+              {MONTHS.map((name, i) => (
+                <option key={name} value={i + 1} className="text-dark">
+                  {name}
+                </option>
+              ))}
+            </select>
+            <input
+              aria-label={t.quickYear}
+              inputMode="numeric"
+              autoComplete="bday-year"
+              maxLength={4}
+              placeholder={t.quickYear}
+              className={field}
+              {...part("year")}
             />
           </div>
-          <p className="mt-1 text-xs leading-snug text-dark/60">{t.quickMonthsHint}</p>
+          <p className={cn("mt-1 text-xs leading-snug", age.kind === "group" ? "font-semibold text-emerald-800" : "text-dark/60")} aria-live="polite">
+            {age.kind === "group" ? `✓ ${t.permitAge}: ${ageText}` : t.quickBirthHint}
+          </p>
         </div>
 
         <div className="mt-3">
@@ -156,7 +179,7 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
           <>
             {tried && age.kind !== "group" && (
               <p role="alert" className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900">
-                {age.kind === "outside" ? t.quickOutside : t.quickEmpty}
+                {problem}
               </p>
             )}
             <button
@@ -197,13 +220,15 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
               </li>
             ))}
           </ul>
-          <p className="mt-1.5 text-xs leading-snug text-dark/75">{t.quickTimeNote}</p>
+          {/* The times hold only with the FEIMS password (owner, 2026-12-28). */}
+          <p className="mt-2 text-xs font-semibold leading-snug text-dark">{t.quickTimePassword}</p>
+          <p className="mt-1 text-[11px] leading-snug text-dark/75">{t.quickTimeNote}</p>
         </div>
 
         <div className={cn("mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-blue-50 px-2 py-3 sm:px-4", step === "result" && !asking && "-order-1 px-4")} aria-live="polite">
           <div className="min-w-0 basis-full">
             {age.kind === "empty" && <p className="text-sm text-dark/70">👆 {t.quickEmpty}</p>}
-            {age.kind === "outside" && <p className="text-sm text-dark/80">{t.quickOutside}</p>}
+            {age.kind !== "empty" && problem && <p className="text-sm text-dark/80">{problem}</p>}
             {age.kind === "group" && (
               <>
                 <p className="text-2xl font-extrabold leading-tight text-primary-dark">{formatNprFor(age.group[company], lang)}</p>
@@ -229,11 +254,6 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
             </button>
           )}
         </div>
-        {age.kind === "group" && age.nearBoundary && (
-          <p className="-order-1 mt-2 rounded-md bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800">
-            {fill(t.quickBoundary, { years: toLangDigits(age.years, lang) })}
-          </p>
-        )}
         {step === "result" && !asking && (
           <div className="mt-3 rounded-xl border border-black/10 bg-white p-3">
             <p className="text-sm font-bold text-dark">{t.permitDocs}</p>
