@@ -17,7 +17,7 @@ const SLIDE_MS = 700;
  * and every few seconds the row of pictures slides smoothly to the next one, always forwards: after
  * the last notice a copy of the first slides in, then the row quietly jumps back to the real first.
  * It stops while the visitor's finger or mouse is on it, can be swiped on a phone, and stays still
- * for people who ask their device for less motion. Pictures only: tapping one opens nothing (owner, 2026-12-28).
+ * for people who ask their device for less motion.
  */
 export function NoticeSlider({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
@@ -123,10 +123,14 @@ export function NoticeSlider({ lang }: { lang: Lang }) {
             const current = i === pos;
             const copy = i === count;
             return (
-              <div
+              <Link
                 key={copy ? "copy" : slide.page}
+                href={PATHS[slide.page][lang]}
                 aria-hidden={!current || copy}
-                className="aspect-[3/1] w-full shrink-0"
+                tabIndex={current && !copy ? 0 : -1}
+                aria-roledescription="slide"
+                aria-label={slide.alt[lang]}
+                className="block aspect-[3/1] w-full shrink-0"
               >
                 <Image
                   src={slide.image}
@@ -136,10 +140,9 @@ export function NoticeSlider({ lang }: { lang: Lang }) {
                   sizes="(min-width: 768px) 720px, 100vw"
                   priority={i === 0}
                   loading={i === 0 ? undefined : "eager"}
-                  draggable={false}
-                  className="pointer-events-none h-full w-full select-none object-contain"
+                  className="h-full w-full object-contain"
                 />
-              </div>
+              </Link>
             );
           })}
         </div>

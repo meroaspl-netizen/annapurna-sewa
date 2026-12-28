@@ -2,10 +2,9 @@ import type { Localized, PATHS } from "./i18n";
 
 /**
  * The picture notices at the top of the home page, in the owner's order (2026-12-15); full-size originals 2172×724 from the owner (2026-12-17).
- * Each picture is a 3:1 banner made by the owner. The pictures only slide; tapping one opens nothing (owner, 2026-12-28).
+ * Each picture is a 3:1 banner made by the owner; tapping it opens the page it names.
  */
 export interface NoticeSlide {
-  /** The page the picture is about. */
   page: keyof typeof PATHS;
   image: string;
   /** What the picture says, for screen readers and search engines. */
