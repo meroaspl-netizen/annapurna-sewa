@@ -5,6 +5,7 @@ import { FeeCalculator } from "@/components/calculator/FeeCalculator";
 import { ServiceWorkspace } from "@/components/services/ServiceWorkspace";
 import { getNotices, toNoticeView } from "@/lib/notices";
 import { BackgroundLayer } from "@/components/layout/BackgroundLayer";
+import { FloatingAi } from "@/components/layout/FloatingAi";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { AppSideBadge } from "@/components/app/AppSideBadge";
 import { RadioProvider } from "@/components/app/RadioProvider";
@@ -42,6 +43,7 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
               {children}
               <FeeCalculator />
               <ServiceWorkspace notices={getNotices().map((notice) => toNoticeView(notice, lang))} />
+              <FloatingAi />
               <FloatingWhatsApp />
               <AppSideBadge />
               <BackToTop lang={lang} />

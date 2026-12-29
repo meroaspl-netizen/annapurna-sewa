@@ -145,6 +145,8 @@ const ne = {
   aiRetry: "फेरि प्रयास गर्नुहोस्",
   aiTeamButton: "WhatsApp मा Team लाई सोध्नुहोस्",
   aiTeamShort: "Team",
+  aiButton: "AI सपोर्ट",
+  aiButtonHint: "२४ सै घण्टा",
   aiNote: "AI ले गल्ती गर्न सक्छ। Passport Number, Password वा OTP नलेख्नुहोस्।",
   searchTopicPage: "सेवा Page",
   tileAskTitle: "जे पनि सोध्नुहोस्: उत्तर तुरुन्तै खोज्नुहोस्",
@@ -164,7 +166,6 @@ const ne = {
   toastWhatsApp: "WhatsApp खुल्दैछ। त्यहाँ Send थिचेर सन्देश पठाउनुहोस्।",
 
   calcButton: "श्रम Renew Calculator",
-  whatsAppTapHint: "यहाँ थिच्नुहोस्",
   countryAsk: "🌍 तपाईं कुन देशको श्रम Renew गर्न चाहनुहुन्छ?",
   countryHint: "आफ्नो देश थिच्नुहोस्, चाहिने Document तुरुन्तै हेर्नुहोस्",
   countryTitle: "{country}: श्रम Renew गर्न चाहिने Document",
@@ -751,6 +752,8 @@ const en: Dictionary = {
   aiRetry: "Try again",
   aiTeamButton: "Ask our team on WhatsApp",
   aiTeamShort: "Team",
+  aiButton: "AI Support",
+  aiButtonHint: "24 hours",
   aiNote: "AI can make mistakes. Do not type passport numbers, passwords or OTP codes.",
   searchTopicPage: "Service page",
   tileAskTitle: "Ask anything: find the answer instantly",
@@ -770,7 +773,6 @@ const en: Dictionary = {
   toastWhatsApp: "Opening WhatsApp. Press Send there to send your message.",
 
   calcButton: "Permit Renewal Calculator",
-  whatsAppTapHint: "Tap here",
   countryAsk: "🌍 Which country is your permit renewal for?",
   countryHint: "Tap your country to see the documents you need",
   countryTitle: "{country}: main documents for a permit renewal",

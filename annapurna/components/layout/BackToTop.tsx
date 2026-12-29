@@ -24,7 +24,7 @@ export function BackToTop({ lang }: { lang: Lang }) {
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label={t.backToTop}
       title={t.backToTop}
-      className="fixed right-3 bottom-20 z-40 flex items-center gap-1 rounded-full border border-primary/30 bg-white/95 px-3 py-2 text-xs font-semibold text-primary-dark shadow-lg hover:bg-white sm:right-7 sm:bottom-24"
+      className="fixed right-3 bottom-20 z-40 flex items-center gap-1 rounded-full border border-primary/30 bg-white/95 px-3 py-2 text-xs font-semibold text-primary-dark shadow-lg hover:bg-white sm:right-7 sm:bottom-42"
     >
       <ArrowUp className="size-4" aria-hidden="true" />
       {t.backToTop}
