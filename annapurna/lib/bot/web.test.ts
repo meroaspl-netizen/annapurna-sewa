@@ -66,8 +66,10 @@ describe("the website chat", () => {
   test("without the AI, a complaint or the customer's own case goes to the team", async () => {
     const tools = { memory: testMemory(), address: "a", ask: null };
     for (const message of ["mero paisa pathako 3 din bhayo kei khabar chaina", "मेरो काम कहिले हुन्छ? रिस उठ्यो"])
-      expect(await webReply([user(message)], tools)).toMatchObject({ text: WEB_TEAM_REPLY, team: true });
-    expect((await webReply([user("I want to complain about the fee")], tools)).text).toBe(WEB_TEAM_REPLY_EN);
+      expect(await webReply([user(message)], tools)).toMatchObject({ text: expect.stringContaining(WEB_TEAM_REPLY), team: true });
+    expect((await webReply([user("I want to complain about the fee")], tools)).text).toContain(WEB_TEAM_REPLY_EN);
+    const promises: Ask = async () => ({ reply: "Our Team will look into it.", team: true });
+    expect((await webReply([user("I want to complain")], { ...tools, ask: promises })).text).not.toContain("look into");
     expect((await webReply([user("पैसा कति लाग्छ?")], tools)).text).toContain("8,284");
   });
 

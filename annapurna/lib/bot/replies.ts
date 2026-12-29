@@ -22,4 +22,8 @@ export const TRUST_REPLY = [
   "- Password, OTP वा PIN हामी कहिल्यै माग्दैनौँ",
 ].join("\n");
 
+/** Before the team reply when the customer complains or asks about their own case. The AI kept promising a call back here. */
+export const OWN_CASE_REPLY = "तपाईंलाई भएको असुविधाका लागि माफ गर्नुहोस्। तपाईंको आफ्नै काम वा Payment को विवरण यो AI ले हेर्न सक्दैन।";
+export const OWN_CASE_REPLY_EN = "We are sorry for the trouble. This AI cannot see your own case or payment.";
+
 export const WEB_MENU = "कुन विषयमा जानकारी चाहियो? तलबाट एउटा छान्नुहोस्, वा WhatsApp मा हाम्रो Team लाई सोध्नुहोस्।";

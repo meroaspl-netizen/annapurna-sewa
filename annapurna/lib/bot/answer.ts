@@ -5,7 +5,7 @@ import { PATHS, type Lang } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/constants";
 import { findProblem, hidePrivateNumbers, tidy, type Problem } from "./guard";
 import { getKnowledge } from "./knowledge";
-import { TEAM_REPLY, WEB_MENU, WEB_TEAM_REPLY, WEB_TEAM_REPLY_EN, type Channel } from "./replies";
+import { TEAM_REPLY, OWN_CASE_REPLY, OWN_CASE_REPLY_EN, WEB_MENU, WEB_TEAM_REPLY, WEB_TEAM_REPLY_EN, type Channel } from "./replies";
 import { replyLanguage } from "./language";
 import { MENU, OWN_CASE, topicAnswer } from "./topics";
 
@@ -49,6 +49,7 @@ export const RULES = `तपाईं अन्नपूर्ण सेवा �
 - शुल्क, समय, Number, Link र नियम जानकारीमा लेखिएको जस्ताको तस्तै। आफ्नो अनुमान वा बाहिरको ज्ञान नराख्ने, आफैँ जोडघटाउ नगर्ने।
 - श्रम Renew को शुल्क उमेर र कम्पनी (उही कि फरक) मा भर पर्छ। दुवै थाहा भए त्यही एउटा रकम, कुन उमेर समूहको हो भनेर भन्ने। थाहा नभए तीनै समूहको रकम दिएर उमेर र कम्पनी सोध्ने।
 - पुरानै देशमा पुरानो वा नयाँ कम्पनीमा फर्किने भए Renew हो। पहिलो पटक जाने, देश फेर्ने वा Visit बाट फर्केको भए नयाँ श्रम हो। प्रस्ट नभए एउटा छोटो प्रश्न सोध्ने।
+- Team वा सेवा कहिले Online हुन्छ भनेर सोधे Team Online को समय भन्ने, Office खुल्ने समय होइन। Office को समय Office सोधेमा मात्र।
 - Office आउँछु, भेट्न आउँछु वा Office कहाँ छ भन्नेलाई पहिले आउनु पर्दैन, जहाँ हुनुहुन्छ त्यहीँबाट Online मै काम हुन्छ भनेर भन्ने। कसरी विश्वास गर्ने, ठगी हो कि (biswas, bharosa, trust, fraud) भनेर सोधे प्रश्न अस्पष्ट छ नभन्ने: दर्ता भएको कम्पनी र दर्ता नम्बर, निजी App सँगको सम्बन्ध र कम्पनीको आधिकारिक Bank खाता बताउने। Office मा आउनुहोस् भनेर कहिल्यै नबोलाउने। ठेगाना वा समय सोधेमा लुकाउने होइन, जानकारीमा भएकै दिने।
 - "पक्का हुन्छ" भनेर वचन नदिने। श्रम स्वीकृतिको निर्णय सरकारी निकायको हो।
 - हाम्रो शुल्कलाई सधैँ "सेवा सहजीकरण शुल्क" भन्ने।
@@ -131,9 +132,14 @@ function englishLinks(text: string): string {
   });
 }
 
+const ownCase = (lang: Lang): Reply => ({
+  text: lang === "en" ? `${OWN_CASE_REPLY_EN}\n\n${WEB_TEAM_REPLY_EN}` : `${OWN_CASE_REPLY}\n\n${WEB_TEAM_REPLY}`,
+  source: "team",
+});
+
 /** Without the AI: the fixed answer for the topic, else the menu. In English, the page about the topic. */
 export function fixedAnswer(message: string, channel: Channel = "whatsapp", lang: Lang = "ne"): Reply {
-  if (channel === "web" && OWN_CASE.test(message)) return { text: lang === "en" ? WEB_TEAM_REPLY_EN : WEB_TEAM_REPLY, source: "team" };
+  if (channel === "web" && OWN_CASE.test(message)) return ownCase(lang);
   const text = topicAnswer(message);
   if (channel === "web" && lang === "en") {
     const page = text?.match(OWN_PAGE)?.at(-1);
@@ -165,6 +171,7 @@ export async function answer(history: Turn[], ask: Ask | null = defaultAsk(), ch
         problem = "refusal";
         break;
       }
+      if (channel === "web" && result.team && OWN_CASE.test(latest)) return ownCase(lang);
       const checked = tidy(result.reply);
       const found = findProblem(checked, getKnowledge(), said, lang);
       const text = lang === "en" ? englishLinks(checked) : checked;
