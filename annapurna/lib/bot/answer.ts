@@ -3,7 +3,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { PATHS, type Lang } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/constants";
-import { findProblem, hidePrivateNumbers, tidy, type Problem } from "./guard";
+import { findProblem, isLong, hidePrivateNumbers, tidy, type Problem } from "./guard";
 import { getKnowledge } from "./knowledge";
 import { TEAM_REPLY, OWN_CASE_REPLY, OWN_CASE_REPLY_EN, WEB_MENU, WEB_TEAM_REPLY, WEB_TEAM_REPLY_EN, type Channel } from "./replies";
 import { replyLanguage } from "./language";
@@ -36,7 +36,9 @@ export const RULES = `तपाईं अन्नपूर्ण सेवा �
 
 जवाफको ढाँचा
 - पहिलो लाइनमै सोधेको प्रश्नको सिधा जवाफ। भूमिका, प्रश्न दोहोर्‍याउने वा "तपाईंको प्रश्न … बारेमा छ" नलेख्ने।
-- छोटो: सामान्यतया २ देखि ४ छोटा लाइन। दुई वा बढी कुरा भए "- " बुँदामा, एउटा बुँदामा एउटै कुरा। Document र शुल्कको सूचीमा मात्र लामो।
+- एकदम छोटो: १ देखि ३ छोटा वाक्य, त्यति नै। लामो जवाफले ग्राहक अलमलिन्छन्। Document, शुल्क वा चरणको सूची मात्र त्योभन्दा लामो हुन सक्छ, र त्यसको अगाडि–पछाडि बढीमा एक–एक वाक्य।
+- एउटै कुरा दोहोर्‍याएर नभन्ने। यही कुराकानीमा भनिसकेको कुरा फेरि नलेख्ने; ग्राहकले त्यही फेरि सोधे एक वाक्यमा मात्र भन्ने।
+- जवाफ दिइसकेपछि "थप सोध्नुहोस्", "पुष्टि गर्नुहोस्" वा सारांश नथप्ने। ग्राहकले भनिसकेको उमेर वा कम्पनी फेरि नसोध्ने।
 - सोधेको कुरा मात्र भन्ने। नसोधेका सेवा, सूची वा सूचना नथप्ने।
 - दुई वा बढी Document, शुल्क वा चरण भए एउटै वाक्यमा नगाँस्ने, हरेक छुट्टै लाइनमा "- " राखेर लेख्ने।
 - शुल्क सोध्दा रकम, कुन उमेर समूह र कम्पनीको हो, र थप तिर्नु पर्दैन भन्ने मात्र। नसोधी रकमको टुक्रा विवरण, आफैँ गर्ने तरिका वा समय नथप्ने।
@@ -87,6 +89,7 @@ const FIXES: Record<Problem, string> = {
   number: "जवाफमा वेबसाइटको जानकारीमा नभएको अंक थियो। जानकारीमा भएका अंक मात्र राखेर फेरि लेख्नुहोस्।",
   link: "जवाफमा वेबसाइटको जानकारीमा नभएको Link थियो। जानकारीमा भएको Link मात्र राख्नुहोस् वा Link नै नराख्नुहोस्।",
   handover: "तपाईंले Team लाई केही पठाउन वा खबर गर्न सक्नुहुन्न, तर जवाफमा त्यस्तो लेखिएको थियो। त्यो नलेखी फेरि लेख्नुहोस्।",
+  long: "जवाफ लामो भयो। सोधेको कुराको मात्र जवाफ १ देखि ३ छोटा वाक्यमा, वा छोटो सूचीमा फेरि लेख्नुहोस्।",
   empty: "जवाफ खाली थियो। छोटो जवाफ लेख्नुहोस्।",
 };
 
@@ -163,6 +166,8 @@ export async function answer(history: Turn[], ask: Ask | null = defaultAsk(), ch
   const safe = history.map((turn) => (turn.role === "user" ? { ...turn, content: hidePrivateNumbers(turn.content) } : turn));
   const said = safe.filter((turn) => turn.role === "user").map((turn) => turn.content).join("\n");
   let problem: Reply["problem"];
+  /** Right but long: used only if the shorter try fails. */
+  let spare: Reply | undefined;
   try {
     for (let attempt = 0; attempt < 2; attempt += 1) {
       const fix: Problem | undefined = problem === "refusal" || problem === "error" ? undefined : problem;
@@ -175,14 +180,19 @@ export async function answer(history: Turn[], ask: Ask | null = defaultAsk(), ch
       const checked = tidy(result.reply);
       const found = findProblem(checked, getKnowledge(), said, lang);
       const text = lang === "en" ? englishLinks(checked) : checked;
-      if (!found) return result.team ? { text: `${text}\n\n${teamReply}`, source: "team" } : { text, source: "ai" };
-      problem = found;
+      if (!found) {
+        const reply: Reply = result.team ? { text: `${text}\n\n${teamReply}`, source: "team" } : { text, source: "ai" };
+        if (attempt > 0 || !isLong(checked)) return reply;
+        spare = reply;
+      }
+      problem = found ?? "long";
     }
   } catch (error) {
     // Only the kind of error: the message could repeat what the customer wrote.
     console.error("bot ai error", error instanceof Error ? error.name : "unknown");
     problem = "error";
   }
+  if (spare) return spare;
   // A fixed text could miss what was asked, so it is only used when the AI could not be reached.
   return problem === "error" ? { ...fixedAnswer(latest, channel, lang), problem } : { text: teamReply, source: "team", problem };
 }

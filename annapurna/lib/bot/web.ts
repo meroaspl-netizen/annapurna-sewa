@@ -8,13 +8,16 @@ import { WANTS_TEAM } from "./handle";
 import type { Memory } from "./memory";
 import type { Lang } from "@/lib/i18n";
 import { replyLanguage } from "./language";
-import { TRUST_REPLY, WEB_TEAM_REPLY, WEB_TEAM_REPLY_EN } from "./replies";
+import { END_REPLY, END_REPLY_EN, TRUST_REPLY, WEB_TEAM_REPLY, WEB_TEAM_REPLY_EN } from "./replies";
 
 /** AI answers for one internet address in an hour. Workers in one camp can share an address, so it is not small. */
 export const HOURLY_LIMIT = 60;
 /** AI answers for the whole site in a day; AI_DAILY_LIMIT in Vercel changes it. */
 export const DAILY_LIMIT = 500;
-const MAX_TURNS = 10;
+/** Questions answered in one chat; after that the team takes over (owner, 2026-12-29: 5 to 6). */
+export const MAX_QUESTIONS = 6;
+/** Enough turns to see one question too many. */
+const MAX_TURNS = 2 * MAX_QUESTIONS + 1;
 export const MAX_QUESTION = 500;
 
 const Body = z.object({
@@ -74,6 +77,8 @@ export async function webReply(
   { memory, address, ask, page = "ne", now = Date.now() }: { memory: Memory; address: string; ask: Ask | null; page?: Lang; now?: number },
 ): Promise<WebReply & { source: string }> {
   const lang = replyLanguage(chat.filter((turn) => turn.role === "user").map((turn) => turn.content), page);
+  if (chat.filter((turn) => turn.role === "user").length > MAX_QUESTIONS)
+    return { text: lang === "en" ? END_REPLY_EN : END_REPLY, team: true, menu: false, source: "end" };
   if (WANTS_TEAM.test(chat.at(-1)!.content))
     return { text: lang === "en" ? WEB_TEAM_REPLY_EN : WEB_TEAM_REPLY, team: true, menu: false, source: "team-asked" };
   if (lang === "ne" && TRUST.test(chat.at(-1)!.content)) return { text: TRUST_REPLY, team: false, menu: false, source: "trust" };

@@ -56,6 +56,13 @@ export function isEnglish(text: string): boolean {
   return latin > 0 && other / (latin + other) < 0.1;
 }
 
+/** Lists of documents or fees may run on; the sentences around them may not. */
+export function isLong(text: string): boolean {
+  const lines = text.replace(URL_PATTERN, "").split("\n");
+  const sentences = lines.filter((line) => !/^\s*(-|\d+\.)\s/.test(line)).join("").length;
+  return sentences > 220 || lines.join("").length > 650;
+}
+
 /** Every number as plain digits: "रु ८,२८४" and "8284" are the same number. */
 export function numbersIn(text: string): string[] {
   return (latinDigits(text).match(/\d[\d,]*/g) ?? []).map((n) => n.replace(/,/g, ""));
@@ -64,7 +71,7 @@ export function numbersIn(text: string): string[] {
 const cleanUrl = (url: string) => url.toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/[.,।/]+$/, "");
 const urlsIn = (text: string) => (text.match(URL_PATTERN) ?? []).map(cleanUrl);
 
-export type Problem = "language" | "number" | "link" | "empty" | "handover";
+export type Problem = "language" | "number" | "link" | "empty" | "handover" | "long";
 
 /**
  * What is wrong with a reply, or null when it may be sent. `known` is the website text;

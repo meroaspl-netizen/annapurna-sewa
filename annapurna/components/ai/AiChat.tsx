@@ -19,7 +19,8 @@ interface Message {
 }
 
 const MAX_QUESTION = 500;
-const KEPT_MESSAGES = 10;
+/** One question more than the server answers in a chat, so it can see the end (MAX_QUESTIONS in lib/bot/web.ts). */
+const KEPT_MESSAGES = 13;
 const CHIP =
   "rounded-full border border-blue-200 bg-blue-50 px-3 py-2 text-left text-sm font-medium text-blue-900 transition-colors hover:border-blue-400 hover:bg-blue-100 disabled:opacity-50";
 

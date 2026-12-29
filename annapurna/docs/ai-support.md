@@ -21,4 +21,5 @@ Key कसैलाई, Claude लाई पनि, नपठाउनुहो�
 
 - एउटा Internet ठेगानाबाट घण्टामा 60, पूरै Website मा दिनमा 500 AI जवाफ। नाघे तयारी जवाफ चल्छ। यो गन्ती अन्दाजी हो।
 - पक्का सीमा: platform.claude.com मा Credit किन्दा Auto-reload बन्द राख्ने। Credit सकिए AI रोकिन्छ, तयारी जवाफ चल्छ।
+- एउटा कुराकानीमा ६ प्रश्नसम्म जवाफ, त्यसपछि WhatsApp मा Team कहाँ पठाउँछ (`MAX_QUESTIONS`, `lib/bot/web.ts`)।
 - AI बन्द गर्न `ANTHROPIC_API_KEY` हटाएर Redeploy गर्ने।

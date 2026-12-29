@@ -5,9 +5,9 @@ import type { Ask } from "./answer";
 import { isNepali } from "./guard";
 import { replyLanguage } from "./language";
 import { testMemory } from "./memory";
-import { WEB_MENU, WEB_TEAM_REPLY, WEB_TEAM_REPLY_EN } from "./replies";
+import { END_REPLY, WEB_MENU, WEB_TEAM_REPLY, WEB_TEAM_REPLY_EN } from "./replies";
 import { topicAnswer, TOPICS } from "./topics";
-import { HOURLY_LIMIT, readChat, webReply } from "./web";
+import { HOURLY_LIMIT, MAX_QUESTIONS, readChat, webReply } from "./web";
 
 const user = (content: string) => ({ role: "user" as const, content });
 const good: Ask = async () => ({ reply: "श्रम Renew मा सामान्यतया १ देखि २४ घण्टा लाग्छ।", team: false });
@@ -19,7 +19,7 @@ describe("the website chat", () => {
       expect(readChat(bad)).toBeNull();
     const long = Array.from({ length: 21 }, (_, i) => (i % 2 ? { role: "assistant" as const, content: "b" } : user("a")));
     const chat = readChat({ messages: long })!.turns;
-    expect(chat.length).toBeLessThanOrEqual(10);
+    expect(chat.length).toBe(13);
     expect(chat[0]!.role).toBe("user");
   });
 
@@ -79,6 +79,25 @@ describe("the website chat", () => {
       expect((await webReply([user(message)], tools)).text).toContain("356252/81/82");
     expect((await webReply([user("अर्को कम्पनीले ठग्यो")], tools)).text).not.toContain("356252/81/82");
     expect(topicAnswer("office kaha cha")).toContain("बिहान ८");
+  });
+
+  test("after six questions the team takes over, with thanks", async () => {
+    const chat = (questions: number) => readChat({ messages: Array.from({ length: 2 * questions - 1 }, (_, i) => (i % 2 ? { role: "assistant", content: "छ" } : user("कति लाग्छ?"))) })!.turns;
+    const tools = { memory: testMemory(), address: "a", ask: good };
+    expect((await webReply(chat(MAX_QUESTIONS), tools)).source).toBe("ai");
+    for (const questions of [MAX_QUESTIONS + 1, 12]) expect(await webReply(chat(questions), tools)).toMatchObject({ text: END_REPLY, team: true });
+    expect(END_REPLY).toContain("हस्त, धन्यवाद");
+  });
+
+  test("asks once for a shorter answer, and keeps the long one if that fails", async () => {
+    const long = "श्रम स्वीकृति Renew सामान्यतया छिटो हुन्छ। ".repeat(8).trim();
+    const short = "श्रम Renew छिटो हुन्छ।";
+    const run = (second: string) => {
+      const ask = vi.fn<Ask>().mockResolvedValueOnce({ reply: long, team: false }).mockResolvedValueOnce({ reply: second, team: false });
+      return webReply([user("कति छिटो?")], { memory: testMemory(), address: "a", ask });
+    };
+    expect((await run(short)).text).toBe(short);
+    expect((await run("है")).text).toBe(long);
   });
 
   test("explains the payment steps, never an account number", () => {
