@@ -34,14 +34,14 @@ describe("the website chat", () => {
   });
 
   test("never shows a Hindi answer or an amount the site does not have", async () => {
-    for (const reply of ["आपका काम 24 घंटे में होगा।", "जम्मा शुल्क रु ७,७७७ लाग्छ।", "Passport को Photo चाहिन्छ।\nHamilai WhatsApp ma Photo pathaunuhos, hami jachera garidinchhau.", "माफ गर्नुहोस्, यो कुरा Team लाई पठाइएको छ।"]) {
+    for (const reply of ["आपका काम 24 घंटे में होगा।", "जम्मा शुल्क रु ७,७७७ लाग्छ।", "Passport को Photo चाहिन्छ।\nHamilai WhatsApp ma Photo pathaunuhos, hami jachera garidinchhau.", "माफ गर्नुहोस्, यो कुरा Team लाई पठाइएको छ।", "थप सहयोगका लागि Team लाई खबर गरिएको छ।", "Team लाई तपाईंको कुरा बुझाउँछु।", "उहाँहरूले तपाईंसँग सम्पर्क गर्नुहुनेछ।"]) {
       const result = await webReply([user("कति लाग्छ?")], { memory: testMemory(), address: "a", ask: async () => ({ reply, team: false }) });
       expect(result.text).toBe(WEB_TEAM_REPLY);
     }
   });
 
   test("lets names in English letters and advice to write to the team through", async () => {
-    for (const reply of ["यी Document चाहिन्छ:\n- Passport Size Photo\n- Visa Card", "कृपया Team लाई WhatsApp मा आफ्नो नाम पठाउनुहोस्।"]) {
+    for (const reply of ["यी Document चाहिन्छ:\n- Passport Size Photo\n- Visa Card", "कृपया Team लाई WhatsApp मा आफ्नो नाम पठाउनुहोस्।", "हाम्रो Team ले Document जाँचेर कम्पनीको आधिकारिक Bank खाता WhatsApp मै दिन्छ।", "Team लाई सम्पर्क गर्नुहोस्।"]) {
       const result = await webReply([user("के चाहिन्छ?")], { memory: testMemory(), address: "a", ask: async () => ({ reply, team: false }) });
       expect(result.text).toBe(reply);
     }
