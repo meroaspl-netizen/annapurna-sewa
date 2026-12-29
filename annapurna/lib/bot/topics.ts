@@ -84,6 +84,10 @@ const nepaliNumber = (n: number) => String(n).replace(/\d/g, (d) => "०१२�
 export const MENU = `कुन विषयमा जानकारी चाहियो? Number मात्र पठाउनुहोस्:\n${TOPICS.map((topic, i) => `${nepaliNumber(i + 1)}. ${topic.name}`).join("\n")}\n\nहाम्रो Team सँग कुरा गर्न *Team* लेख्नुहोस्।`;
 
 /** The fixed answer for a message, or null when its topic is not clear. Later topics are more specific, so they win. */
+/** A complaint, or the customer's own case or money: a list of fees would only make them angrier. */
+export const OWN_CASE =
+  /गुनासो|रिस\s*उठ|ठग|मेरो\s*काम|खबर\s*(छैन|आएन)|पैसा\s*(पठाए|पठाएँ|तिरे|तिरेँ|हाले)|\b(complain\w*|fraud|scam|angry|my\s+(case|application|status)|mero\s+ka+m|khabar\s+(chaina|xaina|aayena)|paisa\s+(pathako|pathaye\w*|tireko|tire|haleko))\b/iu;
+
 export function topicAnswer(message: string): string | null {
   const number = Number(latinDigits(message).trim());
   if (Number.isInteger(number) && TOPICS[number - 1]) return TOPICS[number - 1]!.text();

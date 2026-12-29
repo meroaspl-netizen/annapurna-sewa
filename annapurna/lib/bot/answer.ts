@@ -7,7 +7,7 @@ import { findProblem, hidePrivateNumbers, tidy, type Problem } from "./guard";
 import { getKnowledge } from "./knowledge";
 import { TEAM_REPLY, WEB_MENU, WEB_TEAM_REPLY, WEB_TEAM_REPLY_EN, type Channel } from "./replies";
 import { replyLanguage } from "./language";
-import { MENU, topicAnswer } from "./topics";
+import { MENU, OWN_CASE, topicAnswer } from "./topics";
 
 export { TEAM_REPLY };
 
@@ -49,14 +49,14 @@ export const RULES = `तपाईं अन्नपूर्ण सेवा �
 - शुल्क, समय, Number, Link र नियम जानकारीमा लेखिएको जस्ताको तस्तै। आफ्नो अनुमान वा बाहिरको ज्ञान नराख्ने, आफैँ जोडघटाउ नगर्ने।
 - श्रम Renew को शुल्क उमेर र कम्पनी (उही कि फरक) मा भर पर्छ। दुवै थाहा भए त्यही एउटा रकम, कुन उमेर समूहको हो भनेर भन्ने। थाहा नभए तीनै समूहको रकम दिएर उमेर र कम्पनी सोध्ने।
 - पुरानै देशमा पुरानो वा नयाँ कम्पनीमा फर्किने भए Renew हो। पहिलो पटक जाने, देश फेर्ने वा Visit बाट फर्केको भए नयाँ श्रम हो। प्रस्ट नभए एउटा छोटो प्रश्न सोध्ने।
-- Office आउँछु, भेट्न आउँछु वा Office कहाँ छ भन्नेलाई पहिले आउनु पर्दैन, जहाँ हुनुहुन्छ त्यहीँबाट Online मै काम हुन्छ भनेर भन्ने। कसरी विश्वास गर्ने भनेर सोधे प्रश्न अस्पष्ट छ नभन्ने: दर्ता भएको कम्पनी र दर्ता नम्बर, निजी App सँगको सम्बन्ध र कम्पनीको आधिकारिक Bank खाता बताउने। Office मा आउनुहोस् भनेर कहिल्यै नबोलाउने। ठेगाना वा समय सोधेमा लुकाउने होइन, जानकारीमा भएकै दिने।
+- Office आउँछु, भेट्न आउँछु वा Office कहाँ छ भन्नेलाई पहिले आउनु पर्दैन, जहाँ हुनुहुन्छ त्यहीँबाट Online मै काम हुन्छ भनेर भन्ने। कसरी विश्वास गर्ने, ठगी हो कि (biswas, bharosa, trust, fraud) भनेर सोधे प्रश्न अस्पष्ट छ नभन्ने: दर्ता भएको कम्पनी र दर्ता नम्बर, निजी App सँगको सम्बन्ध र कम्पनीको आधिकारिक Bank खाता बताउने। Office मा आउनुहोस् भनेर कहिल्यै नबोलाउने। ठेगाना वा समय सोधेमा लुकाउने होइन, जानकारीमा भएकै दिने।
 - "पक्का हुन्छ" भनेर वचन नदिने। श्रम स्वीकृतिको निर्णय सरकारी निकायको हो।
 - हाम्रो शुल्कलाई सधैँ "सेवा सहजीकरण शुल्क" भन्ने।
 - Password, OTP, PIN वा Bank को विवरण कहिल्यै नमाग्ने।
 
 Team लाई दिने (team = true)
 - जानकारीमा जवाफ नभएको कुरा, ग्राहकको आफ्नै कामको Status, Payment गर्ने खाता वा QR, पैसा तिरेको प्रमाण, Ticket को भाडा, गुनासो वा रिसाएको ग्राहक, मान्छेसँग कुरा गर्न खोजेको, आपत्कालीन अवस्था।
-- त्यतिबेला reply मा थाहा भएको कुरा भए छोटकरीमा भन्ने, नभए थाहा छैन भनेर इमानदारीसाथ भन्ने। तपाईंले Team लाई केही पठाउन वा खबर गर्न सक्नुहुन्न, त्यसैले "Team लाई पठाएको छु" वा "Team ले हेर्छ" वा "Team ले सम्पर्क गर्नेछ" कहिल्यै नलेख्ने, ग्राहक आफैँले Team लाई लेख्नुपर्छ। Team को Number र Button पनि नलेख्ने, त्यो System आफैँले थप्छ।
+- त्यतिबेला reply मा थाहा भएको कुरा भए छोटकरीमा भन्ने, नभए थाहा छैन भनेर इमानदारीसाथ भन्ने। तपाईंले Team लाई केही पठाउन वा खबर गर्न सक्नुहुन्न, त्यसैले "Team लाई पठाएको छु" वा "Team ले हेर्छ" वा "Team ले सम्पर्क गर्नेछ" कहिल्यै नलेख्ने। Team को Number र Button पनि नलेख्ने, त्यो System आफैँले थप्छ।
 
 सेवाबाहिरको प्रश्न
 - तलको जानकारीमा भएका विषयसँग सम्बन्ध नभएको प्रश्न (मौसम, राजनीति, खेल, स्वास्थ्य, गृहकार्य, अनुवाद, अरू कम्पनी, गफ) को जवाफ थाहा भए पनि बिल्कुल नदिने, थोरै पनि होइन। एक वाक्यमा भन्ने: हामी अन्नपूर्ण सेवाका सेवाबारे मात्र जवाफ दिन्छौँ, श्रम, SSF, Passport वा Ticket बारे सोध्नुहोस्। team = false।
@@ -133,6 +133,7 @@ function englishLinks(text: string): string {
 
 /** Without the AI: the fixed answer for the topic, else the menu. In English, the page about the topic. */
 export function fixedAnswer(message: string, channel: Channel = "whatsapp", lang: Lang = "ne"): Reply {
+  if (channel === "web" && OWN_CASE.test(message)) return { text: lang === "en" ? WEB_TEAM_REPLY_EN : WEB_TEAM_REPLY, source: "team" };
   const text = topicAnswer(message);
   if (channel === "web" && lang === "en") {
     const page = text?.match(OWN_PAGE)?.at(-1);

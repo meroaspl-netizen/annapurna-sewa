@@ -39,6 +39,8 @@ export function hasLatinSentence(text: string): boolean {
 export function claimsHandover(text: string): boolean {
   if (/\b(i|we)('ve|'ll| have| will)?\s+(passed|pass|forward(ed)?|sent|send|told|tell|informed|inform|notified|notify)\b[^.\n]{0,40}\bteam\b/i.test(text)) return true;
   if (/\bteam\b[^.\n]{0,30}\b(will|'ll)\s+(\w+\s+)?(contact|call|message|get back to|reach out to)\s+you\b/i.test(text)) return true;
+  if (/\b(complaint|request|message|issue)\b[^.\n]{0,20}\b(noted|recorded|registered|forwarded)\b/i.test(text)) return true;
+  if (/गुनासो[^।\n]{0,20}(दर्ता|टिपि|नोट|रेकर्ड)/u.test(text)) return true;
   // "They will contact you": nobody was told, so the customer would wait for nothing.
   if (/(सम्पर्क|फोन|कल|call|contact|phone)\s*(गर्नुहुनेछ|गर्नेछ|गर्नेछन्|गर्नेछौँ|गर्नेछौं|गर्छौँ|गर्छौं)/iu.test(text)) return true;
   return /(team|टिम|टीम)\s*(लाई|मा|सम्म)[^।\n]{0,40}(पठाइ|पठाएँ|पठाएको|पठाएका|पठाउँछु|पठाउनेछ|पुर्‍या|जानकारी\s*(दिएको|दिएँ|दिन्छु|गराएको)|खबर\s*(गरेको|गरेँ|गर्छु|गरिए|गरिने|गरिदि|गर्नेछ)|बुझाउँछु|बुझाउनेछ|भन्छु|भनिदि|सुनाउँछु)/iu.test(text);
