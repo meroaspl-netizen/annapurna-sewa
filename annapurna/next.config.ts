@@ -31,6 +31,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // The assistant (WhatsApp and /ai) reads the notices while running, not only at build time.
+  outputFileTracingIncludes: { "/api/whatsapp": ["./content/notices/**"], "/api/ai": ["./content/notices/**"] },
   async headers() {
     return [
       {

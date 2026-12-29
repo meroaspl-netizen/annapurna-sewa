@@ -4,9 +4,9 @@ import { FLOWS } from "./service-flows";
 import { cardForPath, HUB_CARDS, parseSevaHash, SERVICE_HUB, sevaHash } from "./service-hub";
 
 describe("the service cards and menu", () => {
-  it("cover every page of the site; about, refund and FAQ are choices of Support, privacy is in the footer", () => {
+  it("cover every page of the site; about, refund and FAQ are choices of Support, privacy is in the footer, the AI chat has its own link", () => {
     const covered = new Set(HUB_CARDS.map((c) => c.page));
-    expect(Object.keys(PATHS).filter((p) => !covered.has(p as keyof typeof PATHS))).toEqual(["home", "faq", "refund", "privacy", "about"]);
+    expect(Object.keys(PATHS).filter((p) => !covered.has(p as keyof typeof PATHS))).toEqual(["home", "faq", "refund", "ai", "privacy", "about"]);
     expect(FLOWS.support!.options!.map((o) => o.id)).toEqual(expect.arrayContaining(["faq-permit", "refund", "about", "gunaso"]));
   });
 

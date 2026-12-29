@@ -3,9 +3,9 @@ import type { Localized } from "./i18n";
 /**
  * The privacy policy, written from what the site really does (checked in the code, 2026-12-17):
  * no accounts, no forms that store data, no tracking cookies, anonymous visitor counts only,
- * and customer details only through WhatsApp. Change this text whenever any of that changes.
+ * customer details only through WhatsApp, and AI Support questions sent to Anthropic. Change this text whenever any of that changes.
  */
-export const PRIVACY_UPDATED: Localized = { ne: "पुस १३, २०८३", en: "13 Poush 2083 (28 December 2026)" };
+export const PRIVACY_UPDATED: Localized = { ne: "पुस १४, २०८३", en: "14 Poush 2083 (29 December 2026)" };
 
 export const PRIVACY_SECTIONS: { title: Localized; points: Localized[] }[] = [
   {
@@ -48,6 +48,23 @@ export const PRIVACY_SECTIONS: { title: Localized; points: Localized[] }[] = [
       {
         ne: "स्वागत सन्देश एकपटक मात्र देखाउन ब्राउजरको अस्थायी मेमोरीमा एउटा सानो चिनो राखिन्छ। ब्राउजर बन्द गर्दा त्यो आफैँ मेटिन्छ।",
         en: "To show the welcome message only once, a small mark is kept in your browser's temporary memory. It is removed when you close the browser.",
+      },
+    ],
+  },
+  {
+    title: { ne: "अन्नपूर्ण AI सपोर्ट", en: "Annapurna AI Support" },
+    points: [
+      {
+        ne: "AI सपोर्टमा तपाईंले लेखेको कुरा जवाफ बनाउन AI सेवा (Anthropic) मा पठाइन्छ। Passport, Phone जस्ता Number र Email भेटिए पठाउनुअघि System ले लुकाउँछ, तर कृपया त्यस्ता विवरण नलेख्नुहोस्।",
+        en: "What you type in AI Support is sent to an AI service (Anthropic) to write the answer. The system hides passport and phone numbers and email addresses it finds first, but please do not type such details.",
+      },
+      {
+        ne: "कुराकानी हामी राख्दैनौँ। Page बन्द गर्दा तपाईंको Browser बाट पनि हट्छ। AI सेवाले आफ्नो नियमअनुसार केही समय राख्न सक्छ।",
+        en: "We do not keep the chat. Closing the page removes it from your browser too. The AI service may keep it for some time under its own rules.",
+      },
+      {
+        ne: "दुरुपयोग रोक्न एउटै Internet ठेगानाबाट कति प्रश्न आए भन्ने संख्या मात्र, ठेगाना नखुल्ने गरी, 1 घण्टा राखिन्छ।",
+        en: "To prevent misuse, we keep only a count of questions per internet address for 1 hour, in a form that does not show the address.",
       },
     ],
   },

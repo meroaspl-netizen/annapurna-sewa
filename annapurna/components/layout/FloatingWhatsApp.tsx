@@ -15,13 +15,18 @@ export function isInfoOnlyPage(pathname: string): boolean {
   return pages.some((p) => pathname === p.ne || pathname === p.en);
 }
 
+/** The AI chat fills the whole screen and has its own WhatsApp button. */
+export function isChatPage(pathname: string): boolean {
+  return pathname === PATHS.ai.ne || pathname === PATHS.ai.en;
+}
+
 export function FloatingWhatsApp() {
   const { t } = useLang();
   const attempt = useCooldown();
   const { showToast } = useToast();
   const pathname = usePathname();
 
-  if (isInfoOnlyPage(pathname)) return null;
+  if (isInfoOnlyPage(pathname) || isChatPage(pathname)) return null;
 
   return (
     <button

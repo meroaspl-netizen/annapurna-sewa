@@ -80,7 +80,7 @@ export function noticesMetadata(lang: Lang): Metadata {
 
 export function servicePageMetadata(
   lang: Lang,
-  page: "shram" | "newShram" | "ticket" | "ssf" | "police" | "passport" | "faq" | "refund" | "ask" | "ssfHospitals" | "reminder" | "welfare" | "fraud" | "documents" | "nid" | "licence" | "embassy" | "visa" | "official" | "app" | "medical" | "about" | "shramCheck" | "destinations" | "privacy",
+  page: "shram" | "newShram" | "ticket" | "ssf" | "police" | "passport" | "faq" | "refund" | "ask" | "ai" | "ssfHospitals" | "reminder" | "welfare" | "fraud" | "documents" | "nid" | "licence" | "embassy" | "visa" | "official" | "app" | "medical" | "about" | "shramCheck" | "destinations" | "privacy",
 ): Metadata {
   const t = getDictionary(lang);
   const text = {
@@ -93,6 +93,7 @@ export function servicePageMetadata(
     faq: [t.faqTitle, t.faqPageIntro],
     refund: [t.refundPageTitle, t.refundPageIntro],
     ask: [t.askTitle, t.askPageIntro],
+    ai: [t.aiTitle, t.aiPageIntro],
     ssfHospitals: [t.hospitalsTitle, t.hospitalsPageIntro],
     reminder: [t.reminderTitle, t.reminderPageIntro],
     welfare: [t.welfareTitle, t.welfarePageIntro],

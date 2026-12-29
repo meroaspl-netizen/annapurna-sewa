@@ -52,6 +52,7 @@
 - /faq
 - /refund
 - /gopaniyata
+- /ai (अन्नपूर्ण AI सपोर्ट, सिधै Link बाट)
 - /hamro-barema
 
 /faq, /refund र /hamro-barema "सोध्नुहोस्" सेवाभित्र पनि छन्; /refund, /gopaniyata र /hamro-barema Footer मा छन्।

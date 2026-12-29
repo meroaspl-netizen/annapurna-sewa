@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Calculator } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { isInfoOnlyPage } from "@/components/layout/FloatingWhatsApp";
+import { isChatPage, isInfoOnlyPage } from "@/components/layout/FloatingWhatsApp";
 import { openSeva } from "@/components/services/seva";
 import { useLang } from "@/components/ui/LangProvider";
 
@@ -11,7 +11,9 @@ import { useLang } from "@/components/ui/LangProvider";
 export function FeeCalculator() {
   const { t } = useLang();
   // On phones it shares the bottom bar with WhatsApp, or fills it on pages without that button.
-  const alone = isInfoOnlyPage(usePathname());
+  const pathname = usePathname();
+  const alone = isInfoOnlyPage(pathname);
+  if (isChatPage(pathname)) return null;
   return (
     <button
       type="button"
