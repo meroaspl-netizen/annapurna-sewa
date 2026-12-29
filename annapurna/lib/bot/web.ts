@@ -8,7 +8,7 @@ import { WANTS_TEAM } from "./handle";
 import type { Memory } from "./memory";
 import type { Lang } from "@/lib/i18n";
 import { replyLanguage } from "./language";
-import { WEB_TEAM_REPLY, WEB_TEAM_REPLY_EN } from "./replies";
+import { TRUST_REPLY, WEB_TEAM_REPLY, WEB_TEAM_REPLY_EN } from "./replies";
 
 /** AI answers for one internet address in an hour. Workers in one camp can share an address, so it is not small. */
 export const HOURLY_LIMIT = 60;
@@ -65,6 +65,10 @@ async function mayUseAi(memory: Memory, address: string, now: number): Promise<b
   }
 }
 
+/** Only the plain question. "Another company cheated me" is not this. */
+const TRUST =
+  /(विश्वास|भरोसा|biswas|bishwas|viswas|vishwas|bharosa)\s*(कसरी|गर्ने|गर्नु|kasari|garn[ea]|garnu)|(कसरी|kasari)\s*(विश्वास|भरोसा|biswas|bishwas|viswas|vishwas|bharosa)/iu;
+
 export async function webReply(
   chat: Turn[],
   { memory, address, ask, page = "ne", now = Date.now() }: { memory: Memory; address: string; ask: Ask | null; page?: Lang; now?: number },
@@ -72,6 +76,7 @@ export async function webReply(
   const lang = replyLanguage(chat.filter((turn) => turn.role === "user").map((turn) => turn.content), page);
   if (WANTS_TEAM.test(chat.at(-1)!.content))
     return { text: lang === "en" ? WEB_TEAM_REPLY_EN : WEB_TEAM_REPLY, team: true, menu: false, source: "team-asked" };
+  if (lang === "ne" && TRUST.test(chat.at(-1)!.content)) return { text: TRUST_REPLY, team: false, menu: false, source: "trust" };
   const allowed = ask !== null && (await mayUseAi(memory, address, now));
   const reply = await answer(chat, allowed ? ask : null, "web", page);
   return {

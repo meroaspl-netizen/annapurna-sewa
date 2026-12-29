@@ -40,6 +40,8 @@ export function claimsHandover(text: string): boolean {
   if (/\b(i|we)('ve|'ll| have| will)?\s+(passed|pass|forward(ed)?|sent|send|told|tell|informed|inform|notified|notify)\b[^.\n]{0,40}\bteam\b/i.test(text)) return true;
   if (/\bteam\b[^.\n]{0,30}\b(will|'ll)\s+(\w+\s+)?(contact|call|message|get back to|reach out to)\s+you\b/i.test(text)) return true;
   if (/\b(complaint|request|message|issue)\b[^.\n]{0,20}\b(noted|recorded|registered|forwarded)\b/i.test(text)) return true;
+  if (/\b(passing|forwarding|sending)\b[^.\n]{0,30}\bteam\b|\bwill\s+(follow\s+up|reply|respond)\b/i.test(text)) return true;
+  if (/(हेरेर|छिट्टै|चाँडै|पछि)\s*(जवाफ|खबर)\s*(दिनेछ|दिनुहुनेछ|गर्नेछ)/u.test(text)) return true;
   if (/गुनासो[^।\n]{0,20}(दर्ता|टिपि|नोट|रेकर्ड)/u.test(text)) return true;
   // "They will contact you": nobody was told, so the customer would wait for nothing.
   if (/(सम्पर्क|फोन|कल|call|contact|phone)\s*(गर्नुहुनेछ|गर्नेछ|गर्नेछन्|गर्नेछौँ|गर्नेछौं|गर्छौँ|गर्छौं)/iu.test(text)) return true;

@@ -154,7 +154,7 @@ const ne = {
 
   footerTagline: "प्रोफेसनल सेवा • भरपर्दो र विश्वासिलो",
   footerRegistration: "कम्पनी दर्ता नं.",
-  footerOnlineHours: "Online सेवा: हप्ताको ७ दिनै",
+  footerOnlineHours: "Team Online: हरेक दिन, बिहान ८ – बेलुका ६ बजे (नेपाली समय)",
   footerOfficeHours: "Office: आइतबार–शुक्रबार, बिहान १० – दिउँसो ४ बजे",
   footerFollow: "हाम्रो Official Page:",
   footerWhatsApp: "WhatsApp मा सम्पर्क गर्नुहोस्",
@@ -761,7 +761,7 @@ const en: Dictionary = {
 
   footerTagline: "Professional Business Services • Reliable & Trustworthy",
   footerRegistration: "Company registration no.",
-  footerOnlineHours: "Online service: 7 days a week",
+  footerOnlineHours: "Team online: every day, 8 AM – 6 PM (Nepal time)",
   footerOfficeHours: "Office: Sunday–Friday, 10 AM – 4 PM",
   footerFollow: "Our official pages:",
   footerWhatsApp: "Contact us on WhatsApp",

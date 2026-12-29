@@ -96,7 +96,7 @@ async function askAi(history: Turn[], fix?: Problem, lang: Lang = "ne"): Promise
   const response = await client.messages.create({
     model: MODEL,
     max_tokens: 4000,
-    output_config: { effort: "low", format: FORMAT },
+    output_config: { effort: "medium", format: FORMAT },
     system: [
       { type: "text", text: `${RULES}\n\n<website>\n${getKnowledge()}\n</website>`, cache_control: { type: "ephemeral" } },
       { type: "text", text: lang === "en" ? "जवाफको भाषा: English. Write the whole reply in English." : "जवाफको भाषा: नेपाली (देवनागरी)।" },

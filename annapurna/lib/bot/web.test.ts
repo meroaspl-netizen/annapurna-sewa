@@ -34,7 +34,7 @@ describe("the website chat", () => {
   });
 
   test("never shows a Hindi answer or an amount the site does not have", async () => {
-    for (const reply of ["आपका काम 24 घंटे में होगा।", "जम्मा शुल्क रु ७,७७७ लाग्छ।", "Passport को Photo चाहिन्छ।\nHamilai WhatsApp ma Photo pathaunuhos, hami jachera garidinchhau.", "माफ गर्नुहोस्, यो कुरा Team लाई पठाइएको छ।", "थप सहयोगका लागि Team लाई खबर गरिएको छ।", "Team लाई तपाईंको कुरा बुझाउँछु।", "तपाईंको गुनासो टिपिएको छ।", "उहाँहरूले तपाईंसँग सम्पर्क गर्नुहुनेछ।"]) {
+    for (const reply of ["आपका काम 24 घंटे में होगा।", "जम्मा शुल्क रु ७,७७७ लाग्छ।", "Passport को Photo चाहिन्छ।\nHamilai WhatsApp ma Photo pathaunuhos, hami jachera garidinchhau.", "माफ गर्नुहोस्, यो कुरा Team लाई पठाइएको छ।", "थप सहयोगका लागि Team लाई खबर गरिएको छ।", "Team लाई तपाईंको कुरा बुझाउँछु।", "तपाईंको गुनासो टिपिएको छ।", "Status मसँग छैन, त्यसैले Team ले हेरेर जवाफ दिनेछ।", "उहाँहरूले तपाईंसँग सम्पर्क गर्नुहुनेछ।"]) {
       const result = await webReply([user("कति लाग्छ?")], { memory: testMemory(), address: "a", ask: async () => ({ reply, team: false }) });
       expect(result.text).toBe(WEB_TEAM_REPLY);
     }
@@ -69,6 +69,14 @@ describe("the website chat", () => {
       expect(await webReply([user(message)], tools)).toMatchObject({ text: WEB_TEAM_REPLY, team: true });
     expect((await webReply([user("I want to complain about the fee")], tools)).text).toBe(WEB_TEAM_REPLY_EN);
     expect((await webReply([user("पैसा कति लाग्छ?")], tools)).text).toContain("8,284");
+  });
+
+  test("the trust question gets the checked facts without the AI", async () => {
+    const tools = { memory: testMemory(), address: "a", ask: good };
+    for (const message of ["timi haru lai kasari biswas garne", "तपाईंहरूलाई कसरी विश्वास गर्ने?"])
+      expect((await webReply([user(message)], tools)).text).toContain("356252/81/82");
+    expect((await webReply([user("अर्को कम्पनीले ठग्यो")], tools)).text).not.toContain("356252/81/82");
+    expect(topicAnswer("office kaha cha")).toContain("बिहान ८");
   });
 
   test("explains the payment steps, never an account number", () => {
