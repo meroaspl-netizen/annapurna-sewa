@@ -6,7 +6,9 @@ import { z } from "zod";
 import { answer, type Ask, type Turn } from "./answer";
 import { WANTS_TEAM } from "./handle";
 import type { Memory } from "./memory";
-import { WEB_TEAM_REPLY } from "./replies";
+import type { Lang } from "@/lib/i18n";
+import { replyLanguage } from "./language";
+import { WEB_TEAM_REPLY, WEB_TEAM_REPLY_EN } from "./replies";
 
 /** AI answers for one internet address in an hour. Workers in one camp can share an address, so it is not small. */
 export const HOURLY_LIMIT = 60;
@@ -16,6 +18,7 @@ const MAX_TURNS = 10;
 export const MAX_QUESTION = 500;
 
 const Body = z.object({
+  lang: z.enum(["ne", "en"]).default("ne"),
   messages: z
     .array(
       z.discriminatedUnion("role", [
@@ -36,11 +39,11 @@ export interface WebReply {
 }
 
 /** The chat from the browser: the newest turns, starting and ending with the customer. Null when it is not a chat. */
-export function readChat(body: unknown): Turn[] | null {
+export function readChat(body: unknown): { turns: Turn[]; page: Lang } | null {
   const parsed = Body.safeParse(body);
   if (!parsed.success || parsed.data.messages.at(-1)?.role !== "user") return null;
   const turns = parsed.data.messages.slice(-MAX_TURNS);
-  return turns.slice(turns.findIndex((turn) => turn.role === "user"));
+  return { turns: turns.slice(turns.findIndex((turn) => turn.role === "user")), page: parsed.data.lang };
 }
 
 async function countUp(memory: Memory, key: string, seconds: number): Promise<number> {
@@ -64,11 +67,13 @@ async function mayUseAi(memory: Memory, address: string, now: number): Promise<b
 
 export async function webReply(
   chat: Turn[],
-  { memory, address, ask, now = Date.now() }: { memory: Memory; address: string; ask: Ask | null; now?: number },
+  { memory, address, ask, page = "ne", now = Date.now() }: { memory: Memory; address: string; ask: Ask | null; page?: Lang; now?: number },
 ): Promise<WebReply & { source: string }> {
-  if (WANTS_TEAM.test(chat.at(-1)!.content)) return { text: WEB_TEAM_REPLY, team: true, menu: false, source: "team-asked" };
+  const lang = replyLanguage(chat.filter((turn) => turn.role === "user").map((turn) => turn.content), page);
+  if (WANTS_TEAM.test(chat.at(-1)!.content))
+    return { text: lang === "en" ? WEB_TEAM_REPLY_EN : WEB_TEAM_REPLY, team: true, menu: false, source: "team-asked" };
   const allowed = ask !== null && (await mayUseAi(memory, address, now));
-  const reply = await answer(chat, allowed ? ask : null, "web");
+  const reply = await answer(chat, allowed ? ask : null, "web", page);
   return {
     text: reply.text,
     team: reply.source === "team" || reply.source === "menu",

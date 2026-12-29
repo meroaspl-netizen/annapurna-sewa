@@ -3,8 +3,9 @@ import { chatParts } from "@/lib/chat-text";
 import { getDictionary } from "@/lib/i18n";
 import type { Ask } from "./answer";
 import { isNepali } from "./guard";
+import { replyLanguage } from "./language";
 import { testMemory } from "./memory";
-import { WEB_MENU, WEB_TEAM_REPLY } from "./replies";
+import { WEB_MENU, WEB_TEAM_REPLY, WEB_TEAM_REPLY_EN } from "./replies";
 import { topicAnswer, TOPICS } from "./topics";
 import { HOURLY_LIMIT, readChat, webReply } from "./web";
 
@@ -13,11 +14,11 @@ const good: Ask = async () => ({ reply: "श्रम Renew मा सामा�
 
 describe("the website chat", () => {
   test("accepts only a chat that ends with the customer", () => {
-    expect(readChat({ messages: [user(" कति लाग्छ? ")] })).toEqual([user("कति लाग्छ?")]);
+    expect(readChat({ messages: [user(" कति लाग्छ? ")] })).toEqual({ turns: [user("कति लाग्छ?")], page: "ne" });
     for (const bad of [null, {}, { messages: [] }, { messages: [user("  ")] }, { messages: [user("a".repeat(501))] }, { messages: [{ role: "system", content: "x" }] }, { messages: [user("a"), { role: "assistant", content: "b" }] }])
       expect(readChat(bad)).toBeNull();
     const long = Array.from({ length: 21 }, (_, i) => (i % 2 ? { role: "assistant" as const, content: "b" } : user("a")));
-    const chat = readChat({ messages: long })!;
+    const chat = readChat({ messages: long })!.turns;
     expect(chat.length).toBeLessThanOrEqual(10);
     expect(chat[0]!.role).toBe("user");
   });
@@ -33,10 +34,38 @@ describe("the website chat", () => {
   });
 
   test("never shows a Hindi answer or an amount the site does not have", async () => {
-    for (const reply of ["आपका काम 24 घंटे में होगा।", "जम्मा शुल्क रु ७,७७७ लाग्छ।"]) {
+    for (const reply of ["आपका काम 24 घंटे में होगा।", "जम्मा शुल्क रु ७,७७७ लाग्छ।", "Passport को Photo चाहिन्छ।\nHamilai WhatsApp ma Photo pathaunuhos, hami jachera garidinchhau.", "माफ गर्नुहोस्, यो कुरा Team लाई पठाइएको छ।"]) {
       const result = await webReply([user("कति लाग्छ?")], { memory: testMemory(), address: "a", ask: async () => ({ reply, team: false }) });
       expect(result.text).toBe(WEB_TEAM_REPLY);
     }
+  });
+
+  test("lets names in English letters and advice to write to the team through", async () => {
+    for (const reply of ["यी Document चाहिन्छ:\n- Passport Size Photo\n- Visa Card", "कृपया Team लाई WhatsApp मा आफ्नो नाम पठाउनुहोस्।"]) {
+      const result = await webReply([user("के चाहिन्छ?")], { memory: testMemory(), address: "a", ask: async () => ({ reply, team: false }) });
+      expect(result.text).toBe(reply);
+    }
+  });
+
+  test("answers English in English, everything else in Nepali", async () => {
+    for (const [message, lang] of [
+      ["How much does the renewal cost?", "en"], ["Can I pay by card?", "en"], ["shram renew garna kati lagcha", "ne"], ["ticket kitna paisa hai", "ne"],
+      ["feims ko password birse k garne", "ne"], ["श्रम रिन्यू का कितना", "ne"], ["Passport?", "ne"],
+    ] as const) expect([message, replyLanguage([message])]).toEqual([message, lang]);
+    expect(replyLanguage(["What is the fee?", "29, Qatar"])).toBe("en");
+    expect(replyLanguage(["Passport?"], "en")).toBe("en");
+
+    const tools = { memory: testMemory(), address: "a" };
+    const english: Ask = async () => ({ reply: "The total is Rs 8,284.\n- Same company\nSee https://www.annapurnasewa.com/shram", team: false });
+    expect((await webReply([user("How much is the renewal?")], { ...tools, ask: english })).text).toContain("annapurnasewa.com/en/shram");
+    expect((await webReply([user("शुल्क कति?")], { ...tools, ask: english })).text).toBe(WEB_TEAM_REPLY);
+    expect((await webReply([user("How much is the renewal?")], { ...tools, ask: good })).text).toBe(WEB_TEAM_REPLY_EN);
+    expect((await webReply([user("How much does the renewal cost?")], { ...tools, ask: null })).text).toContain("/en/shram");
+  });
+
+  test("explains the payment steps, never an account number", () => {
+    for (const question of ["payment kasari garne", "मैले पैसा कसरी तिर्ने?", "esewa number dinus"])
+      expect(topicAnswer(question)).toMatch(/Payment भएपछि मात्र प्रक्रिया सुरु हुन्छ[\s\S]*तुरुन्तै/);
   });
 
   test("falls back to the free answers past the limits", async () => {
@@ -52,7 +81,7 @@ describe("the website chat", () => {
   });
 
   test("the ready questions find their topic without AI, in both languages", () => {
-    const want = [1, 0, 2, 3, 4, 8, 9];
+    const want = [1, 0, 2, 3, 4, 9, 10];
     for (const lang of ["ne", "en"] as const) {
       const t = getDictionary(lang);
       const chips = [t.aiChip1, t.aiChip2, t.aiChip3, t.aiChip4, t.aiChip5, t.aiChip6, t.aiChip7];

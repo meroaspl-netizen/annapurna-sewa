@@ -1,5 +1,7 @@
 // Checks every reply before a customer sees it. The rules here do not depend on the AI:
-// Nepali only, no amount or number the website does not have, no outside links.
+// the customer's language only, no amount or number the website does not have, no outside links.
+
+import type { Lang } from "@/lib/i18n";
 
 const DIGITS = "०१२३४५६७८९";
 export const latinDigits = (text: string) => text.replace(/[०-९]/g, (d) => String(DIGITS.indexOf(d)));
@@ -19,9 +21,32 @@ export function hasHindi(text: string): boolean {
 export function isNepali(text: string): boolean {
   const plain = text.replace(URL_PATTERN, "");
   const devanagari = plain.match(/[\u0904-\u0939\u0958-\u0961]/g)?.length ?? 0;
-  const latin = plain.match(/[a-z]/gi)?.length ?? 0;
+  // Names and terms such as "Passport Size Photo" start with capitals and do not count.
+  const latin = plain.match(/\b[a-z]+/g)?.join("").length ?? 0;
   const other = plain.match(/[\u0600-\u06FF\u0980-\u0DFF\u4E00-\u9FFF]/g)?.length ?? 0;
   return devanagari > 0 && other === 0 && devanagari / (devanagari + latin) >= 0.25 && !hasHindi(text);
+}
+
+/** A whole sentence in English letters inside a Nepali reply, such as Roman Nepali. Names and terms start with capitals. */
+export function hasLatinSentence(text: string): boolean {
+  return text
+    .replace(URL_PATTERN, "")
+    .split(/[\n।?!]/)
+    .some((part) => !/[\u0904-\u0939]/.test(part) && (part.match(/\b[a-z]{2,}\b/g)?.length ?? 0) >= 3);
+}
+
+/** The chat cannot pass anything on, so it must not say that it told or will tell the team. */
+export function claimsHandover(text: string): boolean {
+  if (/\b(i|we)('ve|'ll| have| will)?\s+(passed|pass|forward(ed)?|sent|send|told|tell|informed|inform|notified|notify)\b[^.\n]{0,40}\bteam\b/i.test(text)) return true;
+  return /(team|टिम|टीम)\s*(लाई|मा|सम्म)[^।\n]{0,40}(पठाइ|पठाएँ|पठाएको|पठाएका|पठाउँछु|पठाउनेछ|पुर्‍या|जानकारी\s*(दिएको|दिएँ|दिन्छु|गराएको)|खबर\s*(गरेको|गरेँ|गर्छु))/iu.test(text);
+}
+
+/** An English reply may name a Nepali word, but it is not Nepali or any third language. */
+export function isEnglish(text: string): boolean {
+  const plain = text.replace(URL_PATTERN, "");
+  const latin = plain.match(/[a-z]/gi)?.length ?? 0;
+  const other = plain.match(/[\u0600-\u06FF\u0900-\u0DFF\u4E00-\u9FFF]/g)?.length ?? 0;
+  return latin > 0 && other / (latin + other) < 0.1;
 }
 
 /** Every number as plain digits: "रु ८,२८४" and "8284" are the same number. */
@@ -32,15 +57,16 @@ export function numbersIn(text: string): string[] {
 const cleanUrl = (url: string) => url.toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/[.,।/]+$/, "");
 const urlsIn = (text: string) => (text.match(URL_PATTERN) ?? []).map(cleanUrl);
 
-export type Problem = "language" | "number" | "link" | "empty";
+export type Problem = "language" | "number" | "link" | "empty" | "handover";
 
 /**
  * What is wrong with a reply, or null when it may be sent. `known` is the website text;
  * `said` is what the customer wrote, so their own age or date can be repeated.
  */
-export function findProblem(reply: string, known: string, said: string): Problem | null {
+export function findProblem(reply: string, known: string, said: string, lang: Lang = "ne"): Problem | null {
   if (!reply.trim()) return "empty";
-  if (!isNepali(reply)) return "language";
+  if (lang === "en" ? !isEnglish(reply) : !isNepali(reply) || hasLatinSentence(reply)) return "language";
+  if (claimsHandover(reply)) return "handover";
 
   const links = urlsIn(reply);
   const knownLinks = urlsIn(known);
@@ -58,6 +84,7 @@ export function findProblem(reply: string, known: string, said: string): Problem
 export function tidy(reply: string): string {
   return reply
     .replace(/सेवा शुल्क/g, "सेवा सहजीकरण शुल्क")
+    .replace(/\bservice (?:fee|charge)\b/gi, "service facilitation fee")
     .replace(/\*\*(.+?)\*\*/g, "*$1*")
     .replace(/^#+\s*/gm, "")
     .replace(/\n{3,}/g, "\n\n")

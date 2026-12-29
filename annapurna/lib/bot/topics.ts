@@ -5,7 +5,7 @@ import { newShramDocuments, passportDocuments, policeDocuments } from "@/lib/doc
 import { getDictionary } from "@/lib/i18n";
 import { getKycDocuments } from "@/lib/ssf";
 import { RETURN_POLICY } from "@/lib/content";
-import { feeTable, officeInfo, ONLINE_SERVICE, pageUrl, processingTimes, renewalDocuments } from "./knowledge";
+import { feeTable, officeInfo, ONLINE_SERVICE, PAYMENT_STEPS, pageUrl, processingTimes, renewalDocuments } from "./knowledge";
 import { latinDigits } from "./guard";
 
 const t = getDictionary("ne");
@@ -61,6 +61,11 @@ export const TOPICS: Topic[] = [
     name: "Passport",
     words: /पासपोर्ट\s*(बनाउ|रिन्यु|नयाँ)|राहदानी|नयाँ\s*(पासपोर्ट|passport)|\b(new|naya|renew)\s*passport|passport\s*(banau\w*|renew|form|date)\b/i,
     text: () => `*Passport Form र मिति Booking*\n${list(passportDocuments("renewal", "ne"))}\n\n${t.passportSelfHelp}\n\n${pageUrl("passport")}`,
+  },
+  {
+    name: "Payment र काम सुरु गर्ने तरिका",
+    words: /भुक्तानी|तिर्ने|खाता\s*नम्बर|कसरी\s*(सुरु|शुरु|पठाउ)|\b(payment|pay|qr|esewa|khalti|bank\s*account|khata|kasari\s*(suru|pathau\w*))\b/i,
+    text: () => `*काम यसरी सुरु हुन्छ*\n${PAYMENT_STEPS}`,
   },
   {
     name: "Refund (रकम फिर्ता)",

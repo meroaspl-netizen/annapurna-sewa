@@ -25,7 +25,7 @@ export async function POST(request: Request) {
   if (!chat) return new Response("Bad request", { status: 400 });
 
   const address = request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  const { source, ...reply } = await webReply(chat, { memory: vercelMemory(), address, ask: defaultAsk() });
+  const { source, ...reply } = await webReply(chat.turns, { page: chat.page, memory: vercelMemory(), address, ask: defaultAsk() });
   // No address and no text in the log.
   console.log(JSON.stringify({ bot: "web", result: source }));
   return Response.json(reply, { headers: { "Cache-Control": "no-store" } });

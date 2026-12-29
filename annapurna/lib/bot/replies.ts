@@ -9,4 +9,6 @@ export const TEAM_REPLY =
 export const WEB_TEAM_REPLY =
   "यो कुरा हाम्रो Team लाई सिधै सोध्नुहोस्। तलको WhatsApp Button थिच्नुहोस्, वा Phone गर्नुहोस्: 986-1208179";
 
+export const WEB_TEAM_REPLY_EN = "Please ask our team directly: tap the WhatsApp button below, or call 986-1208179.";
+
 export const WEB_MENU = "कुन विषयमा जानकारी चाहियो? तलबाट एउटा छान्नुहोस्, वा WhatsApp मा हाम्रो Team लाई सोध्नुहोस्।";

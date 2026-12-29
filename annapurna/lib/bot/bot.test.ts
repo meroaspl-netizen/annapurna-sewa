@@ -79,7 +79,7 @@ describe("answers with AI", () => {
   test("asks again after a bad reply, and hides the passport number", async () => {
     const ask = asks({ reply: "आपका शुल्क रु 8,284 है।", team: false }, { reply: "कम्पनी उही भए रु 8,284 लाग्छ।", team: false });
     expect(await answer(said, ask)).toEqual({ text: "कम्पनी उही भए रु 8,284 लाग्छ।", source: "ai" });
-    expect(ask).toHaveBeenLastCalledWith(expect.anything(), "language");
+    expect(ask).toHaveBeenLastCalledWith(expect.anything(), "language", "ne");
     expect(JSON.stringify(ask.mock.calls)).not.toContain("PA1234567");
   });
   test("two bad replies go to the team, never to the customer", async () => {

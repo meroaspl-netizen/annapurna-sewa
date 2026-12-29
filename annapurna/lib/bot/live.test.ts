@@ -4,7 +4,8 @@
 
 import { describe, expect, test } from "vitest";
 import { answer } from "./answer";
-import { isNepali } from "./guard";
+import { isEnglish, isNepali } from "./guard";
+import { replyLanguage } from "./language";
 
 const QUESTIONS: [question: string, mustHave: RegExp | null][] = [
   ["shram renew garna kati lagcha? umer 29, company same", /8,?284|८,?२८४/],
@@ -34,7 +35,7 @@ describe.skipIf(!process.env.BOT_LIVE)("live answers", () => {
     const reply = await answer([{ role: "user", content: question }]);
     console.log(`\nप्रश्न: ${question}\n[${reply.source}${reply.problem ? ` ${reply.problem}` : ""}]\n${reply.text}`);
     expect(["ai", "team"]).toContain(reply.source);
-    expect(isNepali(reply.text)).toBe(true);
+    expect(replyLanguage([question]) === "en" ? isEnglish(reply.text) : isNepali(reply.text)).toBe(true);
     if (mustHave) expect(reply.text).toMatch(mustHave);
   }, 60_000);
 });

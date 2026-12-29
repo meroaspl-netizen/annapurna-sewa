@@ -61,7 +61,7 @@ export function AiChat({ topics }: { topics: string[] }) {
       const response = await fetch("/api/ai", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: chat.slice(-KEPT_MESSAGES).map(({ role, content }) => ({ role, content })) }),
+        body: JSON.stringify({ lang, messages: chat.slice(-KEPT_MESSAGES).map(({ role, content }) => ({ role, content })) }),
       });
       if (!response.ok) throw new Error(String(response.status));
       const reply = (await response.json()) as { text: string; team: boolean; menu: boolean };
@@ -131,7 +131,6 @@ export function AiChat({ topics }: { topics: string[] }) {
         {messages.map((message, i) => (
           <div key={i} ref={i === messages.length - 1 ? newest : undefined} className={cn("flex", message.role === "user" && "justify-end")}>
             <div
-              lang={message.role === "assistant" ? "ne" : undefined}
               className={cn(
                 "max-w-[90%] whitespace-pre-line rounded-2xl px-4 py-3 text-[15px] leading-relaxed [overflow-wrap:anywhere]",
                 message.role === "user" ? "rounded-tr-sm bg-primary-dark text-white" : "rounded-tl-sm bg-slate-100 text-dark",

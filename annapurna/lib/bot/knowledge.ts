@@ -82,6 +82,14 @@ export const ONLINE_SERVICE = [
   "यो AI सपोर्टबाट जानकारी २४ सै घण्टा पाइन्छ।",
 ].join("\n");
 
+/** The owner's words (2026-12-29). The account number itself comes only from the team on WhatsApp. */
+export const PAYMENT_STEPS = [
+  "1. चाहिने Document WhatsApp मा पठाउनुहोस्।",
+  "2. हाम्रो Team ले Document जाँचेर जम्मा रकम र कम्पनीको आधिकारिक Bank खाता WhatsApp मै दिन्छ।",
+  "3. Payment गरेर रसिद पठाउनुहोस्। Payment भएपछि मात्र प्रक्रिया सुरु हुन्छ।",
+  "4. सरकारी राजस्व तिरेपछि हामी तुरुन्तै तपाईंको काम अगाडि बढाउँछौँ।",
+].join("\n");
+
 export function officeInfo(): string {
   return [
     `ठेगाना: ${ADDRESS_DISPLAY.ne}`,
@@ -107,6 +115,8 @@ function build(): string {
       `अन्नपूर्ण सेवा प्रा. लि. (${BUSINESS_NAME}), दर्ता नं. ${REGISTRATION_NUMBER}`,
       "### Office आउनु पर्छ कि पर्दैन? Online सेवा",
       ONLINE_SERVICE,
+      "### काम कसरी सुरु हुन्छ? Payment को प्रक्रिया",
+      PAYMENT_STEPS,
       "### ठेगाना र समय",
       officeInfo(),
       `Facebook: ${FACEBOOK_URL}`,
