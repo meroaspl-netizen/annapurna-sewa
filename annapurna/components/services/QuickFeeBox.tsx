@@ -20,6 +20,42 @@ const toLangDigits = (value: number, lang: "ne" | "en") =>
   lang === "ne" ? String(value).replace(/\d/g, (d) => "०१२३४५६७८९".charAt(Number(d))) : String(value);
 
 /**
+ * How long a renewal takes. It is the most asked question, so it comes before the calculator's own questions
+ * (owner, 2026-12-30). With `chosen` that company's line stands out.
+ */
+export function RenewalTime({ chosen, className }: { chosen?: Company; className?: string }) {
+  const { lang, t } = useLang();
+  return (
+    <div className={cn("rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-2 sm:px-3 sm:py-2.5", className)}>
+      <p className="text-[13px] font-bold text-dark sm:text-base">⏱️ {t.quickTimeTitle}</p>
+      <ul className="mt-1 space-y-1">
+        {(
+          [
+            ["sameCompany", t.quickTimeSame, PROCESSING_TIME.sameCompany[lang]],
+            ["changedCompany", t.quickTimeChanged, PROCESSING_TIME.changedCompanyOrNew[lang]],
+          ] as const
+        ).map(([option, name, time]) => (
+          <li
+            key={option}
+            className={cn(
+              "flex flex-wrap items-baseline justify-between gap-x-2 rounded-lg px-2 py-0.5 text-xs text-dark sm:py-1 sm:text-sm",
+              (chosen === option || !chosen) && "bg-white ring-1",
+              chosen ? "ring-amber-400" : "ring-amber-200",
+            )}
+          >
+            <span>{name}</span>
+            <span className="font-extrabold text-primary-dark">{time}</span>
+          </li>
+        ))}
+      </ul>
+      {/* The times hold only with the FEIMS password (owner, 2026-12-28). */}
+      <p className="mt-1.5 text-[11px] font-semibold leading-snug text-dark sm:text-xs">{t.quickTimePassword}</p>
+      <p className="mt-0.5 text-[10.5px] leading-snug text-dark/75 sm:text-[11px]">{t.quickTimeNote}</p>
+    </div>
+  );
+}
+
+/**
  * A short fee box: type the passport's date of birth, pick the company, see the total at once. Same fees and month rules as before.
  * With `step` (the three-step window) the birth date and company come first and the answer is a step of its own; it also
  * lists insurance, welfare fund, SSF and the documents, and sends them.
@@ -69,9 +105,10 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
     );
   }
 
+  // 16px on phones: with less, an iPhone zooms the page when a box is tapped.
   const field =
-    "w-full min-w-0 rounded-xl border-2 border-slate-300 bg-white px-2 py-2.5 text-center text-lg font-bold text-dark outline-none placeholder:text-base placeholder:font-normal placeholder:text-dark/40 focus:border-primary";
-  const label = "block text-sm font-bold text-dark sm:text-base";
+    "w-full min-w-0 rounded-xl border-2 border-slate-300 bg-white px-2 py-1.5 text-center text-base font-bold text-dark outline-none placeholder:text-sm sm:py-2.5 sm:text-lg sm:placeholder:text-base placeholder:font-normal placeholder:text-dark/40 focus:border-primary";
+  const label = "block text-[13px] font-bold text-dark sm:text-base";
 
   return (
     <section
@@ -84,6 +121,8 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
           <h2 className="text-center text-lg font-extrabold text-primary-dark sm:text-xl">{t.quickTitle}</h2>
         )}
 
+        {/* In the window's first step it stands above the question, in ServiceSteps. */}
+        {asking && step !== "ask" && <RenewalTime className={detailed ? "mb-4" : "mt-3"} />}
         {asking && <>
         <div className={cn(!detailed && "mt-3")}>
           <label htmlFor={detailed ? "quick-birth-d" : "quick-birth"} className={label}>
@@ -104,7 +143,7 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
             <select
               aria-label={t.quickMonth}
               autoComplete="bday-month"
-              className={cn(field, "h-full", !birth.month && "text-base font-normal text-dark/40")}
+              className={cn(field, "h-full", !birth.month && "font-normal text-dark/40")}
               {...part("month")}
             >
               <option value="">{t.quickMonth}</option>
@@ -124,17 +163,17 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
               {...part("year")}
             />
           </div>
-          <p className={cn("mt-1 text-xs leading-snug", age.kind === "group" ? "font-semibold text-emerald-800" : "text-dark/60")} aria-live="polite">
+          <p className={cn("mt-0.5 text-[11px] leading-snug sm:text-xs", age.kind === "group" ? "font-semibold text-emerald-800" : "text-dark/60")} aria-live="polite">
             {age.kind === "group" ? `✓ ${t.permitAge}: ${ageText}` : t.quickBirthHint}
           </p>
         </div>
 
-        <div className="mt-3">
+        <div className="mt-2.5 sm:mt-3">
           <p className={label} id={detailed ? "quick-company-d" : "quick-company"}>
             {t.quickCompanyLabel}
           </p>
           <div
-            className="mt-1.5 grid gap-2 sm:grid-cols-2"
+            className="mt-1 grid gap-1.5 sm:mt-1.5 sm:grid-cols-2 sm:gap-2"
             role="radiogroup"
             aria-labelledby={detailed ? "quick-company-d" : "quick-company"}
           >
@@ -142,7 +181,7 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
               <label
                 key={option}
                 className={cn(
-                  "flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-base font-bold leading-snug transition-colors",
+                  "flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border-2 px-2.5 py-1.5 text-sm font-bold sm:min-h-12 sm:gap-3 sm:px-3 sm:py-2.5 sm:text-base leading-snug transition-colors",
                   "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-dark has-[:focus-visible]:ring-offset-2",
                   company === option
                     ? "border-primary-dark bg-blue-50 text-primary-dark"
@@ -159,15 +198,15 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "flex size-6 shrink-0 items-center justify-center rounded-md border-2",
+                    "flex size-5 shrink-0 sm:size-6 items-center justify-center rounded-md border-2",
                     company === option ? "border-primary-dark bg-primary-dark text-white" : "border-slate-400 bg-white",
                   )}
                 >
-                  {company === option && <Check className="size-4" strokeWidth={3.5} />}
+                  {company === option && <Check className="size-3.5" strokeWidth={3.5} />}
                 </span>
                 <span>
                   {option === "sameCompany" ? t.quickSameOption : t.quickChangedOption}
-                  {option === "changedCompany" && <span className="block text-xs font-semibold">({t.quickChangedNote})</span>}
+                  {option === "changedCompany" && <span className="block text-[11px] font-semibold sm:text-xs">({t.quickChangedNote})</span>}
                 </span>
               </label>
             ))}
@@ -185,7 +224,7 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
             <button
               type="button"
               onClick={() => (age.kind === "group" ? onNext?.() : setTried(true))}
-              className="mt-4 min-h-12 w-full rounded-xl bg-primary-dark px-4 py-3 font-bold text-white"
+              className="mt-3 min-h-11 w-full rounded-xl bg-primary-dark px-4 py-2 text-[15px] font-bold text-white sm:mt-4 sm:min-h-12 sm:py-3 sm:text-base"
             >
               {t.stepNext}
             </button>
@@ -198,32 +237,7 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
           </p>
         )}
         {answering && <>
-        {/* How long it takes (owner, 2026-12-26): the chosen company's line stands out. */}
-        <div className={cn("mt-3 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5")}>
-          <p className="text-sm font-bold text-dark">⏱️ {t.quickTimeTitle}</p>
-          <ul className="mt-1.5 space-y-1">
-            {(
-              [
-                ["sameCompany", t.quickTimeSame, PROCESSING_TIME.sameCompany[lang]],
-                ["changedCompany", t.quickTimeChanged, PROCESSING_TIME.changedCompanyOrNew[lang]],
-              ] as const
-            ).map(([option, name, time]) => (
-              <li
-                key={option}
-                className={cn(
-                  "flex flex-wrap items-baseline justify-between gap-x-3 rounded-lg px-2 py-1 text-sm text-dark",
-                  company === option && "bg-white ring-1 ring-amber-400",
-                )}
-              >
-                <span>{name}</span>
-                <span className="font-extrabold text-primary-dark">{time}</span>
-              </li>
-            ))}
-          </ul>
-          {/* The times hold only with the FEIMS password (owner, 2026-12-28). */}
-          <p className="mt-2 text-xs font-semibold leading-snug text-dark">{t.quickTimePassword}</p>
-          <p className="mt-1 text-[11px] leading-snug text-dark/75">{t.quickTimeNote}</p>
-        </div>
+        {!asking && <RenewalTime chosen={company} className="mt-3" />}
 
         <div className={cn("mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-blue-50 px-2 py-3 sm:px-4", step === "result" && !asking && "-order-1 px-4")} aria-live="polite">
           <div className="min-w-0 basis-full">

@@ -44,7 +44,7 @@ import { WelfareGuide } from "@/components/welfare/WelfareGuide";
 import { NewShramCard } from "./NewShramCard";
 import { PassportCard } from "./PassportCard";
 import { PoliceCard } from "./PoliceCard";
-import { QuickFeeBox } from "./QuickFeeBox";
+import { QuickFeeBox, RenewalTime } from "./QuickFeeBox";
 import { backSeva, openSeva } from "./seva";
 import { toneOf } from "./serviceLook";
 
@@ -63,7 +63,13 @@ export function ServiceSteps({ card, optionId, place, notices }: { card: HubCard
     const next = () => openSeva(card.id, FORM_RESULT);
     return (
       <>
-        {step === "ask" && ask}
+        {step === "ask" && flow.form !== "fee" && ask}
+        {step === "ask" && flow.form === "fee" && (
+          <>
+            <RenewalTime className="mb-3 sm:mb-5" />
+            <h3 className="mb-1.5 text-[15px] font-extrabold leading-snug text-dark sm:mb-3 sm:text-lg">{flow.ask[lang]}</h3>
+          </>
+        )}
         {/* One component for both steps, so Back still has what was typed. */}
         {flow.form === "fee" ? (
           <QuickFeeBox step={step} onNext={next} className="max-w-none" />

@@ -31,7 +31,7 @@ export const SERVICE_HUB: HubGroup[] = [
         id: "shram-calculator",
         icon: "calculator",
         title: { ne: "श्रम Renew Calculator", en: "Permit Renewal Calculator" },
-        text: { ne: "शुल्क, समय र Document हेर्नुहोस्", en: "Cost, time and documents" },
+        text: { ne: "कति समय र शुल्क लाग्छ?", en: "How long and how much?" },
         page: "shram",
       },
       {

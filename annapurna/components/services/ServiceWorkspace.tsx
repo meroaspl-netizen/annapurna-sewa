@@ -93,7 +93,7 @@ export function ServiceWorkspace({ notices }: { notices: NoticeView[] }) {
                 {createElement(SERVICE_ICONS[target.card.icon]!, { className: "size-5", "aria-hidden": true })}
               </span>
               <div className="min-w-0 flex-1">
-                <Heading slot="title" className="text-base font-bold leading-tight text-dark sm:text-lg">
+                <Heading slot="title" className="text-[15px] font-bold leading-tight text-dark sm:text-lg">
                   {target.card.title[lang]}
                 </Heading>
                 <p className="mt-0.5 flex items-center gap-1.5 text-xs font-semibold text-dark/65" aria-live="polite">

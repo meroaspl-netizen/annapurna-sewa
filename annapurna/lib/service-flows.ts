@@ -44,7 +44,7 @@ const MARITAL: FlowOption[] = [
 
 /** The question of every card in lib/service-hub.ts. The options of "suchana" are the notices themselves, added on screen. */
 export const FLOWS: Record<string, Flow> = {
-  "shram-calculator": { ask: { ne: "तपाईंको जन्म मिति र कम्पनी?", en: "Your date of birth and company?" }, form: "fee" },
+  "shram-calculator": { ask: { ne: "💰 शुल्क कति लाग्छ?", en: "💰 What will it cost?" }, form: "fee" },
   "naya-shram": {
     ask: { ne: "तपाईंको अवस्था कुन हो?", en: "Which one are you?" },
     columns: 1,
