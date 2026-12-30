@@ -20,7 +20,7 @@ export interface FlowOption {
   go?: string;
 }
 
-/** Step 2 of a service: one short question, answered by tapping an option or filling in a small form. */
+/** The question of a service, answered by tapping an option or filling in a small form. The fee form is one of its card's two options. */
 export interface Flow {
   ask: Localized;
   options?: FlowOption[];
@@ -31,6 +31,9 @@ export interface Flow {
 
 /** The step 3 name of the small forms, in the address: #seva-shram-calculator-result. */
 export const FORM_RESULT = "result";
+/** The two titles of the renewal card (owner, 2026-12-30): the time is a notice, the fee opens the form. */
+export const RENEWAL_TIME = "samaya";
+export const RENEWAL_FEE = "shulka";
 
 const digits = (n: number) => String(n).replace(/\d/g, (d) => "०१२३४५६७८९".charAt(Number(d)));
 const plain = (text: string) => text.replace(/^[\d०-९]+\.\s*/, "");
@@ -44,7 +47,23 @@ const MARITAL: FlowOption[] = [
 
 /** The question of every card in lib/service-hub.ts. The options of "suchana" are the notices themselves, added on screen. */
 export const FLOWS: Record<string, Flow> = {
-  "shram-calculator": { ask: { ne: "💰 शुल्क कति लाग्छ?", en: "💰 What will it cost?" }, form: "fee" },
+  "shram-calculator": {
+    ask: { ne: "के जान्न चाहनुहुन्छ?", en: "What do you want to know?" },
+    columns: 1,
+    form: "fee",
+    options: [
+      {
+        id: RENEWAL_TIME,
+        label: { ne: "⏱️ श्रमको काम हुन कति समय लाग्छ?", en: "⏱️ How long does the renewal take?" },
+        hint: { ne: "सूचना हेर्नुहोस्", en: "See the notice" },
+      },
+      {
+        id: RENEWAL_FEE,
+        label: { ne: "💰 श्रम शुल्क कति लाग्छ?", en: "💰 What does the renewal cost?" },
+        hint: { ne: "जन्म मिति र कम्पनी राखेर हेर्नुहोस्", en: "Enter your date of birth and company" },
+      },
+    ],
+  },
   "naya-shram": {
     ask: { ne: "तपाईंको अवस्था कुन हो?", en: "Which one are you?" },
     columns: 1,

@@ -11,7 +11,7 @@ import { DOCUMENTS_GUIDE, FRAUD_GUIDE, LICENCE_GUIDE, MEDICAL_GUIDE, NID_GUIDE }
 import { PATHS } from "@/lib/i18n";
 import type { NoticeView } from "@/lib/notices";
 import { getSearchEntries } from "@/lib/search-index";
-import { FLOWS, FORM_RESULT, type FlowOption } from "@/lib/service-flows";
+import { FLOWS, FORM_RESULT, RENEWAL_FEE, RENEWAL_TIME, type FlowOption } from "@/lib/service-flows";
 import { sevaHash, type HubCard } from "@/lib/service-hub";
 import { getFaq } from "@/lib/site-content";
 import { getSsfFaq, type MaritalStatus } from "@/lib/ssf";
@@ -58,17 +58,16 @@ export function ServiceSteps({ card, optionId, place, notices }: { card: HubCard
   const flow = FLOWS[card.id]!;
   const ask = <h3 className="mb-3 text-lg font-extrabold leading-snug text-dark">{flow.ask[lang]}</h3>;
 
-  if (flow.form) {
+  if (flow.form && (!flow.options || optionId === RENEWAL_FEE || optionId === FORM_RESULT)) {
     const step = optionId === FORM_RESULT ? "result" : "ask";
     const next = () => openSeva(card.id, FORM_RESULT);
     return (
       <>
-        {step === "ask" && flow.form !== "fee" && ask}
-        {step === "ask" && flow.form === "fee" && (
-          <>
-            <RenewalTime className="mb-3 sm:mb-5" />
-            <h3 className="mb-1.5 text-[15px] font-extrabold leading-snug text-dark sm:mb-3 sm:text-lg">{flow.ask[lang]}</h3>
-          </>
+        {step === "ask" && !flow.options && ask}
+        {step === "ask" && flow.options && (
+          <h3 className="mb-2 text-base font-extrabold leading-snug text-dark sm:mb-3 sm:text-lg">
+            {flow.options.find((o) => o.id === RENEWAL_FEE)!.label[lang]}
+          </h3>
         )}
         {/* One component for both steps, so Back still has what was typed. */}
         {flow.form === "fee" ? (
@@ -144,6 +143,8 @@ function Answer({ card, id, place, notices }: { card: HubCard; id: string; place
   const section = [Number(id) - 1];
 
   switch (card.id) {
+    case "shram-calculator":
+      return id === RENEWAL_TIME ? <RenewalTime alone /> : null;
     case "naya-shram":
       return <NewShramCard only={id as NewShramChoice} />;
     case "shram-janch":

@@ -43,8 +43,12 @@ export function ServiceWorkspace({ notices }: { notices: NoticeView[] }) {
   const body = useRef<HTMLDivElement>(null);
   const place = target?.place;
   // The medical and orientation lists go on: 4 is the district, 5 the institutions (owner, 2026-12-28).
-  const step = place ? (place === "0" || place.includes("-") ? 5 : 4) : target?.optionId ? 3 : 2;
-  const total = target?.card.id === "medical" && target.optionId !== "3" ? 5 : 3;
+  // The renewal card starts with its own step 1: how long, or how much (owner, 2026-12-30).
+  const renewal = target?.card.id === "shram-calculator";
+  const step = renewal
+    ? target.optionId === "result" ? 3 : target.optionId ? 2 : 1
+    : place ? (place === "0" || place.includes("-") ? 5 : 4) : target?.optionId ? 3 : 2;
+  const total = renewal && target.optionId === "samaya" ? 2 : target?.card.id === "medical" && target.optionId !== "3" ? 5 : 3;
   const key = target ? `${target.card.id}/${target.optionId ?? ""}/${place ?? ""}` : "";
 
   useEffect(() => {
@@ -79,10 +83,10 @@ export function ServiceWorkspace({ notices }: { notices: NoticeView[] }) {
           <>
             <div className="flex items-center gap-2 border-b border-black/10 px-3 py-2.5 sm:px-4">
               {/* A saved permit date has no question to go back to. */}
-              {((step >= 3 && target.card.id !== "shram-myad") || sevaDepth() > 1) && (
+              {((target.optionId && target.card.id !== "shram-myad") || sevaDepth() > 1) && (
                 <button
                   type="button"
-                  onClick={() => backSeva(target.card.id, beforePlace(target.optionId, place))}
+                  onClick={() => backSeva(target.card.id, renewal && step === 3 ? "shulka" : beforePlace(target.optionId, place))}
                   aria-label={t.stepBack}
                   className="flex size-11 shrink-0 items-center justify-center rounded-full bg-black/5 text-dark hover:bg-black/10"
                 >

@@ -20,14 +20,14 @@ const toLangDigits = (value: number, lang: "ne" | "en") =>
   lang === "ne" ? String(value).replace(/\d/g, (d) => "०१२३४५६७८९".charAt(Number(d))) : String(value);
 
 /**
- * How long a renewal takes. It is the most asked question, so it comes before the calculator's own questions
- * (owner, 2026-12-30). With `chosen` that company's line stands out.
+ * How long a renewal takes, the most asked question. `alone`: a step of its own under its own title in the window, so
+ * larger and without the title (owner, 2026-12-30). The window's fee answer does not repeat it.
  */
-export function RenewalTime({ chosen, className }: { chosen?: Company; className?: string }) {
+export function RenewalTime({ alone, className }: { alone?: boolean; className?: string }) {
   const { lang, t } = useLang();
   return (
     <div className={cn("rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-2 sm:px-3 sm:py-2.5", className)}>
-      <p className="text-[13px] font-bold text-dark sm:text-base">⏱️ {t.quickTimeTitle}</p>
+      {!alone && <p className="text-[13px] font-bold text-dark sm:text-base">⏱️ {t.quickTimeTitle}</p>}
       <ul className="mt-1 space-y-1">
         {(
           [
@@ -38,9 +38,8 @@ export function RenewalTime({ chosen, className }: { chosen?: Company; className
           <li
             key={option}
             className={cn(
-              "flex flex-wrap items-baseline justify-between gap-x-2 rounded-lg px-2 py-0.5 text-xs text-dark sm:py-1 sm:text-sm",
-              (chosen === option || !chosen) && "bg-white ring-1",
-              chosen ? "ring-amber-400" : "ring-amber-200",
+              "flex flex-wrap items-baseline justify-between gap-x-2 rounded-lg bg-white px-2 text-dark ring-1 ring-amber-200 sm:text-sm",
+              alone ? "py-2 text-sm" : "py-0.5 text-xs sm:py-1",
             )}
           >
             <span>{name}</span>
@@ -49,8 +48,8 @@ export function RenewalTime({ chosen, className }: { chosen?: Company; className
         ))}
       </ul>
       {/* The times hold only with the FEIMS password (owner, 2026-12-28). */}
-      <p className="mt-1.5 text-[11px] font-semibold leading-snug text-dark sm:text-xs">{t.quickTimePassword}</p>
-      <p className="mt-0.5 text-[10.5px] leading-snug text-dark/75 sm:text-[11px]">{t.quickTimeNote}</p>
+      <p className={cn("mt-1.5 font-semibold leading-snug text-dark", alone ? "mt-2.5 text-[13px] sm:text-sm" : "text-[11px] sm:text-xs")}>{t.quickTimePassword}</p>
+      <p className={cn("mt-0.5 leading-snug text-dark/75", alone ? "mt-1.5 text-xs" : "text-[10.5px] sm:text-[11px]")}>{t.quickTimeNote}</p>
     </div>
   );
 }
@@ -121,8 +120,7 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
           <h2 className="text-center text-lg font-extrabold text-primary-dark sm:text-xl">{t.quickTitle}</h2>
         )}
 
-        {/* In the window's first step it stands above the question, in ServiceSteps. */}
-        {asking && step !== "ask" && <RenewalTime className={detailed ? "mb-4" : "mt-3"} />}
+        {!detailed && <RenewalTime className="mt-3" />}
         {asking && <>
         <div className={cn(!detailed && "mt-3")}>
           <label htmlFor={detailed ? "quick-birth-d" : "quick-birth"} className={label}>
@@ -237,8 +235,6 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
           </p>
         )}
         {answering && <>
-        {!asking && <RenewalTime chosen={company} className="mt-3" />}
-
         <div className={cn("mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-blue-50 px-2 py-3 sm:px-4", step === "result" && !asking && "-order-1 px-4")} aria-live="polite">
           <div className="min-w-0 basis-full">
             {age.kind === "empty" && <p className="text-sm text-dark/70">👆 {t.quickEmpty}</p>}

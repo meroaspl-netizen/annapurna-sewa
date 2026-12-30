@@ -19,7 +19,8 @@ describe("the service cards and menu", () => {
   it("each have one step 2 question with their own options or a form", () => {
     expect(Object.keys(FLOWS).sort()).toEqual(HUB_CARDS.map((c) => c.id).sort());
     for (const [id, flow] of Object.entries(FLOWS)) {
-      expect(Boolean(flow.options) !== Boolean(flow.form), id).toBe(true);
+      if (id === "shram-calculator") expect(flow.options?.map((o) => o.id)).toEqual(["samaya", "shulka"]);
+      else expect(Boolean(flow.options) !== Boolean(flow.form), id).toBe(true);
       const ids = flow.options?.map((o) => o.id) ?? [];
       expect(new Set(ids).size, id).toBe(ids.length);
       if (id !== "suchana" && flow.options) expect(ids.length, id).toBeGreaterThan(1);

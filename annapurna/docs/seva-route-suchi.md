@@ -6,7 +6,7 @@
 
 | सेवा (चरण 1) | पुरानो Route | प्रश्न (चरण 2) | विकल्प | सिधै पठाउने Link |
 |---|---|---|---|---|
-| श्रम Renew Calculator | /shram | तपाईंको उमेर र कम्पनी? | छोटो Form | /#seva-shram-calculator |
+| श्रम Renew Calculator | /shram | के जान्न चाहनुहुन्छ? (यो सेवामा यही चरण 1) | कति समय (सूचना): /#seva-shram-calculator-samaya, कति शुल्क (छोटो Form): /#seva-shram-calculator-shulka | /#seva-shram-calculator |
 | नयाँ श्रम स्वीकृति | /naya-shram | तपाईंको अवस्था कुन हो? | पहिलो पटक विदेश जाँदै, देश परिवर्तन वा Visit बाट फर्केको | /#seva-naya-shram |
 | श्रम भएको छ कि छैन? | /shram-janch | के थाहा पाउन चाहनुहुन्छ? | श्रम स्वीकृति भएको छ कि छैन, म्याद कहिलेसम्म छ, मेरो सामाजिक सुरक्षा कोष ID Number | /#seva-shram-janch |
 | श्रमको म्याद सम्झना | /shram-myad | तपाईंको श्रमको म्याद कहिले सकिन्छ? | छोटो Form | /#seva-shram-myad |
