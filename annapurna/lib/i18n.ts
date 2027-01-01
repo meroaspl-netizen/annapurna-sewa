@@ -39,7 +39,6 @@ export const PATHS = {
 const ne = {
   businessName: "अन्नपूर्ण सेवा",
   tagline: "व्यावसायिक सेवाका लागि तपाईंको भरपर्दो साथी",
-  switchLanguage: "View this page in English",
   welcome: "अन्नपूर्ण सेवामा स्वागत छ",
 
   notice: "सूचना",
@@ -644,7 +643,6 @@ export type Dictionary = typeof ne;
 const en: Dictionary = {
   businessName: "Annapurna Sewa",
   tagline: "Your Trusted Partner for Professional Services",
-  switchLanguage: "View this page in Nepali",
   welcome: "Welcome to Annapurna Sewa",
 
   notice: "Notice",

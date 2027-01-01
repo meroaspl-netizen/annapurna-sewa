@@ -31,32 +31,5 @@
   "external": {
     "url": "https://imigresen-online.imi.gov.my/mdac/main",
     "label": { "ne": "MDAC को Official Website", "en": "Official MDAC website" }
-  },
-  "popup": {
-    "until": "2027-01-31",
-    "flag": "my",
-    "title": { "ne": "मलेसिया जाने श्रमिकका लागि MDAC सूचना", "en": "MDAC notice for workers going to Malaysia" },
-    "intro": { "ne": "MDAC = मलेसिया पुग्नुअघि Online भर्ने Form", "en": "MDAC = the online form to complete before reaching Malaysia" },
-    "rows": [
-      {
-        "label": { "ne": "नयाँ श्रमिक (VDR वा e-Visa मात्र)", "en": "New worker (only a VDR or e-Visa)" },
-        "value": { "ne": "MDAC पूरै भर्नुपर्छ", "en": "Complete the full MDAC" }
-      },
-      {
-        "label": { "ne": "वैध PLKS भएको, पुरानै कम्पनीमा फर्किने", "en": "Valid PLKS, returning to the same company" },
-        "value": {
-          "ne": "२०२७ जनवरी १ देखि स्वास्थ्य विवरण (Health Declaration) मात्र भर्नुपर्छ (त्यसअघि पुग्नेलाई पर्दैन)",
-          "en": "From 1 January 2027, only the Health Declaration (not needed if you arrive earlier)"
-        }
-      },
-      {
-        "label": { "ne": "कहिले भर्ने?", "en": "When?" },
-        "value": { "ne": "मलेसिया पुग्नुअघिको ३ दिनभित्र", "en": "Within 3 days before arrival" }
-      }
-    ],
-    "message": {
-      "ne": "नमस्ते, मलेसिया जाने MDAC बारे सोध्नु थियो।",
-      "en": "Hello, I have a question about the MDAC for Malaysia."
-    }
   }
 }
