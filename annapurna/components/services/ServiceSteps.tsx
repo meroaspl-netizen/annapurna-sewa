@@ -16,7 +16,7 @@ import { sevaHash, type HubCard } from "@/lib/service-hub";
 import { getFaq } from "@/lib/site-content";
 import { getSsfFaq, type MaritalStatus } from "@/lib/ssf";
 import { getHospitals, getProvinces, SSF_HOSPITALS } from "@/lib/ssf-hospitals";
-import { VISA_GUIDE } from "@/lib/visa-check";
+import { VISA_GUIDE, VISA_STATUSES, VISA_STATUS_TITLE } from "@/lib/visa-check";
 import { AboutCard } from "@/components/about/AboutCard";
 import { AppDownload, AppFeatures } from "@/components/app/AppParts";
 import { RadioStrip } from "@/components/app/RadioStrip";
@@ -40,6 +40,7 @@ import { FeedbackCard } from "@/components/ui/FeedbackCard";
 import { useLang } from "@/components/ui/LangProvider";
 import { setHash } from "@/components/ui/useHash";
 import { VisaCountries } from "@/components/visa/VisaCountries";
+import { VISA_LOOK, VisaPill } from "@/components/visa/VisaPill";
 import { WelfareGuide } from "@/components/welfare/WelfareGuide";
 import { NewShramCard } from "./NewShramCard";
 import { PassportCard } from "./PassportCard";
@@ -106,11 +107,9 @@ export function ServiceSteps({ card, optionId, place, notices }: { card: HubCard
   }
 
   const tone = toneOf(card.id);
-  return (
-    <>
-      {ask}
+  const list = (items: FlowOption[]) => (
       <ul className={cn("grid gap-2", flow.columns === 3 ? "grid-cols-3" : flow.columns === 2 ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-1", flow.columns === 2 && options.length < 3 && "sm:grid-cols-2")}>
-        {options.map((option) => (
+        {items.map((option) => (
           <li key={option.id}>
             <button
               type="button"
@@ -119,7 +118,7 @@ export function ServiceSteps({ card, optionId, place, notices }: { card: HubCard
                 "flex h-full min-h-14 w-full items-center gap-2 rounded-xl border-2 px-3 py-2 text-left font-bold leading-snug text-dark transition-colors",
                 "outline-none focus-visible:ring-2 focus-visible:ring-primary-dark focus-visible:ring-offset-2",
                 flow.columns === 3 && "justify-center px-1 text-center",
-                tone.option,
+                option.visa ? VISA_LOOK[option.visa].option : tone.option,
               )}
             >
               {option.flag && (
@@ -128,12 +127,33 @@ export function ServiceSteps({ card, optionId, place, notices }: { card: HubCard
               <span className={cn("min-w-0 text-[15px]", flow.columns !== 3 && "flex-1", flow.columns === 2 && "text-sm sm:text-[15px]")}>
                 {option.label[lang]}
                 {option.hint && <span className="block text-xs font-semibold text-emerald-800">{option.hint[lang]}</span>}
+                {option.visa && <VisaPill status={option.visa} lang={lang} />}
               </span>
-              {flow.columns !== 3 && <ChevronRight className="size-4 shrink-0 text-dark/50" aria-hidden="true" />}
+              {flow.columns !== 3 && !option.visa && <ChevronRight className="size-4 shrink-0 text-dark/50" aria-hidden="true" />}
             </button>
           </li>
         ))}
       </ul>
+  );
+
+  if (!options.some((o) => o.visa)) {
+    return (
+      <>
+        {ask}
+        {list(options)}
+      </>
+    );
+  }
+  return (
+    <>
+      {ask}
+      {VISA_STATUSES.map((status) => (
+        <section key={status} className="mb-5">
+          <h4 className={cn("mb-2 rounded-lg px-3 py-1.5 text-sm font-bold leading-snug", VISA_LOOK[status].title)}>{VISA_STATUS_TITLE[status][lang]}</h4>
+          {list(options.filter((o) => o.visa === status))}
+        </section>
+      ))}
+      {list(options.filter((o) => !o.visa))}
     </>
   );
 }

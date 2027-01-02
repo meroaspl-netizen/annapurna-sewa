@@ -7,7 +7,7 @@ import { OFFICIAL_GROUPS } from "./official-links";
 import { SSF_CONTRIBUTIONS } from "./ssf-contribution";
 import { CENTRE_COUNTS } from "./centres";
 import { SSF_HOSPITALS } from "./ssf-hospitals";
-import { VISA_CHECKS } from "./visa-check";
+import { visaStatus, type VisaStatus } from "./visa-check";
 import { WELFARE_BENEFITS } from "./welfare";
 
 export interface FlowOption {
@@ -16,6 +16,8 @@ export interface FlowOption {
   /** A few small words under or beside the label. */
   hint?: Localized;
   flag?: string;
+  /** Visa check: what is possible for this country. The list is grouped by it. */
+  visa?: VisaStatus;
   /** Opens another service instead of an answer. */
   go?: string;
 }
@@ -90,7 +92,7 @@ export const FLOWS: Record<string, Flow> = {
         id: c.code,
         label: c.name,
         flag: c.code,
-        hint: VISA_CHECKS[c.code] ? { ne: "Online जाँच", en: "Online check" } : undefined,
+        visa: visaStatus(c.code),
       })),
       { id: "thagi", label: { ne: "Visa ठगीका संकेत", en: "Signs of a visa scam" } },
     ],
