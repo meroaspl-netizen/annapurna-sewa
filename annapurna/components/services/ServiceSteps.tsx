@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { createElement, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { NewShramChoice, PassportChoice, PoliceChoice } from "@/lib/document-services";
@@ -50,6 +50,7 @@ import { NewShramCard } from "./NewShramCard";
 import { PassportCard } from "./PassportCard";
 import { PoliceCard } from "./PoliceCard";
 import { QuickFeeBox, RenewalNeeds } from "./QuickFeeBox";
+import { optionIcon, withoutEmoji } from "./optionLook";
 import { backSeva, openSeva } from "./seva";
 import { toneOf } from "./serviceLook";
 
@@ -114,29 +115,39 @@ export function ServiceSteps({ card, optionId, place, notices }: { card: HubCard
   }
 
   const tone = toneOf(card.id);
+  // Separate boxes with a round picture, two in a row (owner, 2027-01-02). Countries are many, so three; news titles are long, so those lie down.
+  const lying = card.id === "suchana";
+  const flags = options.some((o) => o.flag);
+  const many = flags || options.length > 4;
   const list = (items: FlowOption[]) => (
-      <ul className={cn("grid gap-2", flow.columns === 3 ? "grid-cols-3" : flow.columns === 2 ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-1", flow.columns === 2 && options.length < 3 && "sm:grid-cols-2")}>
+      <ul className={cn("grid gap-2.5 sm:gap-3", flow.columns === 3 ? "grid-cols-3" : lying ? "grid-cols-1" : flags ? "grid-cols-3 max-[359px]:grid-cols-2 sm:grid-cols-4" : "grid-cols-2", !flags && flow.columns === 2 && options.length > 2 && "sm:grid-cols-3")}>
         {items.map((option) => (
-          <li key={option.id}>
+          <li key={option.id} className={cn(flags ? items.length === 1 && "col-span-full" : !lying && flow.columns !== 3 && "last:odd:col-span-2", !flags && !lying && flow.columns === 2 && "sm:last:odd:col-span-1")}>
             <button
               type="button"
               onClick={() => (option.go ? openSeva(option.go) : openSeva(card.id, option.id))}
               className={cn(
-                "flex h-full min-h-14 w-full items-center gap-2 rounded-xl border-2 px-3 py-2 text-left font-bold leading-snug text-dark transition-colors",
+                "glow-border flex h-full w-full items-center rounded-2xl border-2 font-bold leading-snug text-dark shadow-sm transition hover:shadow-md active:scale-[0.98]",
+                lying ? "min-h-14 gap-2.5 px-3 py-2 text-left" : cn("min-h-14 flex-col text-center text-balance", many ? "gap-1.5 py-2.5" : "gap-2 py-3", flags ? "px-1" : "px-2"),
+                flow.columns === 3 && "justify-center",
                 "outline-none focus-visible:ring-2 focus-visible:ring-primary-dark focus-visible:ring-offset-2",
-                flow.columns === 3 && "justify-center px-1 text-center",
                 option.visa ? VISA_LOOK[option.visa].option : tone.option,
               )}
             >
-              {option.flag && (
-                <Image src={`/flags/${option.flag}.svg`} alt="" width={28} height={28} unoptimized className="size-7 shrink-0 rounded-full border border-black/10 object-cover" />
+              {!option.flag && flow.columns !== 3 && (
+                <span className={cn("flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-white shadow-sm ring-4 ring-white", lying ? "size-9" : many ? "size-10" : "size-12", tone.badge)}>
+                  {createElement(optionIcon(card, option), { className: lying ? "size-4.5" : many ? "size-5" : "size-6", "aria-hidden": true })}
+                </span>
               )}
-              <span className={cn("min-w-0 text-[15px]", flow.columns !== 3 && "flex-1", flow.columns === 2 && "text-sm sm:text-[15px]")}>
-                {option.label[lang]}
-                {option.hint && <span className="block text-xs font-semibold text-emerald-800">{option.hint[lang]}</span>}
-                {option.visa && <VisaPill status={option.visa} lang={lang} />}
+              {option.flag && (
+                <Image src={`/flags/${option.flag}.svg`} alt="" width={40} height={40} unoptimized className="size-10 shrink-0 rounded-full border border-black/10 object-cover shadow-sm ring-3 ring-white" />
+              )}
+              <span className={cn("min-w-0 max-w-full break-words", many && !lying ? "text-[13px] sm:text-sm" : "text-sm sm:text-[15px]", lying && "flex-1")}>
+                {withoutEmoji(option.label[lang])}
+                {option.hint && <span className="mt-0.5 block text-xs font-semibold text-emerald-800">{option.hint[lang]}</span>}
+                {option.visa && <VisaPill status={option.visa} lang={lang} className="mx-auto px-1.5 text-[10px] sm:text-[11px]" />}
               </span>
-              {flow.columns !== 3 && !option.visa && <ChevronRight className="size-4 shrink-0 text-dark/50" aria-hidden="true" />}
+              {lying && <ChevronRight className="size-4 shrink-0 text-dark/50" aria-hidden="true" />}
             </button>
           </li>
         ))}

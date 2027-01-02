@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { PATHS } from "@/lib/i18n";
 import { SERVICE_HUB } from "@/lib/service-hub";
@@ -11,7 +10,7 @@ import { SERVICE_ICONS, SERVICE_TONES, toneOf } from "./serviceLook";
 import { preloadSteps } from "./ServiceWorkspace";
 
 /**
- * Step 1 on the home page: every service as a small card, two in a row on a phone and four on a laptop.
+ * Step 1 on the home page: every service as a small box with a round picture, three in a row on a phone and five on a laptop.
  * A tap opens the three-step window over the page (components/services/ServiceWorkspace.tsx). Each card is
  * also a real link to the service's page, for search engines and "open in a new tab".
  */
@@ -31,7 +30,8 @@ export function ServiceHub() {
               <span className={cn("h-5 w-1.5 rounded-full", tone.bar)} aria-hidden="true" />
               {group.title[lang]}
             </h3>
-            <div className="mt-2 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+            {/* Wrapping boxes, so a last row that is not full stands in the middle. */}
+            <div className="mt-2 flex flex-wrap justify-center gap-2 sm:gap-3">
               {group.cards.map((card) => {
                 const Icon = SERVICE_ICONS[card.icon]!;
                 return (
@@ -44,29 +44,19 @@ export function ServiceHub() {
                     onPointerDown={preloadSteps}
                     onClick={(event) => onSevaLink(event, card.id)}
                     className={cn(
-                      // An odd last card takes two places, so no row ends in a gap on a phone.
-                      "last:odd:col-span-2 relative flex h-[6.75rem] w-full flex-col justify-center gap-1.5 rounded-2xl border-2 px-2.5 py-2 text-left shadow-sm transition-colors sm:h-28 sm:px-3.5",
+                      "glow-border flex w-[calc((100%-1rem)/3)] flex-col items-center gap-1.5 rounded-2xl border-2 px-1 py-2.5 text-center shadow-sm transition hover:shadow-md active:scale-[0.98] sm:w-[calc((100%-1.5rem)/3)] sm:px-3 sm:py-3.5 lg:w-[calc((100%-3rem)/5)] lg:px-2",
                       "outline-none focus-visible:ring-2 focus-visible:ring-primary-dark focus-visible:ring-offset-2",
                       toneOf(card.id).card,
                     )}
                   >
-                    <span className="flex items-center gap-2 sm:gap-2.5">
-                      <span
-                        className={cn(
-                          "flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-sm max-[359px]:size-8 sm:size-10",
-                          toneOf(card.id).badge,
-                        )}
-                      >
-                        <Icon className="size-5" aria-hidden="true" />
-                      </span>
-                      <span className="min-w-0 text-[13.5px] font-bold leading-[1.3] text-dark max-[359px]:text-xs sm:text-[15px]">
-                        {card.title[lang]}
-                      </span>
+                    <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-white shadow-sm ring-4 ring-white sm:size-12", toneOf(card.id).badge)}>
+                      <Icon className="size-5 sm:size-6" aria-hidden="true" />
                     </span>
-                    <span className="flex items-center gap-1">
-                      <span className="min-w-0 flex-1 text-[11.5px] leading-[1.35] text-dark/75 sm:text-[13px]">{card.text[lang]}</span>
-                      <ChevronRight className="size-4 shrink-0 text-dark/50" aria-hidden="true" />
+                    <span className="flex w-full flex-1 items-center justify-center text-balance break-words text-[12.5px] font-bold leading-[1.3] text-dark max-[359px]:text-[11.5px] sm:flex-none sm:text-[15px]">
+                      {card.title[lang]}
                     </span>
+                    {/* Three in a row leaves no room for it on a phone; the window tells the same. */}
+                    <span className="text-balance text-[13px] leading-[1.35] text-dark/75 max-sm:sr-only">{card.text[lang]}</span>
                   </Link>
                 );
               })}

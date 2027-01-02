@@ -84,10 +84,10 @@ export function CentreFinder({ kind, place: placeGiven, onPlace, onBack }: Props
   const back = () => (onBack ? onBack(before) : setOwnPlace(before));
 
   const tile = cn(
-    "flex min-h-14 w-full items-center justify-between gap-2 rounded-xl border-2 border-emerald-200 bg-emerald-50/70 px-3 py-2 text-left text-sm font-bold leading-snug text-emerald-950 transition-colors hover:border-emerald-400",
+    "glow-border flex min-h-14 w-full items-center gap-2.5 rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 px-2.5 py-2 text-left text-sm font-bold leading-snug text-emerald-950 shadow-sm transition hover:border-emerald-400 hover:shadow-md active:scale-[0.98]",
     "outline-none focus-visible:ring-2 focus-visible:ring-primary-dark focus-visible:ring-offset-2 disabled:opacity-50",
   );
-  const count = "shrink-0 rounded-full bg-emerald-700 px-2 py-0.5 text-sm font-extrabold text-white";
+  const count = "order-first flex size-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-600 to-emerald-800 text-[13px] font-extrabold text-white";
   const chip = (active: boolean) =>
     cn(
       "min-h-10 rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors",
@@ -149,7 +149,7 @@ export function CentreFinder({ kind, place: placeGiven, onPlace, onBack }: Props
           <div className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label={t.hospitalsProvince}>
             {provinces.map((p) => (
               <button key={p.id} type="button" disabled={p.count === 0} onClick={() => go(String(p.id))} className={tile}>
-                {p.name}
+                <span className="min-w-0 break-words">{p.name}</span>
                 <span className={count}>{p.count}</span>
               </button>
             ))}
@@ -169,7 +169,7 @@ export function CentreFinder({ kind, place: placeGiven, onPlace, onBack }: Props
           <div className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label={t.hospitalsDistrict}>
             {districts.map((d) => (
               <button key={d.id} type="button" onClick={() => go(`${province}-${d.id}`)} className={tile}>
-                {d.name}
+                <span className="min-w-0 break-words">{d.name}</span>
                 <span className={count}>{d.count}</span>
               </button>
             ))}

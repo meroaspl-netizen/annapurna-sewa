@@ -93,7 +93,7 @@ export function ServiceWorkspace({ notices }: { notices: NoticeView[] }) {
                   <ArrowLeft className="size-5" aria-hidden="true" />
                 </button>
               )}
-              <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white", toneOf(target.card.id).badge)}>
+              <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-white", toneOf(target.card.id).badge)}>
                 {createElement(SERVICE_ICONS[target.card.icon]!, { className: "size-5", "aria-hidden": true })}
               </span>
               <div className="min-w-0 flex-1">

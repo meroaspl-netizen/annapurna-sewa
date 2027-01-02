@@ -140,6 +140,8 @@
 @media (prefers-reduced-motion: reduce) {
   .glow-border::before { animation: none; }
 }
+/* While the service window is open, the cards behind it rest, so a phone has less to draw. */
+body:has([role="dialog"]) #services .glow-border::before { animation-play-state: paused; }
 
 /* Header: the company name turns over once soon after opening, then again every 14 seconds.
    It jumps from edge-on to edge-on, so the letters are never seen upside down. */

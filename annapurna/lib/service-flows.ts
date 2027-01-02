@@ -206,7 +206,7 @@ export const FLOWS: Record<string, Flow> = {
     columns: 1,
     options: [
       { id: "download", label: { ne: "App Download गर्ने", en: "Download the app" } },
-      { id: "features", label: { ne: "App मा के-के पाइन्छ, हेर्ने", en: "See what the app does" } },
+      { id: "features", label: { ne: "App मा के-\u2060के पाइन्छ, हेर्ने", en: "See what the app does" } },
       { id: "radio", label: { ne: "Online Radio सुन्ने", en: "Listen to the online radio" } },
     ],
   },
