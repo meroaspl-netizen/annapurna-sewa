@@ -1,6 +1,6 @@
 import {
   BadgeCheck, Bell, BookUser, Briefcase, Calculator, CalendarClock, Car, FileSearch, Globe, HeartHandshake, Hospital, IdCard,
-  Landmark, MessageCircleQuestion, Newspaper, Plane, ScanSearch, ShieldAlert, ShieldCheck, Smartphone, Stamp, Stethoscope,
+  HeartPulse, Landmark, MessageCircleQuestion, Newspaper, Plane, ScanSearch, ShieldAlert, ShieldCheck, Smartphone, Stamp, Stethoscope,
   UserCheck, Wallet, type LucideIcon,
 } from "lucide-react";
 import { SERVICE_HUB, type HubGroup } from "@/lib/service-hub";
@@ -9,7 +9,7 @@ import { SERVICE_HUB, type HubGroup } from "@/lib/service-hub";
 export const SERVICE_ICONS: Record<string, LucideIcon> = {
   calculator: Calculator, newShram: Briefcase, check: FileSearch, reminder: CalendarClock, visa: ScanSearch,
   medical: Stethoscope, destinations: Globe, kyc: UserCheck, ssf: ShieldCheck, pay: Wallet, hospital: Hospital,
-  police: BadgeCheck, passport: BookUser, nid: IdCard, licence: Car, documents: Stamp, official: Newspaper, ticket: Plane,
+  police: BadgeCheck, passport: BookUser, nid: IdCard, health: HeartPulse, licence: Car, documents: Stamp, official: Newspaper, ticket: Plane,
   embassy: Landmark, welfare: HeartHandshake, fraud: ShieldAlert, app: Smartphone, notices: Bell,
   support: MessageCircleQuestion,
 };

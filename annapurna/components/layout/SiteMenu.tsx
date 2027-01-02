@@ -95,7 +95,7 @@ export function SiteMenu({ lang }: { lang: Lang }) {
                       {group.cards.map((card) => {
                         const Icon = SERVICE_ICONS[card.icon]!;
                         return (
-                          <li key={card.id}>
+                          <li key={card.id} className="last:odd:col-span-2">
                             <Link
                               href={PATHS[card.page][lang]}
                               prefetch={false}

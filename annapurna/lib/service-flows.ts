@@ -2,6 +2,7 @@ import { DESTINATIONS } from "./countries";
 import { DESTINATION_REGIONS } from "./destinations";
 import { EMBASSIES } from "./embassies";
 import { DOCUMENTS_GUIDE, FRAUD_GUIDE, MEDICAL_GUIDE, NID_GUIDE, type Guide } from "./guides";
+import { HEALTH_INSURANCE_GUIDE } from "./health-insurance";
 import type { Localized } from "./i18n";
 import { OFFICIAL_GROUPS } from "./official-links";
 import { SSF_CONTRIBUTIONS } from "./ssf-contribution";
@@ -149,6 +150,7 @@ export const FLOWS: Record<string, Flow> = {
     ],
   },
   nid: { ask: { ne: "के जान्न चाहनुहुन्छ?", en: "What do you want to know?" }, columns: 1, options: sections(NID_GUIDE) },
+  "swasthya-bima": { ask: { ne: "स्वास्थ्य बिमाको के काम छ?", en: "What do you need?" }, columns: 1, options: sections(HEALTH_INSURANCE_GUIDE) },
   license: {
     ask: { ne: "License को के काम छ?", en: "What do you need?" },
     columns: 1,

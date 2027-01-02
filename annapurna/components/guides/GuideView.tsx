@@ -50,10 +50,18 @@ export function ContactCard({
 }
 
 /** Our own pages are linked in the reader's language; government sites open in a new tab. */
-function GuideLink({ url, label }: { url: string; label: string }) {
+function GuideLink({ url, label, main }: { url: string; label: string; main?: boolean }) {
   const { lang } = useLang();
-  const cls =
-    "inline-flex items-center gap-1 rounded-lg bg-blue-50 px-3 py-1.5 text-sm font-semibold text-primary-dark underline-offset-2 hover:underline";
+  const cls = main
+    ? "flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary-dark px-4 py-2 text-center text-[15px] font-bold text-white shadow-sm hover:opacity-90"
+    : "inline-flex items-center gap-1 rounded-lg bg-blue-50 px-3 py-1.5 text-sm font-semibold text-primary-dark underline-offset-2 hover:underline";
+  if (url.startsWith("tel:")) {
+    return (
+      <a href={url} className={cls}>
+        <Phone className="size-4" aria-hidden="true" /> {label}
+      </a>
+    );
+  }
   if (url.startsWith("/")) {
     return (
       <Link href={lang === "en" ? `/en${url}` : url} className={cls}>
@@ -141,6 +149,7 @@ export function GuideView({
                     key={link.url}
                     url={link.url}
                     label={link.label[lang]}
+                    main={link.main}
                   />
                 ))}
               </div>

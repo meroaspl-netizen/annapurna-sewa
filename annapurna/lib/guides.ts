@@ -10,7 +10,8 @@ export interface GuideContact {
 export interface GuideSection {
   title: Localized;
   points: Localized[];
-  links?: { label: Localized; url: string }[];
+  /** `main`: the one thing to do, as a full-width button. */
+  links?: { label: Localized; url: string; main?: boolean }[];
 }
 
 export interface Guide {

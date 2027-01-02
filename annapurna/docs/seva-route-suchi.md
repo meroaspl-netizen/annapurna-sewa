@@ -34,6 +34,7 @@
 | Driving License | /license | License को के काम छ? | License Renew गर्ने, विदेशमा गाडी चलाउने | /#seva-license |
 | नाता, विवाह र अख्तियारनामा | /nepal-kagajat | कुन Document को काम हो? | जन्म दर्ता, विवाह दर्ता र नाता प्रमाणित, Document प्रमाणीकरण (Attestation), शैक्षिक Certificate (SLC, +2, डिग्री), अख्तियारनामा (अधिकृत वारेसनामा), विदेशमा बनेको Document नेपालमा प्रयोग गर्न | /#seva-kagajat |
 | सरकारी सूचना र IPO | /sarkari-suchana | कुन विषयको सूचना? | ✈️ वैदेशिक रोजगार, 🛡️ सामाजिक सुरक्षा कोष (SSF), 📘 Passport, Document र दूतावास, 👮 Police Report, 🪪 राष्ट्रिय परिचयपत्र र License, 💱 विनिमय दर, 📈 IPO (सेयर) सूचना | /#seva-sarkari-suchana |
+| स्वास्थ्य बिमा (सरकारी) | /swasthya-bima | स्वास्थ्य बिमाको के काम छ? | नयाँ बिमा गर्ने, KYC Update गर्ने, बिमा Renew गर्ने, शुल्क र सुविधा, कुन अस्पताल जाने?, समस्या र उजुरी | /#seva-swasthya-bima |
 
 ## Ticket र अन्य सेवा
 

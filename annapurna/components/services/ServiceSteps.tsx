@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn";
 import type { NewShramChoice, PassportChoice, PoliceChoice } from "@/lib/document-services";
 import type { DestinationRegion } from "@/lib/destinations";
 import { DOCUMENTS_GUIDE, FRAUD_GUIDE, LICENCE_GUIDE, MEDICAL_GUIDE, NID_GUIDE } from "@/lib/guides";
+import { HEALTH_INSURANCE_GUIDE } from "@/lib/health-insurance";
 import { PATHS } from "@/lib/i18n";
 import type { NoticeView } from "@/lib/notices";
 import { getSearchEntries } from "@/lib/search-index";
@@ -219,6 +220,8 @@ function Answer({ card, id, place, notices }: { card: HubCard; id: string; place
       return <PassportCard only={id as PassportChoice} />;
     case "nid":
       return <GuideView guide={NID_GUIDE} only={section} />;
+    case "swasthya-bima":
+      return <GuideView guide={HEALTH_INSURANCE_GUIDE} only={section} />;
     case "license":
       return <GuideView guide={id === "renew" ? LICENCE_GUIDE : { ...LICENCE_GUIDE, help: undefined }} only={id === "renew" ? [0, 1] : [2]} />;
     case "kagajat":

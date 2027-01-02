@@ -8,7 +8,7 @@ describe("question search", () => {
 
   it("gathers every question and the service pages", () => {
     expect(ne.filter((e) => e.kind === "faq").length).toBe(27);
-    expect(ne.filter((e) => e.kind === "page").length).toBe(21);
+    expect(ne.filter((e) => e.kind === "page").length).toBe(22);
     expect(en.length).toBe(ne.length);
   });
 

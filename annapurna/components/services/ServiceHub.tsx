@@ -44,7 +44,8 @@ export function ServiceHub() {
                     onPointerDown={preloadSteps}
                     onClick={(event) => onSevaLink(event, card.id)}
                     className={cn(
-                      "relative flex h-[6.75rem] w-full flex-col justify-center gap-1.5 rounded-2xl border-2 px-2.5 py-2 text-left shadow-sm transition-colors sm:h-28 sm:px-3.5",
+                      // An odd last card takes two places, so no row ends in a gap on a phone.
+                      "last:odd:col-span-2 relative flex h-[6.75rem] w-full flex-col justify-center gap-1.5 rounded-2xl border-2 px-2.5 py-2 text-left shadow-sm transition-colors sm:h-28 sm:px-3.5",
                       "outline-none focus-visible:ring-2 focus-visible:ring-primary-dark focus-visible:ring-offset-2",
                       tone.card,
                     )}

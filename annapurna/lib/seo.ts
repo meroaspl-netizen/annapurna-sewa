@@ -80,7 +80,7 @@ export function noticesMetadata(lang: Lang): Metadata {
 
 export function servicePageMetadata(
   lang: Lang,
-  page: "shram" | "newShram" | "ticket" | "ssf" | "police" | "passport" | "faq" | "refund" | "ask" | "ai" | "ssfHospitals" | "reminder" | "welfare" | "fraud" | "documents" | "nid" | "licence" | "embassy" | "visa" | "official" | "app" | "medical" | "about" | "shramCheck" | "destinations" | "privacy",
+  page: "shram" | "newShram" | "ticket" | "ssf" | "police" | "passport" | "faq" | "refund" | "ask" | "ai" | "ssfHospitals" | "reminder" | "welfare" | "fraud" | "documents" | "nid" | "healthInsurance" | "licence" | "embassy" | "visa" | "official" | "app" | "medical" | "about" | "shramCheck" | "destinations" | "privacy",
 ): Metadata {
   const t = getDictionary(lang);
   const text = {
@@ -100,6 +100,7 @@ export function servicePageMetadata(
     fraud: [t.fraudTitle, t.fraudPageIntro],
     documents: [t.documentsTitle, t.documentsPageIntro],
     nid: [t.nidTitle, t.nidPageIntro],
+    healthInsurance: [t.healthTitle, t.healthPageIntro],
     licence: [t.licenceTitle, t.licencePageIntro],
     embassy: [t.embassyTitle, t.embassyPageIntro],
     visa: [t.visaTitle, t.visaPageIntro],

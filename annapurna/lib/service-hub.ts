@@ -167,6 +167,13 @@ export const SERVICE_HUB: HubGroup[] = [
         text: { ne: "समाचार र विनिमय दर", en: "News and exchange rates" },
         page: "official",
       },
+      {
+        id: "swasthya-bima",
+        icon: "health",
+        title: { ne: "स्वास्थ्य बिमा (सरकारी)", en: "Health insurance (government)" },
+        text: { ne: "नयाँ, KYC, Renew र अस्पताल", en: "Join, KYC, renew and hospitals" },
+        page: "healthInsurance",
+      },
     ],
   },
   {

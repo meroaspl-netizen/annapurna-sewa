@@ -20,6 +20,7 @@ import { RETURN_POLICY } from "@/lib/content";
 import { DESTINATIONS } from "@/lib/countries";
 import { newShramDocuments, passportDocuments, policeDocuments } from "@/lib/document-services";
 import { feeBreakdown, FEE_GROUPS, formatNpr, GOVERNMENT, OUR_FEE_VALUES } from "@/lib/fees";
+import { HEALTH_INSURANCE_GUIDE } from "@/lib/health-insurance";
 import { DOCUMENTS_GUIDE, FRAUD_GUIDE, LICENCE_GUIDE, MEDICAL_GUIDE, NID_GUIDE, type Guide } from "@/lib/guides";
 import { fill, getDictionary, PATHS } from "@/lib/i18n";
 import { getNotices } from "@/lib/notices";
@@ -229,6 +230,7 @@ function build(): string {
     section(t.fraudTitle, "fraud", guide(FRAUD_GUIDE)),
     section(t.documentsTitle, "documents", guide(DOCUMENTS_GUIDE)),
     section(t.nidTitle, "nid", guide(NID_GUIDE)),
+    section(t.healthTitle, "healthInsurance", guide(HEALTH_INSURANCE_GUIDE)),
     section(t.licenceTitle, "licence", guide(LICENCE_GUIDE)),
     section(
       t.welfareTitle,

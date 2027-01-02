@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PATHS } from "./i18n";
 import { FLOWS } from "./service-flows";
-import { cardForPath, HUB_CARDS, parseSevaHash, SERVICE_HUB, sevaHash } from "./service-hub";
+import { cardForPath, HUB_CARDS, parseSevaHash, sevaHash } from "./service-hub";
 
 describe("the service cards and menu", () => {
   it("cover every page of the site; about, refund and FAQ are choices of Support, privacy is in the footer, the AI chat has its own link", () => {
@@ -10,10 +10,9 @@ describe("the service cards and menu", () => {
     expect(FLOWS.support!.options!.map((o) => o.id)).toEqual(expect.arrayContaining(["faq-permit", "refund", "about", "gunaso"]));
   });
 
-  it("never repeat a service, and fill two columns on a phone without a gap", () => {
+  it("never repeat a service", () => {
     expect(new Set(HUB_CARDS.map((c) => c.id)).size).toBe(HUB_CARDS.length);
     expect(new Set(HUB_CARDS.map((c) => c.title.ne)).size).toBe(HUB_CARDS.length);
-    for (const g of SERVICE_HUB) expect(g.cards.length % 2, g.id).toBe(0);
   });
 
   it("each have one step 2 question with their own options or a form", () => {
