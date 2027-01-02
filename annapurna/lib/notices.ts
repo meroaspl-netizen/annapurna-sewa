@@ -23,6 +23,12 @@ export const NoticeSchema = z.object({
   link: z.enum(Object.keys(PATHS) as [keyof typeof PATHS, ...(keyof typeof PATHS)[]]).optional(),
   /** An official website for the notice. */
   external: z.object({ url: z.url({ protocol: /^https$/ }), label: text }).optional(),
+  /**
+   * News for workers abroad, in our own words (owner, 2027-01-02): labour approval, countries, visas, flights, safety, SSF, fraud.
+   * No politics, no copied text or photos. `source` is shown by name only; `sourceUrls` are for our own checks.
+   * It leaves the list after the day `until`, so old news misleads nobody.
+   */
+  update: z.object({ until: z.iso.date(), todo: text, source: text, sourceUrls: z.array(z.url()).min(1) }).optional(),
   /** A short version shown over the home page, up to and including the day `until`. */
   popup: z
     .object({
@@ -51,6 +57,7 @@ export interface NoticeView {
   headline: string;
   href?: string;
   external?: { url: string; label: string };
+  update?: { until: string; todo: string; source: string };
 }
 
 export interface NoticePopupView {
@@ -104,6 +111,7 @@ export function toNoticeView(notice: Notice, lang: Lang): NoticeView {
     headline: (notice.headline ?? notice.title)[lang],
     href: notice.link ? PATHS[notice.link][lang] : undefined,
     external: toExternal(notice, lang),
+    update: notice.update && { until: notice.update.until, todo: notice.update.todo[lang], source: notice.update.source[lang] },
   };
 }
 

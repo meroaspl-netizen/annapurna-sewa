@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { isCurrent } from "./notice-date";
 import { getHomeNotice, getNotices, parseNotice, sortNewestFirst, toNoticeView } from "./notices";
 
 const base = {
@@ -42,6 +43,15 @@ describe("notices", () => {
     expect(view.href).toBe("/en/naya-shram");
     expect(toNoticeView(make("b.json"), "ne").headline).toBe("शीर्षक");
     expect(() => make("c.json", { link: "nowhere" })).toThrow(/c\.json/);
+  });
+
+  it("drops a news update after its last day and keeps other notices", () => {
+    const text = { ne: "क", en: "a" };
+    const news = make("news.json", { update: { until: "2026-02-01", todo: text, source: text, sourceUrls: ["https://example.com"] } });
+    expect(isCurrent(news, "2026-02-01")).toBe(true);
+    expect(isCurrent(news, "2026-02-02")).toBe(false);
+    expect(isCurrent(make("a.json"), "2030-01-01")).toBe(true);
+    expect(toNoticeView(news, "en").update).toEqual({ until: "2026-02-01", todo: "a", source: "a" });
   });
 
   it("picks the language", () => {

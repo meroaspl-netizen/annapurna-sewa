@@ -5,9 +5,10 @@ import { Calculator } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { isChatPage, isInfoOnlyPage } from "@/components/layout/FloatingWhatsApp";
 import { openSeva } from "@/components/services/seva";
+import { RENEWAL_FEE } from "@/lib/service-hub";
 import { useLang } from "@/components/ui/LangProvider";
 
-/** The fixed button on every page: opens the same renewal calculator as the home page card and the menu. */
+/** The fixed button on every page: opens the renewal calculator at the birth date. */
 export function FeeCalculator() {
   const { t } = useLang();
   // On phones it shares the bottom bar with the AI chat and WhatsApp.
@@ -18,7 +19,7 @@ export function FeeCalculator() {
     <button
       type="button"
       aria-haspopup="dialog"
-      onClick={() => openSeva("shram-calculator")}
+      onClick={() => openSeva("shram-calculator", RENEWAL_FEE)}
       className={cn(
         "fixed bottom-0 left-0 z-40 flex h-14 items-center justify-center gap-2 bg-primary-dark px-2 text-sm font-semibold text-white outline-none",
         withoutWhatsApp ? "w-1/2" : "w-1/3",

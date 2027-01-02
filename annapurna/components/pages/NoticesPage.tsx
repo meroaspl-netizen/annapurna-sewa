@@ -4,6 +4,7 @@ import { getDictionary, PATHS, type Lang } from "@/lib/i18n";
 import { getNotices, toNoticeView } from "@/lib/notices";
 import { WHATSAPP_CHANNEL_URL } from "@/lib/constants";
 import { NoticeBody } from "@/components/notice/NoticeBody";
+import { WhileCurrent } from "@/components/notice/WhileCurrent";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/layout/Header";
@@ -54,8 +55,8 @@ export function NoticesPage({ lang }: { lang: Lang }) {
 
         <div className="mt-8 flex flex-col gap-5">
           {notices.map((notice) => (
+            <WhileCurrent key={notice.slug} update={notice.update}>
             <article
-              key={notice.slug}
               id={notice.slug}
               className="scroll-mt-24 rounded-2xl border border-black/8 bg-white p-5 sm:p-6"
             >
@@ -72,8 +73,9 @@ export function NoticesPage({ lang }: { lang: Lang }) {
               <h2 className="mt-2 text-lg font-bold text-dark">
                 {notice.title}
               </h2>
-              <NoticeBody notice={notice} details={t.noticeDetails} />
+              <NoticeBody notice={notice} details={t.noticeDetails} labels={{ todo: t.updateTodo, source: t.updateSource, date: t.updateDate, more: t.updateMore }} />
             </article>
+            </WhileCurrent>
           ))}
         </div>
       </main>

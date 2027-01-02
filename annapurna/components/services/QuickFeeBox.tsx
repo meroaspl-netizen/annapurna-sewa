@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { Check } from "lucide-react";
 import { fill } from "@/lib/i18n";
 import { formatNprFor, GOVERNMENT } from "@/lib/fees";
@@ -19,15 +19,12 @@ const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "
 const toLangDigits = (value: number, lang: "ne" | "en") =>
   lang === "ne" ? String(value).replace(/\d/g, (d) => "०१२३४५६७८९".charAt(Number(d))) : String(value);
 
-/**
- * How long a renewal takes, the most asked question. `alone`: a step of its own under its own title in the window, so
- * larger and without the title (owner, 2026-12-30). The window's fee answer does not repeat it.
- */
-export function RenewalTime({ alone, className }: { alone?: boolean; className?: string }) {
+/** How long a renewal takes, the most asked question. In the window it is in step 1 only. */
+export function RenewalTime({ className }: { className?: string }) {
   const { lang, t } = useLang();
   return (
     <div className={cn("rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-2 sm:px-3 sm:py-2.5", className)}>
-      {!alone && <p className="text-[13px] font-bold text-dark sm:text-base">⏱️ {t.quickTimeTitle}</p>}
+      <p className="text-[13px] font-bold text-dark sm:text-base">⏱️ {t.quickTimeTitle}</p>
       <ul className="mt-1 space-y-1">
         {(
           [
@@ -37,39 +34,75 @@ export function RenewalTime({ alone, className }: { alone?: boolean; className?:
         ).map(([option, name, time]) => (
           <li
             key={option}
-            className={cn(
-              "flex flex-wrap items-baseline justify-between gap-x-2 rounded-lg bg-white px-2 text-dark ring-1 ring-amber-200 sm:text-sm",
-              alone ? "py-2 text-sm" : "py-0.5 text-xs sm:py-1",
-            )}
+            className="flex items-center justify-between gap-x-2 rounded-lg bg-white px-2 py-1 text-xs leading-snug text-dark ring-1 ring-amber-200 sm:text-sm"
           >
             <span>{name}</span>
-            <span className="font-extrabold text-primary-dark">{time}</span>
+            <span className="shrink-0 font-extrabold text-primary-dark">{time}</span>
           </li>
         ))}
       </ul>
-      {/* The times hold only with the FEIMS password (owner, 2026-12-28). */}
-      <p className={cn("mt-1.5 font-semibold leading-snug text-dark", alone ? "mt-2.5 text-[13px] sm:text-sm" : "text-[11px] sm:text-xs")}>{t.quickTimePassword}</p>
-      <p className={cn("mt-0.5 leading-snug text-dark/75", alone ? "mt-1.5 text-xs" : "text-[10.5px] sm:text-[11px]")}>{t.quickTimeNote}</p>
+      {/* We send the papers on; the department decides and tells the worker (owner, 2027-01-02). */}
+      <p className="mt-1.5 text-xs font-semibold leading-snug text-dark">📨 {t.quickTimeForward}</p>
+      <p className="mt-1 text-[11.5px] leading-snug text-dark/75 sm:text-xs">{t.quickTimeNote}</p>
+    </div>
+  );
+}
+
+/** Step 1 of the renewal in the window: the documents and the time, both before anything is typed (owner, 2027-01-02). */
+export function RenewalNeeds({ onNext }: { onNext: () => void }) {
+  const { lang, t } = useLang();
+  const { sameCompany, changedCompany } = PERMIT_DOCUMENTS;
+  const extra = changedCompany.filter((item) => !sameCompany.some((same) => same.en === item.en));
+  const shared = sameCompany.filter((item) => changedCompany.some((other) => other.en === item.en));
+  const onlySame = sameCompany.filter((item) => !shared.includes(item));
+  const list = (items: typeof sameCompany) => (
+    <ul className="mt-1.5 space-y-1 text-[13px] leading-snug text-dark/85 sm:text-sm">
+      {items.map((item) => (
+        <li key={item.en} className="flex gap-2">
+          <Check className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
+          {item[lang]}
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <div className="space-y-2.5">
+      <div className="rounded-xl border border-blue-200 bg-blue-50/60 px-3 py-2.5">
+        <p className="text-sm font-bold text-dark">📄 {t.renewDocs}</p>
+        {list(shared)}
+        {onlySame.length > 0 && <p className="mt-2 text-[13px] font-bold text-dark">{t.quickTimeSame}:</p>}
+        {onlySame.length > 0 && list(onlySame)}
+        {extra.length > 0 && <p className="mt-2 text-[13px] font-bold text-dark">{t.renewDocsChanged}:</p>}
+        {extra.length > 0 && list(extra)}
+      </div>
+      <RenewalTime />
+      <button type="button" onClick={onNext} className="min-h-12 w-full rounded-xl bg-primary-dark px-4 py-2 text-[15px] font-bold text-white sm:text-base">
+        {t.renewNext} →
+      </button>
     </div>
   );
 }
 
 /**
  * A short fee box: type the passport's date of birth, pick the company, see the total at once. Same fees and month rules as before.
- * With `step` (the three-step window) the birth date and company come first and the answer is a step of its own; it also
- * lists insurance, welfare fund, SSF and the documents, and sends them.
+ * `inWindow` (step 2 of the renewal) also lists insurance, welfare fund, SSF and the documents, and sends them; the time is in step 1.
  */
-export function QuickFeeBox({ className, step, onNext }: { className?: string; step?: "ask" | "result"; onNext?: () => void }) {
-  const detailed = step !== undefined;
+export function QuickFeeBox({ className, inWindow: detailed = false }: { className?: string; inWindow?: boolean }) {
   const { lang, t } = useLang();
   const send = useSendWhatsApp();
   const [birth, setBirth] = useState({ day: "", month: "", year: "" });
   const [company, setCompany] = useState<Company>("sameCompany");
   const age = birthFee(birth.year, birth.month, birth.day);
-  // An answer opened without a birth date (a shared link) asks first.
-  const asking = step !== "result" || age.kind !== "group";
-  const answering = step !== "ask";
-  const [tried, setTried] = useState(false);
+  const answer = useRef<HTMLDivElement>(null);
+  const ready = detailed && age.kind === "group";
+
+  // On a phone the keyboard covers the total: put it away and show the total as soon as the date is complete.
+  useEffect(() => {
+    if (!ready || !window.matchMedia("(pointer: coarse)").matches) return;
+    if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur();
+    const timer = setTimeout(() => answer.current?.scrollIntoView({ block: "nearest" }), 350);
+    return () => clearTimeout(timer);
+  }, [ready]);
 
   const ageText =
     age.kind === "group"
@@ -115,13 +148,12 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
       className={cn("mx-auto w-full max-w-lg scroll-mt-32", !detailed && "px-3", className)}
       aria-label={t.quickTitle}
     >
-      <div className={cn(step === "result" && !asking && "flex flex-col", !detailed && "rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5 sm:p-5")}>
+      <div className={cn(!detailed && "rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5 sm:p-5")}>
         {!detailed && (
           <h2 className="text-center text-lg font-extrabold text-primary-dark sm:text-xl">{t.quickTitle}</h2>
         )}
 
         {!detailed && <RenewalTime className="mt-3" />}
-        {asking && <>
         <div className={cn(!detailed && "mt-3")}>
           <label htmlFor={detailed ? "quick-birth-d" : "quick-birth"} className={label}>
             {t.quickBirthLabel}
@@ -210,37 +242,14 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
             ))}
           </div>
         </div>
-        </>}
 
-        {step === "ask" && (
-          <>
-            {tried && age.kind !== "group" && (
-              <p role="alert" className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900">
-                {problem}
-              </p>
-            )}
-            <button
-              type="button"
-              onClick={() => (age.kind === "group" ? onNext?.() : setTried(true))}
-              className="mt-3 min-h-11 w-full rounded-xl bg-primary-dark px-4 py-2 text-[15px] font-bold text-white sm:mt-4 sm:min-h-12 sm:py-3 sm:text-base"
-            >
-              {t.stepNext}
-            </button>
-          </>
-        )}
-
-        {step === "result" && !asking && (
-          <p className="-order-2 rounded-lg bg-slate-100 px-3 py-2 text-sm font-semibold text-dark">
-            {ageText} · {company === "sameCompany" ? t.quickSameOption : t.quickChangedOption}
-          </p>
-        )}
-        {answering && <>
-        <div className={cn("mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-blue-50 px-2 py-3 sm:px-4", step === "result" && !asking && "-order-1 px-4")} aria-live="polite">
+        <div ref={answer} className={cn("mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-blue-50 px-2 py-3 sm:px-4", detailed && "px-4")} aria-live="polite">
           <div className="min-w-0 basis-full">
             {age.kind === "empty" && <p className="text-sm text-dark/70">👆 {t.quickEmpty}</p>}
             {age.kind !== "empty" && problem && <p className="text-sm text-dark/80">{problem}</p>}
             {age.kind === "group" && (
               <>
+                {detailed && <p className="text-xs font-bold text-dark">{t.permitTotal}</p>}
                 <p className="text-2xl font-extrabold leading-tight text-primary-dark">{formatNprFor(age.group[company], lang)}</p>
                 <p className="mt-0.5 text-xs leading-snug text-dark/70">
                   {fill(t.quickGroupLine, { range: age.group.short[lang] })} · {t.quickAllIncluded}
@@ -264,7 +273,7 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
             </button>
           )}
         </div>
-        {step === "result" && !asking && (
+        {ready && (
           <div className="mt-3 rounded-xl border border-black/10 bg-white p-3">
             <p className="text-sm font-bold text-dark">{t.permitDocs}</p>
             <ul className="mt-1.5 space-y-1 text-sm text-dark/85">
@@ -277,7 +286,7 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
             </ul>
           </div>
         )}
-        {detailed && (
+        {ready && (
           <button
             type="button"
             onClick={handleSend}
@@ -286,7 +295,6 @@ export function QuickFeeBox({ className, step, onNext }: { className?: string; s
             💬 {t.quickSendDocs}
           </button>
         )}
-        </>}
       </div>
     </section>
   );

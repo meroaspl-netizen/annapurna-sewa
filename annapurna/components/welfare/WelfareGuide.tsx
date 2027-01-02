@@ -80,10 +80,7 @@ export function WelfareGuide({ only }: { only?: string }) {
       </div>}
 
       <p className={`rounded-xl bg-amber-50 px-4 py-3 text-xs text-amber-900 ${only ? "order-2" : ""}`}>
-        {fill(t.welfareSource, { date: WELFARE_SOURCE.checked })}{" "}
-        <a href={WELFARE_SOURCE.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold underline">
-          feb.gov.np <ExternalLink className="size-3" aria-hidden="true" />
-        </a>
+        {fill(t.welfareSource, { date: WELFARE_SOURCE.checked })}
       </p>
     </div>
   );

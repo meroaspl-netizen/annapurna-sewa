@@ -1,15 +1,15 @@
 import {
-  BadgeCheck, Bell, BookUser, Briefcase, Calculator, CalendarClock, Car, FileSearch, Globe, HeartHandshake, Hospital, IdCard,
-  HeartPulse, Landmark, MessageCircleQuestion, Newspaper, Plane, ScanSearch, ShieldAlert, ShieldCheck, Smartphone, Stamp, Stethoscope,
+  BadgeCheck, Bell, BookUser, Briefcase, CalendarClock, Car, FileSearch, Globe, HeartHandshake, Hospital, IdCard,
+  HeartPulse, Landmark, Luggage, MessageCircleQuestion, Newspaper, PiggyBank, Plane, RefreshCw, ScanSearch, ShieldAlert, ShieldCheck, Smartphone, Stamp, Stethoscope,
   UserCheck, Wallet, type LucideIcon,
 } from "lucide-react";
-import { SERVICE_HUB, type HubGroup } from "@/lib/service-hub";
+import { HUB_CARDS, SERVICE_HUB, type HubGroup } from "@/lib/service-hub";
 
 /** The icons and colours of the services, the same on the cards, in the menu and in the three-step window. */
 export const SERVICE_ICONS: Record<string, LucideIcon> = {
-  calculator: Calculator, newShram: Briefcase, check: FileSearch, reminder: CalendarClock, visa: ScanSearch,
+  renew: RefreshCw, newShram: Briefcase, check: FileSearch, reminder: CalendarClock, visa: ScanSearch,
   medical: Stethoscope, destinations: Globe, kyc: UserCheck, ssf: ShieldCheck, pay: Wallet, hospital: Hospital,
-  police: BadgeCheck, passport: BookUser, nid: IdCard, health: HeartPulse, licence: Car, documents: Stamp, official: Newspaper, ticket: Plane,
+  police: BadgeCheck, passport: BookUser, nid: IdCard, health: HeartPulse, returning: Luggage, bank: PiggyBank, licence: Car, documents: Stamp, official: Newspaper, ticket: Plane,
   embassy: Landmark, welfare: HeartHandshake, fraud: ShieldAlert, app: Smartphone, notices: Bell,
   support: MessageCircleQuestion,
 };
@@ -45,4 +45,7 @@ export const SERVICE_TONES: Record<HubGroup["tone"], { card: string; open: strin
   },
 };
 
-export const toneOf = (cardId: string) => SERVICE_TONES[SERVICE_HUB.find((g) => g.cards.some((c) => c.id === cardId))!.tone];
+export const toneOf = (cardId: string) => {
+  const group = SERVICE_HUB.find((g) => [...g.cards, ...(g.inside ?? [])].some((c) => c.id === cardId))!;
+  return SERVICE_TONES[HUB_CARDS.find((c) => c.id === cardId)!.tone ?? group.tone];
+};

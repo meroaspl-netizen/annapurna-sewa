@@ -10,7 +10,7 @@ import { SERVICE_HUB } from "@/lib/service-hub";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/cn";
 import { onSevaLink } from "@/components/services/seva";
-import { SERVICE_ICONS, SERVICE_TONES } from "@/components/services/serviceLook";
+import { SERVICE_ICONS, SERVICE_TONES, toneOf } from "@/components/services/serviceLook";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 /** The ☰ button in the header: the same services, groups and three-step window as the home page cards. */
@@ -105,9 +105,9 @@ export function SiteMenu({ lang }: { lang: Lang }) {
                                 onSevaLink(event, card.id);
                                 setOpen(false);
                               }}
-                              className={cn("flex h-full min-h-14 items-center gap-2 rounded-xl border px-2 py-1.5 text-dark", tone.card)}
+                              className={cn("flex h-full min-h-14 items-center gap-2 rounded-xl border px-2 py-1.5 text-dark", toneOf(card.id).card)}
                             >
-                              <span className={cn("flex size-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br text-white", tone.badge)}>
+                              <span className={cn("flex size-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br text-white", toneOf(card.id).badge)}>
                                 <Icon className="size-4" aria-hidden="true" />
                               </span>
                               <span className="min-w-0 text-[12.5px] font-semibold leading-tight">{card.title[lang]}</span>

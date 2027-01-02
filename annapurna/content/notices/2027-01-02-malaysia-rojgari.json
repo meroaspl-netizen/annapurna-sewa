@@ -1,0 +1,33 @@
+{
+  "date": "2027-01-02",
+  "important": false,
+  "showOnHome": false,
+  "title": {
+    "ne": "मलेसियामा नयाँ कामदार जाने प्रक्रिया रोकिएको छ",
+    "en": "New workers cannot go to Malaysia for now"
+  },
+  "body": {
+    "ne": "म्यानपावर कम्पनी छान्ने विषयमा नेपाल र मलेसियाबीच कुरा नमिलेपछि 2083 असोज 15 देखि नयाँ कामदारको स्वास्थ्य परीक्षण र Visa रोकिएको थियो। फेरि खुलेको खबर हामीले 2027-01-02 सम्म भेटेका छैनौँ।",
+    "en": "Nepal and Malaysia disagree on which recruiting agencies may send workers. Medical tests and visas for new workers stopped on 1 October 2026. We had found no news of it reopening by 2 January 2027."
+  },
+  "items": {
+    "ne": [],
+    "en": []
+  },
+  "update": {
+    "until": "2027-02-02",
+    "todo": {
+      "ne": "मलेसियाको नयाँ कामका लागि कसैलाई पैसा नदिनुहोस्। पहिले वैदेशिक रोजगार विभागमा सोध्नुहोस्: 1141",
+      "en": "Do not pay anyone for a new job in Malaysia. Ask the Department of Foreign Employment first: 1141"
+    },
+    "source": {
+      "ne": "कान्तिपुर, Fiscal Nepal",
+      "en": "Kantipur, Fiscal Nepal"
+    },
+    "sourceUrls": [
+      "https://ekantipur.com/news/2026/10/27/employment-in-malaysia-closed-for-nepali-workers-23-22.html",
+      "https://www.fiscalnepal.com/2026/10/28/28712/malaysia-employment-for-nepali-workers-stalls-amid-dispute-over-25-recruitment-agencies/"
+    ]
+  },
+  "link": "fraud"
+}

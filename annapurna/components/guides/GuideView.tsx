@@ -105,7 +105,7 @@ export function GuideView({
         </div>
       </div>
 
-      <div className={`rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 ${only ? "order-2" : ""}`}>
+      {guide.contacts.length > 0 && <div className={`rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 ${only ? "order-2" : ""}`}>
         <p className="font-bold text-dark">{guide.contactsTitle[lang]}</p>
         {!guide.help && (
           <p className="mt-1 flex gap-2 text-sm text-dark/80">
@@ -123,7 +123,7 @@ export function GuideView({
             </li>
           ))}
         </ul>
-      </div>
+      </div>}
 
       {sections.map((section, index) => (
         <Fragment key={section.title.en}>
@@ -154,6 +154,9 @@ export function GuideView({
                 ))}
               </div>
             )}
+            {section.note && (
+              <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">⚠️ {section.note[lang]}</p>
+            )}
           </section>
           {!only && after?.[index]}
         </Fragment>
@@ -180,20 +183,6 @@ export function GuideView({
 
       <div className={`rounded-xl bg-amber-50 px-4 py-3 text-xs text-amber-900 ${only ? "order-3" : ""}`}>
         <p>{fill(t.guideSources, { date: guide.checked })}</p>
-        <ul className="mt-1 space-y-0.5">
-          {guide.sources.map((url) => (
-            <li key={url}>
-              <a
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="break-all font-semibold underline"
-              >
-                {url.replace(/^https:\/\//, "").replace(/\/$/, "")}
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
     </div>
   );

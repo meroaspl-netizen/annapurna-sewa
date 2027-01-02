@@ -62,7 +62,7 @@ export function getSearchEntries(lang: Lang): SearchEntry[] {
     page(
       "police",
       t.tilePoliceTitle,
-      `${t.policePageIntro} ${lines(policeDocuments("married", lang))}`,
+      `${t.policePageIntro} ${lines(policeDocuments("married", lang))} ${t.policeUaeTitle} यूएई दुबई Dubai MOFA मोफा attestation good conduct`,
     ),
     page(
       "passport",
@@ -81,6 +81,8 @@ export function getSearchEntries(lang: Lang): SearchEntry[] {
     page("documents", t.tileDocumentsTitle, `${t.documentsPageIntro} नाता प्रमाणित relationship विवाह दर्ता marriage जन्म दर्ता birth शैक्षिक प्रमाणपत्र certificate MOFA attestation प्रमाणीकरण अख्तियारनामा power of attorney वारेसनामा`),
     page("nid", t.tileNidTitle, `${t.nidPageIntro} राष्ट्रिय परिचयपत्र national ID NID NIN परिचय पत्र`),
     page("healthInsurance", t.healthTitle, `${t.healthPageIntro} स्वास्थ्य बीमा health insurance HIB eportal केवाइसी KYC नवीकरण renew premium अस्पताल hospital उपचार`),
+    page("bankIpo", t.bankIpoTitle, `${t.bankIpoPageIntro} बैंक खाता bank account mobile banking मोबाइल बैंकिङ रेमिट्यान्स remittance डिम्याट demat मेरो सेयर mero share आइपिओ IPO`),
+    page("returning", t.returningTitle, `${t.returningPageIntro} भन्सार customs महसुल duty सुन gold गहना jewellery मोबाइल mobile phone टिभी TV फर्कने returnee return home तालिम training छात्रवृत्ति scholarship withdraw`),
     page("licence", t.tileLicenceTitle, `${t.licencePageIntro} लाइसेन्स licence license driving ड्राइभिङ सवारी चालक नवीकरण renew`),
     page("medical", t.medicalTitle, `${t.medicalPageIntro} मेडिकल medical health स्वास्थ्य परीक्षण ओरिएन्टेसन orientation अभिमुखीकरण तालिम training जिल्ला district प्रदेश province संस्था institution सूची list`),
     page("about", t.aboutTitle, `${t.aboutPageIntro} ${t.aboutWhoText} about company कम्पनी दर्ता ठेगाना address सम्पर्क contact गुनासो सुझाव complaint suggestion feedback`),

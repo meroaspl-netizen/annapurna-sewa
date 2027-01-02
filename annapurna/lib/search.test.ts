@@ -8,7 +8,7 @@ describe("question search", () => {
 
   it("gathers every question and the service pages", () => {
     expect(ne.filter((e) => e.kind === "faq").length).toBe(27);
-    expect(ne.filter((e) => e.kind === "page").length).toBe(22);
+    expect(ne.filter((e) => e.kind === "page").length).toBe(24);
     expect(en.length).toBe(ne.length);
   });
 
@@ -66,7 +66,8 @@ describe("new guides", () => {
     expect(searchEntries(ne, "कतार दूतावास")[0]?.href).toBe("/dutawas");
     expect(searchEntries(ne, "भिसा नक्कली")[0]?.href).toBe("/visa-janch");
     expect(searchEntries(ne, "श्रम भेरिफाई")[0]?.href).toBe("/shram-janch");
-    expect(searchEntries(ne, "IPO")[0]?.href).toBe("/sarkari-suchana");
+    // How to apply first, then the IPO notices.
+    expect(searchEntries(ne, "IPO").slice(0, 2).map((e) => e.href)).toEqual(["/bank-ipo", "/sarkari-suchana"]);
     expect(searchEntries(ne, "ओरिएन्टेसन")[0]?.href).toBe("/medical-orientation");
   });
 });

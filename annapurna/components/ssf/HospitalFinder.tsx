@@ -17,7 +17,6 @@ interface Province {
 interface HospitalFinderProps {
   hospitals: HospitalView[];
   provinces: Province[];
-  source: string;
   fetched: string;
   /** The province already chosen in the three-step window. */
   only?: number;
@@ -34,7 +33,7 @@ function loose(text: string) {
 }
 
 /** The SSF hospital list, narrowed by province, district and a name search. */
-export function HospitalFinder({ hospitals, provinces, source, fetched, only }: HospitalFinderProps) {
+export function HospitalFinder({ hospitals, provinces, fetched, only }: HospitalFinderProps) {
   const { t } = useLang();
   const send = useSendWhatsApp();
   const [province, setProvince] = useState<number | null>(only ?? null);
@@ -173,14 +172,6 @@ export function HospitalFinder({ hospitals, provinces, source, fetched, only }: 
       <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50/90 p-4 text-sm leading-relaxed text-dark/80">
         <p>{fill(t.hospitalsSource, { date: fetched })}</p>
         {t.hospitalsNamesNote && <p className="mt-1.5">{t.hospitalsNamesNote}</p>}
-        <a
-          href={source}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-2 inline-block font-semibold text-primary-dark underline"
-        >
-          {t.hospitalsSourceLink}
-        </a>
       </div>
 
       <div className="mt-6 rounded-2xl border border-green-200 bg-green-50/90 p-4 text-center">

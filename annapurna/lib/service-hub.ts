@@ -8,52 +8,71 @@ export interface HubCard {
   text: Localized;
   /** The service's own full page. Its address never changes. */
   page: keyof typeof PATHS;
+  /** Its own colour, when not the group's. */
+  tone?: Tone;
+  /** Leads to other services; its options are in lib/service-flows.ts. */
+  folder?: boolean;
 }
+
+export type Tone = "blue" | "emerald" | "indigo" | "orange";
 
 export interface HubGroup {
   id: string;
   title: Localized;
-  tone: "blue" | "emerald" | "indigo" | "orange";
+  tone: Tone;
   cards: HubCard[];
+  /** Services opened from a folder card of this group. They keep their own links and pages, but have no card of their own. */
+  inside?: HubCard[];
 }
 
+/** One card for the four labour approval services, one for the four SSF ones (owner, 2027-01-02). Not a start of their ids, so the links stay apart. */
+export const SHRAM_FOLDER = "shram-sewa";
+export const SSF_FOLDER = "ssf-sewa";
+/** The police report and the two UAE papers about it. Its UAE options have their answers here; the Nepal one opens the police card. */
+export const POLICE_FOLDER = "prahari-report";
+
+/** The step 3 name of the small form, in the address: #seva-shram-myad-result. */
+export const FORM_RESULT = "result";
 /**
- * Every service once, in four groups (owner, 2026-12-28). The home page cards and the ☰ menu both show this list,
+ * The renewal has two steps of its own (owner, 2027-01-02): the documents and time, then the birth date with the total at once.
+ * Links already sent to customers still work: -samaya opens the first, -shulka and -result the second.
+ */
+export const RENEWAL_FEE = "shulka";
+export const isRenewalFee = (optionId?: string) => optionId === RENEWAL_FEE || optionId === FORM_RESULT;
+
+/**
+ * Every service once, in three groups (owner, 2026-12-28; SSF joined the first on 2027-01-02). The home page cards and the ☰ menu both show this list,
  * and both open the same three-step window: the service, one question (lib/service-flows.ts), then the answer.
  */
 export const SERVICE_HUB: HubGroup[] = [
   {
     id: "shram",
-    title: { ne: "श्रम र वैदेशिक रोजगार", en: "Labour approval and foreign jobs" },
+    title: { ne: "श्रम, SSF र वैदेशिक रोजगार", en: "Labour approval, SSF and foreign jobs" },
     tone: "blue",
     cards: [
       {
-        id: "shram-calculator",
-        icon: "calculator",
-        title: { ne: "श्रम Renew Calculator", en: "Permit Renewal Calculator" },
-        text: { ne: "कति समय र शुल्क लाग्छ?", en: "How long and how much?" },
-        page: "shram",
-      },
-      {
-        id: "naya-shram",
+        id: SHRAM_FOLDER,
         icon: "newShram",
-        title: { ne: "नयाँ श्रम स्वीकृति", en: "New labour approval" },
-        text: { ne: "चाहिने Document हेर्नुहोस्", en: "See the documents" },
-        page: "newShram",
+        title: { ne: "श्रम स्वीकृति: नयाँ वा नवीकरण", en: "Labour permit: new or renewal" },
+        text: { ne: "Document, समय, शुल्क र म्याद", en: "Documents, time, fee and expiry" },
+        page: "shram",
+        folder: true,
       },
       {
-        id: "shram-janch",
-        icon: "check",
-        title: { ne: "श्रम भएको छ कि छैन?", en: "Is your approval done?" },
-        text: { ne: "Passport Number ले जाँच्नुहोस्", en: "Check by passport number" },
-        page: "shramCheck",
+        id: SSF_FOLDER,
+        icon: "ssf",
+        title: { ne: "सामाजिक सुरक्षा कोष (SSF)", en: "Social Security Fund (SSF)" },
+        text: { ne: "KYC, पैसा जम्मा र अस्पताल", en: "KYC, payments and hospitals" },
+        tone: "emerald",
+        page: "ssf",
+        folder: true,
       },
       {
-        id: "shram-myad",
-        icon: "reminder",
-        title: { ne: "श्रमको म्याद सम्झना", en: "Permit expiry reminder" },
-        text: { ne: "कति दिन बाँकी छ, हेर्नुहोस्", en: "See the days left" },
-        page: "reminder",
+        id: "suchana",
+        icon: "notices",
+        title: { ne: "वैदेशिक रोजगार अपडेट", en: "Foreign jobs update" },
+        text: { ne: "जरुरी खबर र सूचना", en: "Important news and notices" },
+        page: "notices",
       },
       {
         id: "visa",
@@ -83,18 +102,56 @@ export const SERVICE_HUB: HubGroup[] = [
         text: { ne: "उजुरी र बच्ने उपाय", en: "Complain and stay safe" },
         page: "fraud",
       },
+      {
+        id: "bank-ipo",
+        icon: "bank",
+        title: { ne: "बैंक खाता, MeroShare र IPO", en: "Bank, MeroShare and IPO" },
+        text: { ne: "Online Form भर्न सहयोग", en: "Help with online forms" },
+        page: "bankIpo",
+      },
+      {
+        id: "ghar-farkanda",
+        icon: "returning",
+        title: { ne: "विदेशबाट घर फर्कँदा", en: "Coming home from abroad" },
+        text: { ne: "भन्सार छुट, SSF को पैसा र छात्रवृत्ति", en: "Customs, SSF money and scholarships" },
+        page: "returning",
+      },
     ],
-  },
-  {
-    id: "ssf",
-    title: { ne: "सामाजिक सुरक्षा कोष (SSF)", en: "Social Security Fund (SSF)" },
-    tone: "emerald",
-    cards: [
+    inside: [
+      {
+        id: "shram-calculator",
+        icon: "renew",
+        title: { ne: "श्रम नवीकरण", en: "Labour permit renewal" },
+        text: { ne: "Document, समय र शुल्क", en: "Documents, time and fee" },
+        page: "shram",
+      },
+      {
+        id: "naya-shram",
+        icon: "newShram",
+        title: { ne: "नयाँ श्रम स्वीकृति", en: "New labour approval" },
+        text: { ne: "चाहिने Document हेर्नुहोस्", en: "See the documents" },
+        page: "newShram",
+      },
+      {
+        id: "shram-janch",
+        icon: "check",
+        title: { ne: "श्रम भएको छ कि छैन?", en: "Is your approval done?" },
+        text: { ne: "Passport Number ले जाँच्नुहोस्", en: "Check by passport number" },
+        page: "shramCheck",
+      },
+      {
+        id: "shram-myad",
+        icon: "reminder",
+        title: { ne: "श्रमको म्याद सम्झना", en: "Permit expiry reminder" },
+        text: { ne: "कति दिन बाँकी छ, हेर्नुहोस्", en: "See the days left" },
+        page: "reminder",
+      },
       {
         id: "ssf-kyc",
         icon: "kyc",
         title: { ne: "SSF KYC", en: "SSF KYC" },
         text: { ne: "KYC Update गर्नुहोस्", en: "Update your KYC" },
+        tone: "emerald",
         page: "ssf",
       },
       {
@@ -102,6 +159,7 @@ export const SERVICE_HUB: HubGroup[] = [
         icon: "ssf",
         title: { ne: "SSF Calculator", en: "SSF Calculator" },
         text: { ne: "कति महिनाको योगदान गर्ने हो?", en: "How many months to pay?" },
+        tone: "emerald",
         page: "ssf",
       },
       {
@@ -109,6 +167,7 @@ export const SERVICE_HUB: HubGroup[] = [
         icon: "pay",
         title: { ne: "SSF मा पैसा जम्मा", en: "Pay into SSF" },
         text: { ne: "कोषको Official Website बाट", en: "On the official website" },
+        tone: "emerald",
         page: "ssf",
       },
       {
@@ -116,6 +175,7 @@ export const SERVICE_HUB: HubGroup[] = [
         icon: "hospital",
         title: { ne: "SSF अस्पताल खोज्नुहोस्", en: "Find an SSF hospital" },
         text: { ne: "जिल्लाअनुसार, नक्सासहित", en: "By district, with maps" },
+        tone: "emerald",
         page: "ssfHospitals",
       },
     ],
@@ -126,11 +186,12 @@ export const SERVICE_HUB: HubGroup[] = [
     tone: "indigo",
     cards: [
       {
-        id: "police",
+        id: POLICE_FOLDER,
         icon: "police",
         title: { ne: "Police Report", en: "Police report" },
-        text: { ne: "चाहिने Document हेर्नुहोस्", en: "See the documents" },
+        text: { ne: "नेपाल र UAE को", en: "For Nepal and the UAE" },
         page: "police",
+        folder: true,
       },
       {
         id: "passport",
@@ -175,6 +236,15 @@ export const SERVICE_HUB: HubGroup[] = [
         page: "healthInsurance",
       },
     ],
+    inside: [
+      {
+        id: "police",
+        icon: "police",
+        title: { ne: "नेपालको Police Report", en: "Nepal police report" },
+        text: { ne: "चाहिने Document हेर्नुहोस्", en: "See the documents" },
+        page: "police",
+      },
+    ],
   },
   {
     id: "anya",
@@ -210,13 +280,6 @@ export const SERVICE_HUB: HubGroup[] = [
         page: "app",
       },
       {
-        id: "suchana",
-        icon: "notices",
-        title: { ne: "हाम्रा सूचना", en: "Our notices" },
-        text: { ne: "ताजा सूचना पढ्नुहोस्", en: "Read the latest" },
-        page: "notices",
-      },
-      {
         id: "support",
         icon: "support",
         title: { ne: "सोध्नुहोस् (FAQ / Support)", en: "Ask us (FAQ / Support)" },
@@ -227,7 +290,7 @@ export const SERVICE_HUB: HubGroup[] = [
   },
 ];
 
-export const HUB_CARDS = SERVICE_HUB.flatMap((group) => group.cards);
+export const HUB_CARDS = SERVICE_HUB.flatMap((group) => [...group.cards, ...(group.inside ?? [])]);
 
 /** The part of the address that opens a service at its question, or at one answer: #seva-police, #seva-police-married. */
 export const sevaHash = (cardId: string, optionId?: string) => `#seva-${cardId}${optionId ? `-${optionId}` : ""}`;
@@ -247,6 +310,6 @@ export function parseSevaHash(hash: string): { card: HubCard; optionId?: string;
 
 /** The one service whose full page is at this path, so links inside the window stay in the window. */
 export function cardForPath(path: string): HubCard | undefined {
-  const found = HUB_CARDS.filter((c) => PATHS[c.page].ne === path || PATHS[c.page].en === path);
+  const found = HUB_CARDS.filter((c) => !c.folder && (PATHS[c.page].ne === path || PATHS[c.page].en === path));
   return found.length === 1 ? found[0] : undefined;
 }

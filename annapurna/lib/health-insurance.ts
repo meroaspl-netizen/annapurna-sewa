@@ -3,6 +3,12 @@ import type { Guide } from "./guides";
 const PORTAL = "https://eportal.hib.gov.np";
 const BOARD = "https://hib.gov.np";
 
+/** The portal refused connections on 2027-01-02, for the owner too. True at any time, so it can stay when the portal is back. */
+const PORTAL_DOWN = {
+  ne: "सरकारी Portal कहिलेकाहीँ खुल्दैन। नखुले केही समयपछि फेरि प्रयास गर्नुहोस्, वा बोर्डमा निःशुल्क Phone गर्नुहोस्: 1660-01-11224",
+  en: "The government portal is sometimes down. If it does not open, try again later or call the board toll-free: 1660-01-11224",
+};
+
 /**
  * The government health insurance programme (owner, 2027-01-02). Only what the Health Insurance Board itself has published.
  * People do it themselves on the board's portal; our WhatsApp is for those who get stuck. We never take an OTP or password.
@@ -36,6 +42,7 @@ export const HEALTH_INSURANCE_GUIDE: Guide = {
         { label: { ne: "आफैँ Online गर्नुहोस्", en: "Do it yourself online" }, url: `${PORTAL}/register`, main: true },
         { label: { ne: "Official Video: नयाँ दर्ता", en: "Official video: joining" }, url: "https://youtu.be/Wtticvi1jDE" },
       ],
+      note: PORTAL_DOWN,
     },
     {
       title: { ne: "२. KYC Update गर्ने", en: "2. Update your KYC" },
@@ -49,6 +56,7 @@ export const HEALTH_INSURANCE_GUIDE: Guide = {
         { label: { ne: "आफैँ KYC Update गर्नुहोस्", en: "Update your KYC yourself" }, url: `${PORTAL}/affiliation/sync`, main: true },
         { label: { ne: "Official Video: KYC Update", en: "Official video: KYC update" }, url: "https://youtu.be/3Deaj-11rUw" },
       ],
+      note: PORTAL_DOWN,
     },
     {
       title: { ne: "३. बिमा Renew गर्ने", en: "3. Renew the insurance" },
@@ -62,6 +70,7 @@ export const HEALTH_INSURANCE_GUIDE: Guide = {
         { label: { ne: "आफैँ Renew गर्नुहोस्", en: "Renew it yourself" }, url: `${PORTAL}/login`, main: true },
         { label: { ne: "Official Video: Renew", en: "Official video: renewal" }, url: "https://youtu.be/xHH9KbzgA_U" },
       ],
+      note: PORTAL_DOWN,
     },
     {
       title: { ne: "४. शुल्क र सुविधा", en: "4. Cost and benefits" },

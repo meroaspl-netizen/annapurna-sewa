@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-07",
+  "important": false,
+  "showOnHome": false,
+  "title": {
+    "ne": "वैदेशिक रोजगार ठगीको उजुरी अब Online बाट",
+    "en": "Report foreign job fraud online"
+  },
+  "body": {
+    "ne": "वैदेशिक रोजगार विभागले ठगीको उजुरी Online बाट लिन थालेको छ। मोबाइल वा Computer बाटै उजुरी र प्रमाण पठाउन मिल्छ। उजुरीको अवस्था Tracking Code बाट हेर्न मिल्छ।",
+    "en": "The Department of Foreign Employment now takes fraud complaints online. You can send a complaint and proof from your phone or computer and follow it with a tracking code."
+  },
+  "items": {
+    "ne": [],
+    "en": []
+  },
+  "update": {
+    "until": "2027-03-01",
+    "todo": {
+      "ne": "पैसा तिरेको रसिद, सम्झौता र Message को Screenshot जोगाएर राख्नुहोस्।",
+      "en": "Keep your payment receipts, contract and screenshots of messages."
+    },
+    "source": {
+      "ne": "अन्नपूर्ण पोस्ट, अनलाइनखबर",
+      "en": "Annapurna Post, Onlinekhabar"
+    },
+    "sourceUrls": [
+      "https://www.annapurnapost.com/story/503911/",
+      "https://www.onlinekhabar.com/2026/12/2072531/7-digital-services-launched-to-control-foreign-employment-fraud"
+    ]
+  },
+  "link": "fraud"
+}

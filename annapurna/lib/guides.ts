@@ -12,6 +12,8 @@ export interface GuideSection {
   points: Localized[];
   /** `main`: the one thing to do, as a full-width button. */
   links?: { label: Localized; url: string; main?: boolean }[];
+  /** A small line under the buttons. */
+  note?: Localized;
 }
 
 export interface Guide {
@@ -19,7 +21,7 @@ export interface Guide {
   contactsTitle: Localized;
   contacts: GuideContact[];
   sections: GuideSection[];
-  /** Official pages the facts were read from, and when. */
+  /** Pages the facts were read from, and when. Kept for our own checks; only the date is shown (owner, 2027-01-02). */
   sources: string[];
   checked: string;
   /** Only for work we do ourselves: a WhatsApp button with this message. */

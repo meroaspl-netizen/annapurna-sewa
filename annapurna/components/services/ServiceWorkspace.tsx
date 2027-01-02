@@ -8,7 +8,7 @@ import { ArrowLeft, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { fill } from "@/lib/i18n";
 import type { NoticeView } from "@/lib/notices";
-import { cardForPath, parseSevaHash } from "@/lib/service-hub";
+import { cardForPath, isRenewalFee, parseSevaHash } from "@/lib/service-hub";
 import { useLang } from "@/components/ui/LangProvider";
 import { useHash } from "@/components/ui/useHash";
 import { backSeva, closeSeva, openSeva, sevaDepth } from "./seva";
@@ -43,12 +43,12 @@ export function ServiceWorkspace({ notices }: { notices: NoticeView[] }) {
   const body = useRef<HTMLDivElement>(null);
   const place = target?.place;
   // The medical and orientation lists go on: 4 is the district, 5 the institutions (owner, 2026-12-28).
-  // The renewal card starts with its own step 1: how long, or how much (owner, 2026-12-30).
+  // The renewal has two steps of its own: what it needs, then the total (owner, 2027-01-02).
   const renewal = target?.card.id === "shram-calculator";
   const step = renewal
-    ? target.optionId === "result" ? 3 : target.optionId ? 2 : 1
+    ? isRenewalFee(target.optionId) ? 2 : 1
     : place ? (place === "0" || place.includes("-") ? 5 : 4) : target?.optionId ? 3 : 2;
-  const total = renewal && target.optionId === "samaya" ? 2 : target?.card.id === "medical" && target.optionId !== "3" ? 5 : 3;
+  const total = renewal ? 2 : target?.card.id === "medical" && target.optionId !== "3" ? 5 : 3;
   const key = target ? `${target.card.id}/${target.optionId ?? ""}/${place ?? ""}` : "";
 
   useEffect(() => {
@@ -83,10 +83,10 @@ export function ServiceWorkspace({ notices }: { notices: NoticeView[] }) {
           <>
             <div className="flex items-center gap-2 border-b border-black/10 px-3 py-2.5 sm:px-4">
               {/* A saved permit date has no question to go back to. */}
-              {((target.optionId && target.card.id !== "shram-myad") || sevaDepth() > 1) && (
+              {((target.optionId && target.card.id !== "shram-myad" && !(renewal && step === 1)) || sevaDepth() > 1) && (
                 <button
                   type="button"
-                  onClick={() => backSeva(target.card.id, renewal && step === 3 ? "shulka" : beforePlace(target.optionId, place))}
+                  onClick={() => backSeva(target.card.id, beforePlace(target.optionId, place))}
                   aria-label={t.stepBack}
                   className="flex size-11 shrink-0 items-center justify-center rounded-full bg-black/5 text-dark hover:bg-black/10"
                 >
@@ -100,7 +100,8 @@ export function ServiceWorkspace({ notices }: { notices: NoticeView[] }) {
                 <Heading slot="title" className="text-[15px] font-bold leading-tight text-dark sm:text-lg">
                   {target.card.title[lang]}
                 </Heading>
-                <p className="mt-0.5 flex items-center gap-1.5 text-xs font-semibold text-dark/65" aria-live="polite">
+                {/* The folder only leads to a service; the steps are counted there. */}
+                <p className={cn("mt-0.5 flex items-center gap-1.5 text-xs font-semibold text-dark/65", target.card.folder && !target.optionId && "hidden")} aria-live="polite">
                   <span className="flex gap-1" aria-hidden="true">
                     {Array.from({ length: total }, (_, i) => i + 1).map((n) => (
                       <span key={n} className={cn("h-1.5 w-5 rounded-full", n <= step ? toneOf(target.card.id).bar : "bg-black/10")} />

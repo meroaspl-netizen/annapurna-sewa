@@ -11,7 +11,6 @@ export function SsfHospitalsPage({ lang }: { lang: Lang }) {
       <HospitalFinder
         hospitals={getHospitals()}
         provinces={getProvinces(lang)}
-        source={SSF_HOSPITALS.source}
         fetched={SSF_HOSPITALS.fetched}
       />
     </ServicePage>

@@ -7,7 +7,7 @@ import { PATHS } from "@/lib/i18n";
 import { SERVICE_HUB } from "@/lib/service-hub";
 import { useLang } from "@/components/ui/LangProvider";
 import { onSevaLink } from "./seva";
-import { SERVICE_ICONS, SERVICE_TONES } from "./serviceLook";
+import { SERVICE_ICONS, SERVICE_TONES, toneOf } from "./serviceLook";
 import { preloadSteps } from "./ServiceWorkspace";
 
 /**
@@ -47,14 +47,14 @@ export function ServiceHub() {
                       // An odd last card takes two places, so no row ends in a gap on a phone.
                       "last:odd:col-span-2 relative flex h-[6.75rem] w-full flex-col justify-center gap-1.5 rounded-2xl border-2 px-2.5 py-2 text-left shadow-sm transition-colors sm:h-28 sm:px-3.5",
                       "outline-none focus-visible:ring-2 focus-visible:ring-primary-dark focus-visible:ring-offset-2",
-                      tone.card,
+                      toneOf(card.id).card,
                     )}
                   >
                     <span className="flex items-center gap-2 sm:gap-2.5">
                       <span
                         className={cn(
                           "flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-sm max-[359px]:size-8 sm:size-10",
-                          tone.badge,
+                          toneOf(card.id).badge,
                         )}
                       >
                         <Icon className="size-5" aria-hidden="true" />

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { PATHS } from "./i18n";
+import { UAE_POLICE_GUIDE } from "./online-form";
 import { FLOWS } from "./service-flows";
-import { cardForPath, HUB_CARDS, parseSevaHash, sevaHash } from "./service-hub";
+import { cardForPath, HUB_CARDS, parseSevaHash, POLICE_FOLDER, SERVICE_HUB, sevaHash, SHRAM_FOLDER, SSF_FOLDER } from "./service-hub";
 
 describe("the service cards and menu", () => {
   it("cover every page of the site; about, refund and FAQ are choices of Support, privacy is in the footer, the AI chat has its own link", () => {
@@ -15,11 +16,19 @@ describe("the service cards and menu", () => {
     expect(new Set(HUB_CARDS.map((c) => c.title.ne)).size).toBe(HUB_CARDS.length);
   });
 
+  it("reach every labour approval and SSF service from their two folders", () => {
+    expect([SHRAM_FOLDER, SSF_FOLDER].flatMap((id) => FLOWS[id]!.options!.map((o) => o.go))).toEqual(SERVICE_HUB[0]!.inside!.map((c) => c.id));
+  });
+
+  it("reach the Nepal police report and both UAE papers from the police folder", () => {
+    expect(SERVICE_HUB[1]!.inside!.map((c) => c.id)).toEqual(FLOWS[POLICE_FOLDER]!.options!.flatMap((o) => o.go ?? []));
+    expect(FLOWS[POLICE_FOLDER]!.options!.filter((o) => !o.go)).toHaveLength(UAE_POLICE_GUIDE.sections.length);
+  });
+
   it("each have one step 2 question with their own options or a form", () => {
     expect(Object.keys(FLOWS).sort()).toEqual(HUB_CARDS.map((c) => c.id).sort());
     for (const [id, flow] of Object.entries(FLOWS)) {
-      if (id === "shram-calculator") expect(flow.options?.map((o) => o.id)).toEqual(["samaya", "shulka"]);
-      else expect(Boolean(flow.options) !== Boolean(flow.form), id).toBe(true);
+      expect(Boolean(flow.options) !== Boolean(flow.form), id).toBe(true);
       const ids = flow.options?.map((o) => o.id) ?? [];
       expect(new Set(ids).size, id).toBe(ids.length);
       if (id !== "suchana" && flow.options) expect(ids.length, id).toBeGreaterThan(1);
@@ -38,6 +47,8 @@ describe("the service cards and menu", () => {
     expect(parseSevaHash("seva-medical-2-3-Kathmandu")).toEqual({ card: medical, optionId: "2", place: "3-Kathmandu" });
     expect(parseSevaHash("seva-medical-1-0")).toEqual({ card: medical, optionId: "1", place: "0" });
     expect(parseSevaHash("married")).toBeNull();
+    for (const old of ["samaya", "shulka", "result"]) expect(parseSevaHash(`seva-shram-calculator-${old}`)?.card.id).toBe("shram-calculator");
+    expect(cardForPath("/shram")?.id).toBe("shram-calculator");
     expect(cardForPath("/en/police")?.id).toBe("police");
     expect(cardForPath("/ssf")).toBeUndefined();
   });

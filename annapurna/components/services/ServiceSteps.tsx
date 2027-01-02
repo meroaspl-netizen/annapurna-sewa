@@ -9,11 +9,14 @@ import type { NewShramChoice, PassportChoice, PoliceChoice } from "@/lib/documen
 import type { DestinationRegion } from "@/lib/destinations";
 import { DOCUMENTS_GUIDE, FRAUD_GUIDE, LICENCE_GUIDE, MEDICAL_GUIDE, NID_GUIDE } from "@/lib/guides";
 import { HEALTH_INSURANCE_GUIDE } from "@/lib/health-insurance";
+import { BANK_GUIDE, namedGuide, UAE_POLICE_GUIDE } from "@/lib/online-form";
+import { RETURNING_GUIDE } from "@/lib/returning-home";
 import { PATHS } from "@/lib/i18n";
+import { isCurrent } from "@/lib/notice-date";
 import type { NoticeView } from "@/lib/notices";
 import { getSearchEntries } from "@/lib/search-index";
-import { FLOWS, FORM_RESULT, RENEWAL_FEE, RENEWAL_TIME, type FlowOption } from "@/lib/service-flows";
-import { sevaHash, type HubCard } from "@/lib/service-hub";
+import { FLOWS, type FlowOption } from "@/lib/service-flows";
+import { FORM_RESULT, isRenewalFee, POLICE_FOLDER, RENEWAL_FEE, sevaHash, type HubCard } from "@/lib/service-hub";
 import { getFaq } from "@/lib/site-content";
 import { getSsfFaq, type MaritalStatus } from "@/lib/ssf";
 import { getHospitals, getProvinces, SSF_HOSPITALS } from "@/lib/ssf-hospitals";
@@ -46,7 +49,7 @@ import { WelfareGuide } from "@/components/welfare/WelfareGuide";
 import { NewShramCard } from "./NewShramCard";
 import { PassportCard } from "./PassportCard";
 import { PoliceCard } from "./PoliceCard";
-import { QuickFeeBox, RenewalTime } from "./QuickFeeBox";
+import { QuickFeeBox, RenewalNeeds } from "./QuickFeeBox";
 import { backSeva, openSeva } from "./seva";
 import { toneOf } from "./serviceLook";
 
@@ -60,23 +63,26 @@ export function ServiceSteps({ card, optionId, place, notices }: { card: HubCard
   const flow = FLOWS[card.id]!;
   const ask = <h3 className="mb-3 text-lg font-extrabold leading-snug text-dark">{flow.ask[lang]}</h3>;
 
-  if (flow.form && (!flow.options || optionId === RENEWAL_FEE || optionId === FORM_RESULT)) {
+  if (flow.form === "fee") {
+    return isRenewalFee(optionId) ? (
+      <>
+        <h3 className="mb-2 text-base font-extrabold leading-snug text-dark sm:mb-3 sm:text-lg">{t.quickTitle}</h3>
+        <QuickFeeBox inWindow className="max-w-none" />
+        <FullPage card={card} />
+      </>
+    ) : (
+      <>
+        <h3 className="mb-2 text-base font-extrabold leading-snug text-dark sm:mb-3 sm:text-lg">{flow.ask[lang]}</h3>
+        <RenewalNeeds onNext={() => openSeva(card.id, RENEWAL_FEE)} />
+      </>
+    );
+  }
+  if (flow.form) {
     const step = optionId === FORM_RESULT ? "result" : "ask";
-    const next = () => openSeva(card.id, FORM_RESULT);
     return (
       <>
-        {step === "ask" && !flow.options && ask}
-        {step === "ask" && flow.options && (
-          <h3 className="mb-2 text-base font-extrabold leading-snug text-dark sm:mb-3 sm:text-lg">
-            {flow.options.find((o) => o.id === RENEWAL_FEE)!.label[lang]}
-          </h3>
-        )}
-        {/* One component for both steps, so Back still has what was typed. */}
-        {flow.form === "fee" ? (
-          <QuickFeeBox step={step} onNext={next} className="max-w-none" />
-        ) : (
-          <PermitReminder step={step} onStep={reminderStep} />
-        )}
+        {step === "ask" && ask}
+        <PermitReminder step={step} onStep={reminderStep} />
         {step === "result" && <FullPage card={card} />}
       </>
     );
@@ -84,7 +90,7 @@ export function ServiceSteps({ card, optionId, place, notices }: { card: HubCard
 
   const options: FlowOption[] =
     card.id === "suchana"
-      ? notices.map((n) => ({ id: n.slug, label: { ne: n.title, en: n.title }, hint: { ne: n.dateLabel, en: n.dateLabel } }))
+      ? notices.filter((n) => isCurrent(n)).map((n) => ({ id: n.slug, label: { ne: n.title, en: n.title }, hint: { ne: n.dateLabel, en: n.dateLabel } }))
       : flow.options!;
   const chosen = options.find((o) => o.id === optionId && !o.go);
 
@@ -164,8 +170,6 @@ function Answer({ card, id, place, notices }: { card: HubCard; id: string; place
   const section = [Number(id) - 1];
 
   switch (card.id) {
-    case "shram-calculator":
-      return id === RENEWAL_TIME ? <RenewalTime alone /> : null;
     case "naya-shram":
       return <NewShramCard only={id as NewShramChoice} />;
     case "shram-janch":
@@ -209,7 +213,6 @@ function Answer({ card, id, place, notices }: { card: HubCard; id: string; place
         <HospitalFinder
           hospitals={getHospitals()}
           provinces={getProvinces(lang)}
-          source={SSF_HOSPITALS.source}
           fetched={SSF_HOSPITALS.fetched}
           only={Number(id)}
         />
@@ -220,6 +223,14 @@ function Answer({ card, id, place, notices }: { card: HubCard; id: string; place
       return <PassportCard only={id as PassportChoice} />;
     case "nid":
       return <GuideView guide={NID_GUIDE} only={section} />;
+    case "bank-ipo":
+      return <GuideView guide={namedGuide(BANK_GUIDE, section[0]!)} only={section} />;
+    case POLICE_FOLDER: {
+      const index = id === "uae-mofa" ? 0 : 1;
+      return <GuideView guide={namedGuide(UAE_POLICE_GUIDE, index)} only={[index]} />;
+    }
+    case "ghar-farkanda":
+      return <GuideView guide={RETURNING_GUIDE} only={section} />;
     case "swasthya-bima":
       return <GuideView guide={HEALTH_INSURANCE_GUIDE} only={section} />;
     case "license":
@@ -237,7 +248,7 @@ function Answer({ card, id, place, notices }: { card: HubCard; id: string; place
     case "app":
       return id === "download" ? <AppDownload lang={lang} /> : id === "features" ? <AppFeatures lang={lang} /> : <RadioStrip />;
     case "suchana":
-      return <NoticeBody notice={notices.find((n) => n.slug === id)!} details={t.noticeDetails} />;
+      return <NoticeBody notice={notices.find((n) => n.slug === id)!} details={t.noticeDetails} labels={{ todo: t.updateTodo, source: t.updateSource, date: t.updateDate, more: t.updateMore }} />;
     case "support":
       switch (id) {
         case "search":

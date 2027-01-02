@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect } from "react";
 import { AlertTriangle, ChevronDown, ExternalLink, MapPin } from "lucide-react";
 import { DESTINATIONS } from "@/lib/countries";
-import { EMBASSIES, EMBASSIES_CHECKED, MOFA_ACCREDITATION, MOFA_LINES } from "@/lib/embassies";
+import { EMBASSIES, EMBASSIES_CHECKED, MOFA_LINES } from "@/lib/embassies";
 import { fill } from "@/lib/i18n";
 import { useLang } from "@/components/ui/LangProvider";
 import { ContactCard } from "@/components/guides/GuideView";
@@ -95,12 +95,6 @@ export function EmbassyFinder({ only }: { only?: string }) {
 
       <div className={`rounded-xl bg-amber-50 px-4 py-3 text-xs text-amber-900 ${only ? "order-3" : ""}`}>
         <p>{fill(t.guideSources, { date: EMBASSIES_CHECKED })}</p>
-        <p className="mt-1">
-          <a href={MOFA_ACCREDITATION} target="_blank" rel="noopener noreferrer" className="break-all font-semibold underline">
-            mofa.gov.np
-          </a>{" "}
-          · {lang === "ne" ? "हरेक दूतावासको आफ्नै Website (माथि)" : "each embassy's own website (above)"}
-        </p>
       </div>
     </div>
   );

@@ -5,11 +5,9 @@ import { ArrowLeft, BadgeCheck, Building2, ExternalLink, GraduationCap, MapPin, 
 import { useLang } from "@/components/ui/LangProvider";
 import {
   CENTRES_FETCHED,
-  CENTRE_SOURCES,
   centreProvinces,
   districtName,
   getCentres,
-  MEDICAL_NOTICE_URL,
   TRAINING_GROUPS,
   type CentreKind,
 } from "@/lib/centres";
@@ -275,18 +273,7 @@ export function CentreFinder({ kind, place: placeGiven, onPlace, onBack }: Props
       )}
 
       <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
-        {fill(kind === "medical" ? t.centresSource : t.centresSourceOrientation, { date: CENTRES_FETCHED })}{" "}
-        <a href={CENTRE_SOURCES[kind]} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
-          {t.centresSourceLink} ↗
-        </a>
-        {kind === "medical" && (
-          <>
-            {" · "}
-            <a href={MEDICAL_NOTICE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
-              {t.centresNoticeLink} ↗
-            </a>
-          </>
-        )}
+        {fill(kind === "medical" ? t.centresSource : t.centresSourceOrientation, { date: CENTRES_FETCHED })}
       </p>
     </section>
   );

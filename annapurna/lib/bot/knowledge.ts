@@ -21,8 +21,11 @@ import { DESTINATIONS } from "@/lib/countries";
 import { newShramDocuments, passportDocuments, policeDocuments } from "@/lib/document-services";
 import { feeBreakdown, FEE_GROUPS, formatNpr, GOVERNMENT, OUR_FEE_VALUES } from "@/lib/fees";
 import { HEALTH_INSURANCE_GUIDE } from "@/lib/health-insurance";
+import { BANK_GUIDE, UAE_POLICE_GUIDE } from "@/lib/online-form";
+import { RETURNING_GUIDE } from "@/lib/returning-home";
 import { DOCUMENTS_GUIDE, FRAUD_GUIDE, LICENCE_GUIDE, MEDICAL_GUIDE, NID_GUIDE, type Guide } from "@/lib/guides";
 import { fill, getDictionary, PATHS } from "@/lib/i18n";
+import { isCurrent } from "@/lib/notice-date";
 import { getNotices } from "@/lib/notices";
 import { getFaq, PERMIT_DOCUMENTS, PROCESSING_TIME } from "@/lib/site-content";
 import { getKycDocuments, getSsfFaq } from "@/lib/ssf";
@@ -73,7 +76,7 @@ export function renewalDocuments(): string {
 }
 
 export function processingTimes(): string {
-  return `- कम्पनी उही भए: ${PROCESSING_TIME.sameCompany.ne}\n- कम्पनी फरक वा नयाँ श्रम भए: ${PROCESSING_TIME.changedCompanyOrNew.ne}\n${t.quickTimePassword}\n${t.permitTimeNote}`;
+  return `- कम्पनी उही भए: ${PROCESSING_TIME.sameCompany.ne}\n- कम्पनी फरक वा नयाँ श्रम भए: ${PROCESSING_TIME.changedCompanyOrNew.ne}\n${t.quickTimeForward}\n${t.permitTimeNote}`;
 }
 
 /** The owner's words (2026-12-29): everything is done online, customers are not called to the office. */
@@ -189,6 +192,7 @@ function build(): string {
       `### ${t.kycUnmarried}`,
       list(policeDocuments("unmarried", "ne")),
       t.policeSelfHelp,
+      guide(UAE_POLICE_GUIDE),
     ),
     section(
       t.passportTitle,
@@ -231,6 +235,8 @@ function build(): string {
     section(t.documentsTitle, "documents", guide(DOCUMENTS_GUIDE)),
     section(t.nidTitle, "nid", guide(NID_GUIDE)),
     section(t.healthTitle, "healthInsurance", guide(HEALTH_INSURANCE_GUIDE)),
+    section(t.bankIpoTitle, "bankIpo", guide(BANK_GUIDE)),
+    section(t.returningTitle, "returning", guide(RETURNING_GUIDE)),
     section(t.licenceTitle, "licence", guide(LICENCE_GUIDE)),
     section(
       t.welfareTitle,
@@ -257,8 +263,8 @@ function build(): string {
     section(
       "सूचना",
       "notices",
-      ...getNotices().map((n) =>
-        [`### ${n.title.ne} (${n.date})`, n.body.ne, list(n.items.ne), n.external ? `${n.external.label.ne}: ${n.external.url}` : ""]
+      ...getNotices().filter((n) => isCurrent(n)).map((n) =>
+        [`### ${n.title.ne} (${n.date})`, n.body.ne, list(n.items.ne), n.update ? `के गर्ने: ${n.update.todo.ne} (स्रोत: ${n.update.source.ne})` : "", n.external ? `${n.external.label.ne}: ${n.external.url}` : ""]
           .filter(Boolean)
           .join("\n"),
       ),

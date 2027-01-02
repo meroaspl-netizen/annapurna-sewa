@@ -1,0 +1,34 @@
+{
+  "date": "2027-01-02",
+  "important": true,
+  "showOnHome": false,
+  "title": {
+    "ne": "दुबईबाट उड्ने Emirates Flight को Check-in रोकियो",
+    "en": "Emirates stops check-in for flights leaving Dubai"
+  },
+  "body": {
+    "ne": "खाडी क्षेत्रमा सुरक्षा अवस्था बिग्रिएपछि Emirates ले दुबईबाट उड्ने Flight को Check-in अर्को सूचना नआएसम्म रोकेको छ। UAE को आकाश केही भाग बन्द भएकाले दुबईका अरू Flight पनि ढिला वा रद्द हुन सक्छन्।",
+    "en": "After security in the Gulf worsened, Emirates has stopped check-in for flights leaving Dubai until further notice. Part of the UAE airspace was closed, so other Dubai flights may also be late or cancelled."
+  },
+  "items": {
+    "ne": [],
+    "en": []
+  },
+  "update": {
+    "until": "2027-01-09",
+    "todo": {
+      "ne": "Flight पक्का नभई Airport नजानुहोस्। पहिले आफ्नो Airline मा सोध्नुहोस्। खाडीमा हुनुहुन्छ भने त्यहाँको सरकार र नेपाली दूतावासको सूचना मान्नुहोस्।",
+      "en": "Do not go to the airport until your flight is confirmed. Ask your airline first. If you are in the Gulf, follow the local government and the Nepali embassy."
+    },
+    "source": {
+      "ne": "Emirates को सूचना, Gulf News, अनलाइनखबर",
+      "en": "Emirates notice, Gulf News, Onlinekhabar"
+    },
+    "sourceUrls": [
+      "https://www.onlinekhabar.com/2027/01/2089255/emirates-temporarily-suspends-check-in-for-flights-from-dubai",
+      "https://gulfnews.com/business/aviation/emirates-temporarily-suspends-check-in-for-all-flights-departing-dubai-1.500802983",
+      "https://gulfnews.com/business/aviation/dubai-flights-delayed-or-cancelled-after-partial-uae-airspace-closure-1.500803014"
+    ]
+  },
+  "link": "embassy"
+}
